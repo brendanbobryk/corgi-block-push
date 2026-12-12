@@ -1,16 +1,38 @@
-# React + Vite
+# Project guide
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Play instructions and setup](../README.md)
 
-Currently, two official plugins are available:
+## Where to make changes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Directory | Responsibility |
+| --- | --- |
+| `src/game/engine.js` | Immutable moves, shortest solutions and safe walking paths |
+| `src/game/levels.js` and `daily.js` | Authored puzzles and seeded daily challenges |
+| `src/game/round.js` and `session.js` | Input, timed steps, undo history, level changes and wins |
+| `src/game/progress.js` and `storage.js` | Stars, crown, streaks and validated browser saves |
+| `src/components/` | Board, pointer gestures, controls and dialogs |
+| `src/audio/` | Web Audio instruments, original score and interaction cues |
+| `src/art/` | Optimized artwork and classic pixel sprites |
+| `vite.config.js` and `sw.js` | Production caching, versioning and offline launch |
 
-## React Compiler
+The game runs entirely on the client. React renders the current board. The reducer uses the same move rules for keyboard, swipes and queued steps. Walking to a distant tile avoids hazards and never pushes a crate. Moving onto an adjacent hazard or crate is a deliberate action. Each step is undoable, even after defeat.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Add a puzzle
 
-## Expanding the ESLint configuration
+Add an entry to `campaign` or `practice` in `src/game/levels.js`. Use a unique stable ID. Records are keyed by ID, so changing one disconnects the corresponding best score.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Character | Object |
+| --- | --- |
+| `.` | Grass |
+| `#` | Hedge |
+| `C` | Corgi |
+| `B` | Pushable crate |
+| `T` | Treat |
+| `H` | Home |
+| `X` | Poop |
+
+Use a square array of equal-length strings with one corgi, one treat and one home. The edges block movement. The shipped boards are 5 × 5. Run `npm test` after edits to verify each board still has a winning route. The solver uses breadth-first search over the corgi position, crate positions and treat state. Larger boards with many movable crates can be expensive to search on a phone.
+
+## Assets and credits
+
+Brendan Bobryk created the original game. The classic skin uses the original directional sprites in `src/assets/`. The new park scenes, tricolor corgi, frame, logo and game pieces use AI-generated artwork prepared as compressed game assets. Music and effects are synthesized locally. Lilita One and Fredoka are bundled through Fontsource. See [font licenses](public/fonts.txt) and the production build’s `licenses.md` for dependency notices.

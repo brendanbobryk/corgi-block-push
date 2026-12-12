@@ -1,50 +1,71 @@
-# Corgi Block Push 🐶🟦
+<p align="center">
+  <img src="corgi-block-push/src/art/title.webp" width="330" alt="Corgi Block Push">
+</p>
 
-A Sokoban-style puzzle game built with React where you guide a corgi 🐕 through block-pushing challenges, collect treats 🦴, avoid hazards 💩, and reach the goal 🚩!
+# Corgi Block Push
 
-## Features
+Help a tricolor corgi find a biscuit and get home. Push wooden crates out of the way, avoid the poop, and see how few steps it takes. Tap the corgi to say hello.
 
-- Maze-style grid with walls and corridors
-- Directional corgi sprite (faces up, down, left, right based on movement)
-- Pushable blocks to solve puzzles and open paths
-- Collect a treat 🦴 before reaching the goal 🚩
-- Win state when the goal is reached with the treat
-- Defeat state if the corgi steps in poop 💩
-- Blocks cannot be pushed into poop, the goal, or treat tiles
-- Layered tile rendering (corgi visually appears on top of other objects)
-- Animated win and defeat notifications
-- New Record 🏆 notification when a better move count is achieved
-- Reset button to restart the level at any time
-- Clean, modern, game-like UI with friendly, lighthearted visuals
-- Keyboard controls: arrow keys to move the corgi
+<p align="center">
+  <img src="corgi-block-push/src/art/right.webp" width="88" alt="Corgi">
+  &nbsp;&nbsp;
+  <img src="corgi-block-push/src/art/crate.webp" width="70" alt="Crate">
+  &nbsp;&nbsp;
+  <img src="corgi-block-push/src/art/bone.webp" width="64" alt="Biscuit">
+  &nbsp;&nbsp;
+  <img src="corgi-block-push/src/art/house.webp" width="90" alt="Home">
+</p>
 
-## Technologies Used
+## How to play
 
-- React (with hooks)
-- JavaScript
-- CSS (inline styling, transitions, and animations)
-- Custom sprite assets for the corgi character
+| Action | Touch or mouse | Keyboard |
+| --- | --- | --- |
+| Take one step | Swipe or drag anywhere on the board | Arrows or WASD |
+| Walk to a tile | Tap a clear destination | Follow the path one step at a time |
+| Push a crate | Tap an adjacent crate or swipe toward it | Move into it |
+| Undo a step | Undo | Z |
+| Start over | Restart | R |
+| See the next move | Hint | H |
+| Open settings | Gear button | Escape |
 
-## How to Run
+You can push one crate at a time. The space behind it must be open. A crate can’t cover the treat, the doghouse or a hazard. If you get stuck, Hint checks the current position and tells you when to undo a push.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/brendanbobryk/corgi-block-push.git
+## Challenges
 
-2. Navigate to the project folder:
-    ```bash
-    cd corgi-block-push
+- **Campaign** has 15 puzzles, from Starter to Expert. Each has a star for reaching home in the minimum number of moves. Earn all 15 to unlock the royal crown.
+- **Daily challenge** uses your local date. Everyone on the same date gets the same puzzle. Completing it on consecutive days builds a streak.
+- **Practice** contains the three original tutorials and the open playground.
 
-3. Install dependencies:
-    ```bash
-    npm install
+The level picker is always available. Settings includes the original pixel corgi, independent music and sound controls, an animation toggle, and a confirmed progress reset. Sound starts with the first interaction.
 
-4. Start the development server:
-    ```bash
-    npm run dev
+## Run locally
 
-5. Open your browser at the local address shown in the terminal (usually http://localhost:5173) to play!
+Use Node.js 20.19+ or 22.12+ and npm.
 
-## License
+```sh
+git clone https://github.com/brendanbobryk/corgi-block-push.git
+cd corgi-block-push/corgi-block-push
+npm ci
+npm run dev
+```
 
-MIT License
+Open the address printed by Vite. To test a phone on the same trusted network, run `npm run dev -- --host` and open the network address.
+
+## Verify and build
+
+```sh
+npm test
+npm run lint
+npm run build
+npm run preview
+```
+
+Serve the contents of `corgi-block-push/dist/` over HTTPS. Relative asset paths work at the site root and under a subdirectory. After the first successful online load, a service worker caches the production game for offline play. On supported devices, add the game to the home screen for standalone play. Close all open game tabs to activate a downloaded update.
+
+Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Practice. Changing puzzles starts a new attempt. Reloading the game restores the current attempt, including undo history.
+
+## Development
+
+Read the [project guide](corgi-block-push/README.md) for the map format and module layout. See [future game additions](FUTURE_GAME_ADDITIONS.md) for Brendan’s design ideas.
+
+Created by Brendan “Ringleader” Bobryk. [MIT license](LICENSE).

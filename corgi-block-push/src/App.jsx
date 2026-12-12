@@ -1,13 +1,139 @@
-import React from "react";
-import Game from "./components/Game";
-import "./App.css";
+import { useEffect, useReducer, useState } from 'react'
+import { audio } from './audio'
+import { puppy, classic } from './art'
+import Board from './components/Board'
+import { Controls, Header, Mission, Score } from './components/Hud'
+import Menus from './components/Menus'
+import { initSession, sessionReducer } from './game/session.js'
+import { saveSteps } from './game/round.js'
+import { nextLevel, hasCrown } from './game/progress.js'
+import { campaign } from './game/levels.js'
+import { loadOptions, store } from './game/storage.js'
+import './App.css'
 
-function App() {
-  return (
-    <div className="App">
-      <Game />
-    </div>
-  );
+const directions = {
+  arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right',
+  arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down',
 }
 
-export default App;
+export default function App() {
+  const [state, dispatch] = useReducer(sessionReducer, null, initSession)
+  const [options, setOptions] = useState(loadOptions)
+  const [menu, setMenu] = useState(null)
+  const { level, round, progress, revision } = state
+  const { board, cue, tick, path } = round
+  const finished = board.status !== 'playing'
+  const royal = hasCrown(progress.records)
+
+  function open(name) {
+    audio.play('tap')
+    dispatch({ type: 'stop' })
+    setMenu(name)
+  }
+
+  function start(selected) {
+    audio.play('reset')
+    dispatch({ type: 'start', level: selected })
+    setMenu(null)
+  }
+
+  function undo() {
+    dispatch({ type: 'undo' })
+    setMenu(null)
+  }
+
+  function toggle(key) {
+    const value = { ...options, [key]: !options[key] }
+    audio.configure(value)
+    audio.unlock()
+    audio.play('tap')
+    setOptions(value)
+  }
+
+  useEffect(() => {
+    audio.configure(options)
+    store('options', options)
+    for (const src of Object.values(options.classic ? classic : puppy)) new Image().src = src
+  }, [options])
+
+  useEffect(() => {
+    if (cue) audio.play(cue)
+  }, [cue, tick])
+
+  useEffect(() => {
+    audio.pause(Boolean(menu) || finished)
+  }, [menu, finished])
+
+  useEffect(() => {
+    store('records', progress.records)
+    store('streak', progress.streak)
+  }, [progress])
+
+  useEffect(() => {
+    store('session', board.status === 'won'
+      ? { id: (nextLevel(level) ?? level).id, steps: [] }
+      : { id: level.id, steps: saveSteps(round) })
+  }, [round, level, board.status])
+
+  useEffect(() => {
+    if (menu || !path.length) return
+    const timer = setTimeout(() => dispatch({ type: 'walk', tick }), 173)
+    return () => clearTimeout(timer)
+  }, [menu, path, tick])
+
+  useEffect(() => {
+    if (!finished || menu) return
+    const timer = setTimeout(() => setMenu('result'), options.motion ? 510 : 50)
+    return () => clearTimeout(timer)
+  }, [finished, menu, options.motion])
+
+  useEffect(() => {
+    let last = 0
+    function keyboard(event) {
+      if (menu || event.metaKey || event.ctrlKey || event.altKey) return
+      const key = event.key.toLowerCase()
+      const direction = directions[key]
+      if (!direction && !['z', 'r', 'h', 'escape'].includes(key)) return
+      event.preventDefault()
+      if (event.repeat && (!direction || event.timeStamp - last < 140)) return
+      last = event.timeStamp
+      audio.unlock()
+      if (key === 'z') undo()
+      else if (key === 'r') start(level)
+      else if (finished) return
+      else if (key === 'escape') open('settings')
+      else if (key === 'h') dispatch({ type: 'hint' })
+      else dispatch({ type: 'move', direction })
+    }
+    function onHide() {
+      if (document.hidden) dispatch({ type: 'stop' })
+    }
+    window.addEventListener('keydown', keyboard)
+    document.addEventListener('visibilitychange', onHide)
+    return () => {
+      window.removeEventListener('keydown', keyboard)
+      document.removeEventListener('visibilitychange', onHide)
+    }
+  }, [menu, level, finished])
+
+  return (
+    <main className={options.motion ? '' : 'still'} onPointerDownCapture={audio.unlock}
+      onPointerUpCapture={audio.unlock} onClickCapture={audio.unlock}>
+      <div className="meadow" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div className="play-area" inert={finished || Boolean(menu)}>
+        <Header open={open} />
+        <Score level={level} best={progress.records[level.id]} moves={board.moves} open={open} />
+        <Board key={revision} round={round} dispatch={dispatch} classic={options.classic} crowned={royal && options.crown} />
+        <Mission round={round} open={open} beginner={level === campaign[0] && !progress.records[level.id]} />
+        <Controls undo={undo} reset={() => start(level)} hint={() => dispatch({ type: 'hint' })} canUndo={board.moves > 0} />
+        <div className="sr-only" role="status">
+          {board.moves} moves. Row {Math.floor(board.dog / board.size) + 1}, column {board.dog % board.size + 1}.
+          {cue === 'blocked' ? 'Blocked.' : cue === 'push' ? 'Crate pushed.' : ''}
+          {board.collected ? 'Treat collected. Head home!' : 'Collect the treat!'} {round.message}
+        </div>
+      </div>
+      {menu && <Menus {...{ menu, state, options, toggle, open, start, undo, royal }}
+        clear={() => { dispatch({ type: 'clear' }); open(null) }} />}
+    </main>
+  )
+}
