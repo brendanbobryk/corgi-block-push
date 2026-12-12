@@ -6,21 +6,20 @@ const artwork = {
     <path d="M9 29Q20 26 31 29" stroke="#fff387" strokeWidth="3" fill="none" />
     {[[4,9],[20,4],[36,9]].map(([cx,cy]) => <circle key={cx} r="3" cx={cx} cy={cy} stroke="#a44c0b" fill="#fff396" />)}
   </>,
-  levels: <>{[5, 22].flatMap(x => [5, 22].map(y =>
-    <rect key={x + '-' + y} x={x} y={y} width="13" height="13" rx="3.4" />))}</>,
-  settings: <path fillRule="evenodd" d="M16 2h8l1 5 3 1.2 4.2-2.6 5.2 5.6-2.5 4.1L36 18l4 1v6l-5 1-1.4 3 2.4 4-5.6 5-4-2.7-2.4.9-1 4h-7l-.9-5-3-1-4.4 2-5-5.7 2.4-4L4 24l-4-1v-7l5-1 1-2.7-2.4-4 5.6-5 4 2.6 2-.8z M20 12a8 8 0 1 0 0 16 8 8 0 1 0 0-16" transform="translate(2 1) scale(.9)" />,
-  undo: <path d="M3 16 16 5q2-1 2 2v6c15 0 20 8 18 20q-.5 3-2.5.4C30 25 27 22 18 22v6q0 3-2 2L3 19q-2-1.5 0-3"/>,
-  restart: <path d="M11.6 7A16 16 0 1 1 4 23a3.3 3.3 0 1 1 6.5-.9A9.6 9.6 0 1 0 16 11.3l3 4q1.6 2.2-1 2.3L5 18q-2 0-1.8-2.1L5.5 3.6Q6 1 8 3Z"/>,
-  hint: <>
-    <path d="M12 24a12 12 0 1 1 16 0q-2 2-2 5H14q0-3-2-5" fill="#fff584"/>
-    <path d="M13 15q1-5 6-6" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round"/>
-    <path d="M14 31h12v3q0 2-3 2l-1 2h-4l-1-2q-3 0-3-2Z"/>
-  </>,
-  trophy: <>
-    <path d="M10 6H3q0 13 10 14M30 6h7q0 13-10 14" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round"/>
-    <path d="M9 3h22q0 20-8 21v6l7 2v5H10v-5l7-2v-6Q9 23 9 3"/>
-    <path d="M20 7l2 4 5 .7-3.5 3.5 1 4.6-4.5-2.3-4.3 2.3.8-4.6-3.5-3.5 5-.7" fill="#fff7a1"/>
-  </>,
+  levels: <g fill="none" stroke="currentColor" strokeWidth="2.8">
+    {[5, 22].flatMap(x => [5, 22].map(y =>
+      <rect key={x + '-' + y} x={x} y={y} width="12" height="12" rx="2.2" />))}
+  </g>,
+  settings: <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+    <circle cx="20" cy="20" r="12.8" />
+    <circle cx="20" cy="20" r="5.6" />
+    {Array.from({ length: 8 }, (_, i) =>
+      <path key={i} transform={'rotate(' + i * 45 + ' 20 20)'} strokeWidth="4" d="M20 3v4" />)}
+  </g>,
+  undo: <path d="M15 6 5 16l10 10M6 16h16q12 0 12 11v6" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" />,
+  restart: <path d="M6 6v11h11M6 17A14 14 0 1 1 9 29" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" />,
+  hint: <path d="M15 27c0-6-6-6-6-14a11 11 0 0 1 22 0c0 8-6 8-6 14Zm0 5h10m-8 5h6M20 27v-9m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />,
+  trophy: <path d="M10 5h20v5c0 17-20 17-20 0ZM10 8H4q0 12 10 12M30 8h6q0 12-10 12M20 24v6l-9 5h18l-9-5" stroke="currentColor" strokeWidth="2.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />,
   paw: <>
     <ellipse cx="6" cy="17" rx="4.6" ry="6.4" transform="rotate(-24 6 17)"/>
     <ellipse cx="14.8" cy="9.5" rx="4.6" ry="6.6" transform="rotate(-10 15 10)"/>
@@ -28,8 +27,8 @@ const artwork = {
     <ellipse cx="34" cy="17" rx="4.6" ry="6.4" transform="rotate(24 34 17)"/>
     <path d="M20 18c-7 0-16 12-12 17 3 4 8 0 12 0s9 4 12 0c4-5-5-17-12-17"/>
   </>,
-  close: <path d="m10 10 20 20m0-20L10 30" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/>,
-  check: <path d="m6 21 9 9L34 10" stroke="currentColor" fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>,
+  close: <path d="m10 10 20 20m0-20L10 30" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>,
+  check: <path d="m6 21 9 9L34 10" stroke="currentColor" fill="none" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>,
   arrow: <path d="M18 5q1.9-2 4 0l15 14q1 2-1 2H26v13q0 2-2 2h-8q-2 0-2-2V21H4q-2 0-1-2Z"/>,
   heart: <path fill="#ff4664" stroke="white" strokeWidth="2" d="M20 36Q-3 19 4 9q7-10 16 0 9-10 16 0 7 10-16 27Z"/>,
 }

@@ -1,13 +1,15 @@
-@import '@fontsource/fredoka/latin-600.css';
-@import '@fontsource/lilita-one/latin-400.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/alegreya/latin-700.css';
 
 :root {
-  --ink: #5c321c;
-  --display: 'Lilita One', 'Arial Rounded MT Bold', sans-serif;
-  font-family: 'Fredoka', sans-serif;
+  --ink: #fff3d9;
+  --brass: #ecc481;
+  --pine: #132d2c;
+  --display: 'Alegreya', Georgia, serif;
+  font-family: 'DM Sans', sans-serif;
   font-weight: 600;
   color: var(--ink);
-  background: #53c9fb;
+  background: #102b30;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
@@ -26,10 +28,10 @@ button {
   touch-action: manipulation;
 }
 button:disabled { cursor: default; }
-button:focus-visible { outline: 3px solid #053488; outline-offset: 4px; }
+button:focus-visible { outline: 3px solid #ffdd82; outline-offset: 4px; }
 img, svg { display: block; pointer-events: none; -webkit-user-drag: none; }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3, strong { font: 400 1em var(--display); }
+h1, h2, h3, strong { font: 700 1em var(--display); }
 .icon { width: 100%; height: 100%; }
 .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .still *, .still *::before, .still *::after {

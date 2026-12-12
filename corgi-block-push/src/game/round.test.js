@@ -16,16 +16,31 @@ test('save and resume replay only successful moves and restore undo history', ()
   assert.deepEqual(saveSteps(reduce(resumed, { type: 'undo' })), ['right', 'down'])
 })
 
-test('undo and resume both recover the last safe step after a hazard', () => {
+test('walking or tapping into a hazard ends the attempt and clears the saved route', () => {
   const level = { rows: ['CTX', '..H', '...'] }
-  const safe = reduce(startRound(level), right)
+  const start = startRound(level)
+  const safe = reduce(start, right)
   assert.equal(safe.cue, 'treat')
-  const lost = reduce(safe, right)
-  assert.equal(lost.cue, 'lose')
-  assert.deepEqual(startRound(level, saveSteps(lost)).board, safe.board)
-  const recovered = reduce(lost, { type: 'undo' })
-  assert.deepEqual(recovered.board, safe.board)
-  assert.equal(recovered.cue, 'undo')
+  for (const action of [right, { type: 'tap', index: 2 }]) {
+    const lost = reduce(safe, action)
+    assert.equal(lost.cue, 'lose')
+    assert.equal(lost.board.status, 'lost')
+    assert.deepEqual(lost.history, [])
+    assert.deepEqual(lost.path, [])
+    assert.equal(reduce(lost, { type: 'undo' }), lost)
+    assert.deepEqual(startRound(level, saveSteps(lost)), start)
+  }
+  assert.deepEqual(startRound(level, ['right', 'right', 'down']), start)
+})
+
+test('the loss flag alone blocks undo, hints, movement and saving earlier steps', () => {
+  const active = reduce(startRound({ rows: ['C.T', '...', '..H'] }), right)
+  const lost = { ...active, board: { ...active.board, status: 'lost' } }
+  assert.equal(lost.history.length, 1)
+  for (const type of ['undo', 'hint', 'tap', 'move']) {
+    assert.equal(reduce(lost, { type, index: 2, direction: 'right' }), lost)
+  }
+  assert.deepEqual(saveSteps(lost), [])
 })
 
 test('a walk ignores stale ticks and stops on cancellation or manual movement', () => {

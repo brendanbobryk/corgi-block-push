@@ -6,6 +6,8 @@ export function startRound(level, steps = []) {
   const history = []
   for (const direction of steps) {
     const next = move(board, direction)
+    // A saved route that ends in defeat must never resume one move before it.
+    if (next.status === 'lost') return startRound(level)
     if (next === board || next.status !== 'playing') break
     history.push(board)
     board = next
@@ -33,7 +35,7 @@ function step(round, direction, path = []) {
 
   return announce(round, cue, {
     board: next,
-    history: [...history, board],
+    history: next.status === 'lost' ? [] : [...history, board],
     path: next.status === 'playing' ? path : [],
     message: !next.collected && next.dog === next.home ? 'Find the treat first!' : null,
   })
@@ -41,10 +43,10 @@ function step(round, direction, path = []) {
 
 export function roundReducer(round, action) {
   const { board, history, path } = round
-  if (action.type === 'undo' && history.length && board.status !== 'won') {
+  if (board.status !== 'playing') return round
+  if (action.type === 'undo' && history.length) {
     return announce(round, 'undo', { board: history.at(-1), history: history.slice(0, -1) })
   }
-  if (board.status !== 'playing') return round
   switch (action.type) {
     case 'move':
       return step(round, action.direction)
@@ -83,7 +85,6 @@ export function roundReducer(round, action) {
 }
 
 export function saveSteps({ history, board }) {
-  // A failed run resumes just before the misstep.
-  return [...history, board].slice(1)
-    .filter(step => step.status === 'playing').map(step => step.facing)
+  if (board.status !== 'playing') return []
+  return [...history, board].slice(1).map(step => step.facing)
 }

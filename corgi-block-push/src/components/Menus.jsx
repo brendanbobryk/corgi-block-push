@@ -22,7 +22,7 @@ function Dialog({ title, close, children }) {
       onClick={event => { if (event.target === event.currentTarget) close?.() }}>
       <section className="sheet">
         <h2 id="menu-heading">{title}</h2>
-        {close && <button className="orb red dismiss" onClick={close} aria-label="Close"><Icon name="close" /></button>}
+        {close && <button className="orb dismiss" onClick={close} aria-label="Close"><Icon name="close" /></button>}
         <div className="contents">{children}</div>
       </section>
     </dialog>
@@ -79,10 +79,8 @@ function LevelPicker({ open, state, start, isPractice, royal }) {
   return (
     <Dialog title="Levels" close={() => open(state.round.board.status === 'won' ? 'result' : null)}>
       <button className="daily-card" onClick={() => choose(today.id === 'daily:' + dayStamp() ? today : dailyLevel())}>
-        <img src={art.puppy.down} alt="" />
         <span>Daily challenge<small>{count ? count + '-day streak' : 'A new puzzle every day'}</small></span>
         <Rating level={today} best={records[today.id]} />
-        {!records[today.id] && <Icon name="arrow" />}
       </button>
       <div className="totals">
         <span><Icon name="check" />{completed}/{campaign.length} cleared</span>
@@ -90,7 +88,7 @@ function LevelPicker({ open, state, start, isPractice, royal }) {
       </div>
       <div className="level-grid">
         {campaign.map((item, index) =>
-          <button className={'action ' + (records[item.id] ? 'lime' : '')} key={item.id}
+          <button className={'action ' + (records[item.id] ? 'primary' : '')} key={item.id}
             aria-current={level.id === item.id ? 'step' : undefined}
             title={item.name + ' · ' + item.difficulty + (records[item.id] ? ' · Best ' + records[item.id] : '')}
             aria-label={item.name + ', ' + item.difficulty + (records[item.id] ? ', best ' + records[item.id] : '')}
@@ -132,12 +130,12 @@ function Guide({ open }) {
       <div className="guide">
         <p><img src={art.puppy.down} alt="" />Swipe to take one step or tap a clear tile to walk there.</p>
         <p><img src={art.crate} alt="" />Walk into a crate to push it one tile. You can’t pull it back.</p>
-        <p><img src={art.poop} alt="" />Avoid poop! If you step in it, use Undo to try again.</p>
+        <p><img src={art.poop} alt="" />Avoid poop. Stepping in it ends the attempt and requires a restart.</p>
         <p><img src={art.bone} alt="" />Pick up the treat, then get to the red doghouse.</p>
         <p><img src={art.star} alt="" />Finish in the fewest possible moves to earn a perfect star.</p>
       </div>
-      <p className="keys">Arrows or WASD to move<br />Z to undo · R to restart · H for a hint</p>
-      <button className="action lime" onClick={() => open(null)}>Got it!</button>
+      <p className="keys">Arrows or WASD to move<br />Z to undo during play · R to restart · H for a hint</p>
+      <button className="action primary" onClick={() => open(null)}>Got it!</button>
     </Dialog>
   )
 }
@@ -148,8 +146,8 @@ function Celebration() {
     const burst = confetti.create(canvas.current, { resize: true })
     for (const x of [.08, .92]) {
       burst({
-        particleCount: 55, angle: x < .5 ? 60 : 120, spread: 58, origin: { x, y: .77 },
-        colors: ['#fff074', '#fe612a', '#8de824', '#39dbff', '#fa95fc', '#ffffff'],
+        particleCount: 30, angle: x < .5 ? 60 : 120, spread: 58, origin: { x, y: .77 },
+        colors: ['#f6d38a', '#b77734', '#73988b', '#ffd9b2', '#fff6e2'],
         scalar: .84, startVelocity: 32, ticks: 140, gravity: .83,
       })
     }
@@ -158,14 +156,13 @@ function Celebration() {
   return <canvas className="confetti" ref={canvas} aria-hidden="true" />
 }
 
-function Result({ state, options, start, undo, open, royal }) {
+function Result({ state, options, start, open, royal }) {
   const { level, round: { board }, previousBest, progress } = state
   if (board.status === 'lost') return (
-    <Dialog title="Dirty paws!" close={undo}>
-      <img className="reward" src={art.poop} alt="" />
-      <p>Oops, you stepped in poop!</p>
-      <button className="action lime" onClick={undo}>Undo step</button>
-      <button className="action secondary" onClick={() => start(level)}>Try again</button>
+    <Dialog title="Attempt over">
+      <img className="reward" src={board.hazards.includes(board.dog) ? art.poop : art.puppy.down} alt="" />
+      <p>{board.hazards.includes(board.dog) ? 'Your corgi stepped in poop. ' : ''}Restart the puzzle to try again.</p>
+      <button className="action primary" onClick={() => start(level)}>Restart level</button>
     </Dialog>
   )
 
@@ -192,7 +189,7 @@ function Result({ state, options, start, undo, open, royal }) {
         <div>Perfect<strong>{target}</strong></div>
       </div>
       <p>{unlocked ? 'All 15 stars! You unlocked the crown.' : perfect ? 'You found the shortest route!' : 'Earn a star in ' + target + ' moves.'}</p>
-      <button className="action lime" onClick={() => next ? start(next) : open('levels')}>{label}</button>
+      <button className="action primary" onClick={() => next ? start(next) : open('levels')}>{label}</button>
       <div className="row">
         <button className="action secondary" onClick={() => start(level)}>Replay</button>
         {next && <button className="action secondary" onClick={() => open('levels')}>Levels</button>}
@@ -212,7 +209,7 @@ export default function Menus(props) {
       <Dialog title="Reset progress?" close={() => open('settings')}>
         <p>This clears all your records, perfect stars, daily streak and current puzzle on this device.</p>
         <p>You can’t undo this.</p>
-        <button className="action lime" onClick={() => open('settings')}>Keep progress</button>
+        <button className="action primary" onClick={() => open('settings')}>Keep progress</button>
         <button className="action erase" onClick={clear}>Clear everything</button>
       </Dialog>
     )

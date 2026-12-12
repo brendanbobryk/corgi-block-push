@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import * as art from '../art'
 import Icon from './Icon'
 import './Board.css'
@@ -23,7 +23,7 @@ function Sparks({ count = 7 }) {
   </span>
 }
 
-export default function Board({ round, dispatch, classic, crowned }) {
+export default function Board({ round, dispatch, classic, crowned, paused }) {
   const { board, cue, tick, hint, path } = round
   const { size, walls, home, treat, dog, collected, hazards, crates, facing, status } = board
   const gesture = useRef(null)
@@ -33,8 +33,17 @@ export default function Board({ round, dispatch, classic, crowned }) {
   const direction = status === 'playing' ? facing : 'down'
   const hintAngle = hint - dog === size ? 180 : hint - dog === -size ? 0 : hint > dog ? 90 : -90
 
+  // Captured pointers can still deliver a release after the board becomes inert.
+  useLayoutEffect(() => {
+    if (paused) gesture.current = null
+  }, [paused])
+
+  function cancel(event) {
+    if (event.pointerId === gesture.current?.id) gesture.current = null
+  }
+
   function begin(event) {
-    if (!event.isPrimary || event.button !== 0) return
+    if (paused || !event.isPrimary || event.button !== 0) return
     event.currentTarget.setPointerCapture(event.pointerId)
     gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
     if (path.length) dispatch({ type: 'stop' })
@@ -42,7 +51,7 @@ export default function Board({ round, dispatch, classic, crowned }) {
 
   function finish(event) {
     const start = gesture.current
-    if (event.pointerId !== start?.id) return
+    if (paused || event.pointerId !== start?.id) return
     gesture.current = null
     const dx = event.clientX - start.x
     const dy = event.clientY - start.y
@@ -65,7 +74,7 @@ export default function Board({ round, dispatch, classic, crowned }) {
     if (index === dog) items.push('corgi')
     if (index === home) items.push('home')
     if (index === treat && !collected) items.push('treat')
-    if (walls.includes(index)) items.push('hedge')
+    if (walls.includes(index)) items.push('rocks')
     if (crates.includes(index)) items.push('crate')
     if (hazards.includes(index)) items.push('poop')
     return items.join(' on ') || 'grass'
@@ -73,8 +82,9 @@ export default function Board({ round, dispatch, classic, crowned }) {
 
   return (
     <div className="game-board" style={{ '--size': size }} role="group" aria-label="Puzzle board"
-      onPointerDown={begin} onPointerUp={finish} onPointerCancel={() => { gesture.current = null }}
+      onPointerDown={begin} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={cancel}
       onContextMenu={event => event.preventDefault()}>
+      <img className="frame" src={art.frame} alt="" />
       <div className="field" ref={tiles}>
         <div className="tiles">
           {description.map((label, index) => (
@@ -83,13 +93,13 @@ export default function Board({ round, dispatch, classic, crowned }) {
               tabIndex={index === dog ? 0 : -1}
               onClick={event => {
                 // Assistive tech and keyboard clicks don't pass through the pointer gesture.
-                if (event.detail === 0) dispatch({ type: 'tap', index })
+                if (!paused && event.detail === 0) dispatch({ type: 'tap', index })
               }} />
           ))}
         </div>
         <div className="objects" aria-hidden="true">
           {walls.map(index =>
-            <Piece key={'bush' + index} kind="hedge" index={index} size={size} src={art.hedge} />)}
+            <Piece key={'rock' + index} kind="rock" index={index} size={size} src={art.rocks} />)}
           <Piece kind={'house' + (collected ? ' ready' : '')} index={home} size={size} src={art.house}>
             {collected && status === 'playing' && <span className="beacon"><Icon name="arrow" /></span>}
           </Piece>
@@ -106,7 +116,7 @@ export default function Board({ round, dispatch, classic, crowned }) {
               <Icon name="paw" />
             </Piece>}
           <Piece kind={'puppy ' + direction + (classic ? ' classic' : '')} index={dog} size={size}>
-            <span key={tick} className={'pose ' + cue}>
+            <span key={tick} className="pose" data-cue={cue}>
               <img src={pups[direction]} alt="" />
               {crowned && <Icon name="crown" />}
               {cue === 'bark' && <Icon name="heart" />}
@@ -117,7 +127,6 @@ export default function Board({ round, dispatch, classic, crowned }) {
           </Piece>}
         </div>
       </div>
-      <img className="frame" src={art.frame} alt="" />
     </div>
   )
 }

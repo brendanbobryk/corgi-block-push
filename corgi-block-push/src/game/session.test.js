@@ -25,6 +25,19 @@ test('practice, campaign and daily puzzles have independent endings', () => {
   assert.equal(nextLevel({ difficulty: 'Daily' }), null)
 })
 
+test('restarting a failed puzzle resets every move and preserves earlier records', () => {
+  const level = practice[1]
+  const progress = { records: { first: 7 }, streak: null }
+  const start = reduce({ revision: 0, progress }, { type: 'start', level })
+  const right = { type: 'move', direction: 'right' }
+  const lost = reduce(reduce(start, right), right)
+  assert.equal(lost.round.board.status, 'lost')
+  assert.equal(reduce(lost, { type: 'undo' }), lost)
+  const retry = reduce(lost, { type: 'start', level })
+  assert.deepEqual(retry.round, start.round)
+  assert.equal(retry.progress, progress)
+})
+
 test('the crown needs a perfect solution on each campaign puzzle and no other records', () => {
   const records = {}
   for (const level of campaign) {

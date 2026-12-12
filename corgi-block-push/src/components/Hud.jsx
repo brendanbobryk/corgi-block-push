@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
-import { title, bone, house } from '../art'
+import { bone, house } from '../art'
 
 export function Header({ open }) {
   return (
@@ -8,7 +8,10 @@ export function Header({ open }) {
       <button className="orb" aria-label="Levels" title="Levels and daily challenge" onClick={() => open('levels')}>
         <Icon name="levels" />
       </button>
-      <h1><img src={title} alt="Corgi Block Push" /></h1>
+      <h1 aria-label="Corgi Block Push">
+        <span className="wordmark">Corgi</span>
+        <span className="subtitle">Block Push</span>
+      </h1>
       <button className="orb" aria-label="Settings" title="Settings and help" onClick={() => open('settings')}>
         <Icon name="settings" />
       </button>
@@ -37,7 +40,7 @@ export function Mission({ round, open, beginner }) {
     return () => clearTimeout(timer)
   }, [beginner, board.moves])
   const guidance = beginner && !board.moves && showControls
-  const text = message || (guidance ? 'Swipe or tap a tile to move!' : board.collected ? 'Head home!' : 'Collect the treat!')
+  const text = message || (guidance ? 'Swipe or tap a tile to move' : board.collected ? 'Return to the doghouse' : 'Collect the treat')
   return (
     <button className="mission" onClick={() => open('help')} aria-label={text + ' How to play'}>
       <span key={text} role="status">
@@ -55,10 +58,10 @@ export function Controls({ undo, reset, hint, canUndo }) {
         <span className="orb"><Icon name="undo" /></span>Undo
       </button>
       <button className="tool" onClick={reset} title="Restart (R)">
-        <span className="orb orange"><Icon name="restart" /></span>Restart
+        <span className="orb"><Icon name="restart" /></span>Restart
       </button>
       <button className="tool" onClick={hint} title="Hint (H)">
-        <span className="orb purple"><Icon name="hint" /></span>Hint
+        <span className="orb"><Icon name="hint" /></span>Hint
       </button>
     </nav>
   )

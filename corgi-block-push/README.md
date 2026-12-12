@@ -15,7 +15,7 @@
 | `src/art/` | Optimized artwork and classic pixel sprites |
 | `vite.config.js` and `sw.js` | Production caching, versioning and offline launch |
 
-The game runs entirely on the client. React renders the current board. The reducer uses the same move rules for keyboard, swipes and queued steps. Walking to a distant tile avoids hazards and never pushes a crate. Moving onto an adjacent hazard or crate is a deliberate action. Each step is undoable, even after defeat.
+The game runs entirely on the client. React renders the current board. The reducer uses the same move rules for keyboard, swipes and queued steps. Walking to a distant tile avoids hazards and never pushes a crate. Moving onto an adjacent hazard or crate is a deliberate action. Undo works only during active play. A loss clears history and queued steps immediately. Saves store an empty route after a loss so a reload starts the same puzzle from its initial position.
 
 ## Add a puzzle
 
@@ -24,7 +24,7 @@ Add an entry to `campaign` or `practice` in `src/game/levels.js`. Use a unique s
 | Character | Object |
 | --- | --- |
 | `.` | Grass |
-| `#` | Hedge |
+| `#` | Rock |
 | `C` | Corgi |
 | `B` | Pushable crate |
 | `T` | Treat |
@@ -35,4 +35,4 @@ Use a square array of equal-length strings with one corgi, one treat and one hom
 
 ## Assets and credits
 
-Brendan Bobryk created the original game. The classic skin uses the original directional sprites in `src/assets/`. The new park scenes, tricolor corgi, frame, logo and game pieces use AI-generated artwork prepared as compressed game assets. Music and effects are synthesized locally. Lilita One and Fredoka are bundled through Fontsource. See [font licenses](public/fonts.txt) and the production build’s `licenses.md` for dependency notices.
+Brendan Bobryk created the original game. The classic skin uses the original directional sprites in `src/assets/`. The mountain landscapes, tricolor corgi, wooden frame and game pieces use AI-generated artwork prepared as compressed game assets. Music and effects are synthesized locally. Alegreya and DM Sans are bundled through Fontsource. See [font licenses](public/fonts.txt) and the production build’s `licenses.md` for dependency notices.

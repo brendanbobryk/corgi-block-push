@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="corgi-block-push/src/art/title.webp" width="330" alt="Corgi Block Push">
-</p>
-
 # Corgi Block Push
 
 Help a tricolor corgi find a biscuit and get home. Push wooden crates out of the way, avoid the poop, and see how few steps it takes. Tap the corgi to say hello.
@@ -23,12 +19,12 @@ Help a tricolor corgi find a biscuit and get home. Push wooden crates out of the
 | Take one step | Swipe or drag anywhere on the board | Arrows or WASD |
 | Walk to a tile | Tap a clear destination | Follow the path one step at a time |
 | Push a crate | Tap an adjacent crate or swipe toward it | Move into it |
-| Undo a step | Undo | Z |
+| Undo a step during play | Undo | Z |
 | Start over | Restart | R |
 | See the next move | Hint | H |
 | Open settings | Gear button | Escape |
 
-You can push one crate at a time. The space behind it must be open. A crate can’t cover the treat, the doghouse or a hazard. If you get stuck, Hint checks the current position and tells you when to undo a push.
+You can push one crate at a time. The space behind it must be open. A crate can’t cover the treat, the doghouse or a hazard. Stepping in poop ends the attempt and clears its undo history. Restart the level from the beginning to try again. If you get stuck during play, Hint checks the current position and tells you when to undo a push.
 
 ## Challenges
 
@@ -36,7 +32,7 @@ You can push one crate at a time. The space behind it must be open. A crate can�
 - **Daily challenge** uses your local date. Everyone on the same date gets the same puzzle. Completing it on consecutive days builds a streak.
 - **Practice** contains the three original tutorials and the open playground.
 
-The level picker is always available. Settings includes the original pixel corgi, independent music and sound controls, an animation toggle, and a confirmed progress reset. Sound starts with the first interaction.
+Tap the grid icon or level name to open the level picker during play. Settings includes the original pixel corgi, independent music and sound controls, an animation toggle, and a confirmed progress reset. Sound starts with the first interaction.
 
 ## Run locally
 
@@ -62,7 +58,7 @@ npm run preview
 
 Serve the contents of `corgi-block-push/dist/` over HTTPS. Relative asset paths work at the site root and under a subdirectory. After the first successful online load, a service worker caches the production game for offline play. On supported devices, add the game to the home screen for standalone play. Close all open game tabs to activate a downloaded update.
 
-Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Practice. Changing puzzles starts a new attempt. Reloading the game restores the current attempt, including undo history.
+Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Practice. Changing puzzles starts a new attempt. Reloading restores an active attempt and its undo history. After a loss, reloading starts that level from move zero.
 
 ## Development
 
