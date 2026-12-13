@@ -1,19 +1,16 @@
 import { useEffect, useState } from 'react'
+import GameTool from './GameTool'
 import Icon from './Icon'
 import { bone, house, title } from '../art'
 
 export function Header({ open, home }) {
   return (
     <header>
-      <button className="orb" aria-label="Title screen" title="Title screen" onClick={home}>
-        <Icon name="home" />
-      </button>
+      <GameTool icon="home" onClick={home} title="Title screen">Home</GameTool>
       <h1 aria-label="Corgi Block Push">
         <img src={title} alt="Corgi Block Push" />
       </h1>
-      <button className="orb" aria-label="Settings" title="Settings and help" onClick={() => open('settings')}>
-        <Icon name="settings" />
-      </button>
+      <GameTool icon="settings" onClick={() => open('settings')}>Settings</GameTool>
     </header>
   )
 }
@@ -54,12 +51,8 @@ export function Mission({ round, open, beginner }) {
 export function Controls({ reset, hint }) {
   return (
     <nav aria-label="Game controls">
-      <button className="tool" onClick={reset} title="Restart (R)">
-        <span className="orb"><Icon name="restart" /></span>Restart
-      </button>
-      <button className="tool" onClick={hint} title="Hint (H)">
-        <span className="orb"><Icon name="hint" /></span>Hint
-      </button>
+      <GameTool icon="restart" onClick={reset} title="Restart (R)">Restart</GameTool>
+      <GameTool icon="hint" onClick={hint} title="Hint (H)">Hint</GameTool>
     </nav>
   )
 }

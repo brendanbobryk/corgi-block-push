@@ -10,7 +10,8 @@ export function createSynth(ctx) {
     bass: wave(1, .54, .19, .05),
     string: wave(1, .37, .16, .12, .04, .05),
     mallet: wave(1, .06, 0, .18, 0, .03),
-    reed: wave(.35, .65, 1, .55, .22, .1, .18, .08),
+    pluck: wave(1, .52, .21, .09, .06, 0, .04),
+    pick: wave(.3, .81, 1, .61, .2, .32, .36, .18, .08, .11),
   }
   const noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate)
   const samples = noise.getChannelData(0)
@@ -43,10 +44,33 @@ export function createSynth(ctx) {
     const sources = new Set()
     const release = event => sources.delete(event.target)
 
+    function track(source) {
+      sources.add(source)
+      source.onended = release
+    }
+
+    function sample(at, buffer, level, rate = 1) {
+      const source = ctx.createBufferSource()
+      source.buffer = buffer
+      source.playbackRate.value = rate
+      const gain = ctx.createGain()
+      gain.gain.value = level
+      source.connect(gain).connect(output)
+      track(source)
+      source.start(at)
+    }
+
     function note(at, frequency, duration, level, timbre = 'sine', end = frequency, attack = .005) {
+      // A bright string attack dies away before the body of the note.
+      if (timbre === 'pluck') {
+        note(at, frequency * 1.009, .26, level * .58, 'pick', frequency, .002)
+      }
       const envelope = ctx.createGain()
       envelope.gain.setValueAtTime(0, at)
       envelope.gain.linearRampToValueAtTime(level, at + attack)
+      if (timbre === 'pluck') {
+        envelope.gain.exponentialRampToValueAtTime(level * .22, at + duration * .36)
+      }
       envelope.gain.exponentialRampToValueAtTime(.0001, at + duration)
       envelope.connect(output)
 
@@ -67,9 +91,9 @@ export function createSynth(ctx) {
       }
       pitch.setValueAtTime(frequency, at)
       if (frequency !== end) pitch.exponentialRampToValueAtTime(end, at + duration * .7)
-      sources.add(source)
-      source.onended = release
-      source.start(at)
+      track(source)
+      if (timbre === 'noise') source.start(at, Math.random() * Math.max(0, noise.duration - duration))
+      else source.start(at)
       source.stop(at + duration)
     }
 
@@ -83,7 +107,7 @@ export function createSynth(ctx) {
       if (value) for (const source of sources) source.stop(now + .03)
     }
 
-    return { note, mute }
+    return { note, sample, mute }
   }
 
   return { music: channel(.73, true), effects: channel(1) }

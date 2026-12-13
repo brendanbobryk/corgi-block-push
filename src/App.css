@@ -169,10 +169,19 @@ h1 img { width: 100%; aspect-ratio: 790 / 292; }
   gap: max(7px, 9 * var(--unit));
   font: 700 max(17px, 19 * var(--unit))/1 var(--display);
   text-shadow: 0 2px 1px #052b16, 0 0 5px #021c11, 0 0 12px #062f1c;
-  width: calc(var(--tool) * 1.19);
+  min-width: calc(var(--tool) * 1.19);
+  border-radius: 14px;
   letter-spacing: .01em;
 }
 .tool .orb { --diameter: var(--tool); }
+header .tool, .title-screen .tool {
+  --tool: clamp(40px, var(--unit) * 46, 61px);
+  gap: 2px;
+  flex: none;
+  min-width: calc(var(--tool) * 1.32);
+  font-size: clamp(15px, var(--unit) * 17, 22px);
+  text-shadow: 0 2px 1px #102907, 0 0 4px #112609, 0 0 7px #132504;
+}
 .tool .hint { width: 60%; height: 60%; color: var(--honey); }
 @media (hover: hover) {
   button.orb:hover, .tool:hover .orb { transform: translateY(-2px); --light: 1.12; }

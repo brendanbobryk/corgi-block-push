@@ -5,6 +5,7 @@ import { campaign } from '../game/levels.js'
 import { minimum, nextLevel } from '../game/progress.js'
 import { star } from '../art'
 import Dialog from './Dialog'
+import GameTool from './GameTool'
 import Icon from './Icon'
 import './Homecoming.css'
 
@@ -68,9 +69,9 @@ export default function Homecoming({ state, options, start, open, home, royal })
       </div>
       <nav className="result-actions" aria-label="Puzzle actions">
         <button className="action primary" onClick={next ? () => start(next) : choose}>{label}</button>
-        <button className="orb replay" aria-label="Replay" title="Replay" onClick={() => start(level)}><Icon name="restart" /></button>
-        {next && <button className="orb" aria-label="Levels" title="Levels" onClick={choose}><Icon name="levels" /></button>}
-        <button className="orb" aria-label="Title screen" title="Title screen" onClick={home}><Icon name="home" /></button>
+        <GameTool icon="restart" onClick={() => start(level)}>Replay</GameTool>
+        {next && <GameTool icon="levels" onClick={choose}>Levels</GameTool>}
+        <GameTool icon="home" onClick={home} title="Title screen">Home</GameTool>
       </nav>
       <Waddle motion={options.motion} />
       <div className="sunlight" aria-hidden="true"><i /><i /><i /></div>

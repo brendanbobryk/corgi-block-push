@@ -48,22 +48,27 @@
 .result-actions {
   display: flex;
   gap: 1.6cqw;
-  top: 90%;
+  top: 89.5%;
   width: 77%;
   align-items: center;
 }
-.result-actions .orb { --diameter: max(44px, 13.4cqw); }
-.result-actions .replay { order: -1; }
+.result-actions .tool {
+  --tool: max(40px, 12.5cqw);
+  gap: 1px;
+  min-width: max(44px, 13.5cqw);
+  font-size: max(14px, 4.35cqw);
+}
+.result-actions .restart-tool { order: -1; }
 .result-actions .action {
   font-size: 6cqw;
   height: 14cqw;
   padding-inline: .3em;
   min-height: 44px;
 }
-.result-actions:has(:nth-child(4)) { width: 86%; }
+.result-actions:has(:nth-child(4)) { width: 89%; }
 .result-actions:has(:nth-child(4)) .action { font-size: 5.3cqw; }
 @media (orientation: landscape) and (max-height: 460px) {
-  .result-actions, .result-actions:has(:nth-child(4)) { width: max(91%, 270px); }
+  .result-actions, .result-actions:has(:nth-child(4)) { width: max(91%, 277px); }
   .result-actions .action, .result-actions:has(:nth-child(4)) .action { font-size: 17px; }
   .summary { font-size: max(12px, 4.25cqw); }
 }

@@ -61,7 +61,7 @@
   top: 4.6cqw;
   right: 3.4cqw;
 }
-.sheet .dismiss, .sheet .danger { background-image: url('../art/red-dial.webp'); }
+.sheet .dismiss { background-image: url('../art/red-dial.webp'); }
 .contents {
   padding: 1cqw 12.2cqw 1.6cqw;
   display: flex;
@@ -97,7 +97,20 @@
   background-image: var(--wood-gold);
   text-shadow: 0 1px 1px #fff0a8;
 }
-.action.erase { background-image: var(--wood-gold); filter: hue-rotate(-33deg) saturate(1.45) drop-shadow(0 3px 2px #62290961); }
+.action.erase {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  text-shadow: 0 1px 2px #621401;
+}
+.action.erase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--wood-green) center / 100% 100% no-repeat;
+  filter: hue-rotate(-120deg) saturate(1.35) brightness(1.13);
+  z-index: -1;
+}
 .action .icon { width: 1em; height: 1em; color: var(--honey); }
 .choices {
   display: flex;
@@ -105,11 +118,13 @@
   gap: 2cqw;
   width: 100%;
 }
-.choices .orb {
-  --diameter: max(46px, 13cqw);
-  padding-bottom: .08em;
-  font: 700 29px/1 var(--display);
+.choices .action {
+  padding-inline: .32em;
+  font-size: clamp(16px, 5cqw, 21px);
+  white-space: nowrap;
 }
+.choices .erase { flex-basis: 116%; }
+.choices .primary { flex-basis: 145%; }
 @media (hover: hover) {
   .action:hover, .daily-card:hover, .level-grid button:hover { --light: 1.1; transform: translateY(-2px); }
 }

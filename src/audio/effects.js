@@ -1,78 +1,93 @@
+import { createArf } from './arf.js'
 import { hz } from './synth.js'
 
+const vary = amount => 1 + (Math.random() * 2 - 1) * amount
+
 export function createEffects(ctx, channel) {
-  const { note } = channel
+  const { note, sample } = channel
+  const voices = [createArf(ctx, 476, .225), createArf(ctx, 522, .203), createArf(ctx, 450, .24)]
+  let lastVoice = -1
+  let lastBark = -1
   let paw = 1
   const lastPlayed = new Map()
 
-  function chime(time, keys, spacing, volume = .085) {
+  function bark(time) {
+    // A tap on the wiggling pup can coincide with the scheduled victory bark.
+    if (time - lastBark < .29) return
+    lastBark = time
+    lastVoice = (lastVoice + (Math.random() < .5 ? 1 : 2)) % voices.length
+    sample(time, voices[lastVoice], .23, vary(.035))
+  }
+
+  function chime(time, keys, spacing, volume) {
     keys.forEach((key, i) => {
       const at = time + i * spacing
       const pitch = hz(key)
-      note(at, pitch, .62, volume, 'mallet')
-      note(at, pitch * 2.01, .27, volume * .22)
+      const last = i === keys.length - 1
+      note(at, pitch, last ? .85 : .5, volume, 'mallet')
+      note(at, pitch * 2.006, .2, volume * .19)
+      if (last) note(at, pitch / 2, .66, volume * .45, 'pluck')
     })
   }
 
-  // A short voiced "ruff" with a breathy tail and a slight upward catch.
-  function bark(time, pitch) {
-    note(time, pitch * .73, .055, .13, 'reed', pitch, .024)
-    note(time + .025, pitch, .2, .14, 'reed', pitch * .56, .018)
-    note(time + .02, 2160, .23, .14, 'noise', 480, .03)
+  // Short inharmonic resonances give the wooden buttons and crates a shared sound.
+  function knock(t, pitch, level) {
+    note(t, pitch, .16, level, 'sine', pitch * .95, .002)
+    note(t, pitch * 1.61, .095, level * .52, 'sine', pitch * 1.58, .001)
+    note(t, pitch * 4, .065, level * .61, 'noise', pitch * 3, .002)
   }
 
-  function step(time) {
+  function step(t) {
     paw = -paw
-    note(time, 275 + paw * 25, .095, .09, 'bass', 125)
-    note(time, 1650 + paw * 150, .15, .067, 'noise', 830)
-    note(time + .046, 850, .07, .038, 'noise', 540)
+    const weight = vary(.14)
+    note(t, 196 + paw * 14, .13, .043 * weight, 'bass', 135)
+    note(t, 1310 * vary(.18), .165, .037 * weight, 'noise', 620, .012)
+    note(t + .039 * weight, 2540, .113, .022, 'noise', 1260, .012)
   }
 
   const sounds = {
-    tap(t) {
-      note(t, 820, .09, .08, 'mallet', 545)
-      note(t, 360, .07, .07, 'sine', 275)
-    },
+    bark,
     step,
+    tap(t) {
+      knock(t, 581 * vary(.065), .077)
+    },
     push(t) {
-      step(t)
-      note(t, 550, .26, .17, 'noise', 1510, .064)
-      note(t + .08, 178, .19, .13, 'string', 99)
-      note(t + .09, 329, .13, .048, 'mallet', 310)
+      note(t, 580, .31, .105, 'noise', 1120, .05)
+      note(t + .042, 1640, .19, .039, 'noise', 680, .024)
+      knock(t + .11, 273 * vary(.08), .11)
     },
     blocked(t) {
-      note(t, 195, .17, .13, 'bass', 103)
-      note(t + .03, 400, .12, .04, 'string', 240)
+      knock(t, 153, .096)
+      knock(t + .052, 129, .057)
     },
     treat(t) {
-      chime(t, [76, 79, 84], .068)
-      note(t, 540, .15, .066, 'sine', 1080)
+      note(t, 2530, .075, .085, 'noise', 1560, .002)
+      note(t + .031, 1450, .093, .08, 'noise', 820, .003)
+      chime(t + .047, [76, 79, 84], .075, .068)
     },
     win(t) {
-      chime(t, [72, 76, 79, 84, 81, 84], .105, .105)
-      for (const key of [48, 60, 64, 67]) note(t + .525, hz(key), 1.28, .06, 'string')
-      bark(t + .85, 390)
+      chime(t, [72, 76, 79, 84, 81, 84], .099, .083)
+      for (const [i, key] of [48, 60, 64, 67].entries()) {
+        note(t + .48 + i * .019, hz(key), 1.3, .056, 'pluck')
+      }
+      bark(t + .865)
     },
     lose(t) {
-      note(t, 480, .26, .17, 'noise', 195)
-      note(t, 270, .17, .1, 'bass', 125)
-      note(t + .09, 357, .15, .095, 'bass', 185)
-      note(t + .25, 460, .65, .09, 'string', 233, .07)
+      note(t, 650, .24, .14, 'noise', 200)
+      note(t + .035, 182, .18, .085, 'bass', 255)
+      note(t + .13, hz(64), .41, .076, 'pluck')
+      note(t + .3, hz(60), .78, .081, 'pluck')
     },
     reset(t) {
-      note(t, 510, .28, .08, 'noise', 3300, .09)
-      chime(t, [60, 67, 72], .055, .068)
+      note(t, 540, .29, .067, 'noise', 2900, .079)
+      chime(t, [60, 67, 72], .053, .057)
     },
     hint(t) {
-      chime(t, [79, 88], .14, .069)
-    },
-    bark(t) {
-      bark(t, 350 + Math.random() * 45)
-      bark(t + .185, 333)
+      chime(t, [79, 88], .14, .058)
     },
   }
 
-  // Held keys should sound like footsteps, not a stack of simultaneous cues.
+  // Ignore repeated inputs while a longer call is still sounding.
   return name => {
     const now = ctx.currentTime
     const cooldown = name === 'blocked' ? .14 : .045

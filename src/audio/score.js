@@ -33,6 +33,15 @@ const bars = [...verse, ...verse, ...bridge, ...verse]
 const beat = 60 / 98
 const picking = [1, 2, 3, 2]
 
+// Brush down on beat two and catch the top strings on the quieter upstroke.
+function strum(note, time, chord, up) {
+  const strings = up ? [3, 2] : [1, 2, 3]
+  strings.forEach((index, i) => {
+    const at = time + .009 + i * (up ? .014 : .021)
+    note(at, hz(chord[index]), up ? .55 : .78, (up ? .022 : .029) - i * .003, 'pluck')
+  })
+}
+
 function playBeat(note, time, tick) {
   const bar = Math.floor(tick / 4) % bars.length
   const count = tick % 4
@@ -41,37 +50,45 @@ function playBeat(note, time, tick) {
   const offbeat = time + beat * .57
   const sparse = bar >= 8 && bar < 16
 
+  // Leave the end of the bridge open for the garden birds.
+  if (bar === 23 && count >= 2) {
+    if (count === 2) {
+      note(time, 1640, .15, .012, 'sine', 2160, .035)
+      note(time + .145, 1990, .18, .01, 'sine', 1490, .044)
+    }
+    return
+  }
+
   if (count % 2 === 0) {
     const bass = hz(chord[0] + (count === 2 ? 7 : 0))
-    note(time, bass, .97, .083, 'bass', bass, .018)
-    note(time, 123, .17, .038, 'sine', 63)
-  } else {
-    for (let i = 1; i < chord.length; i++) {
-      note(time + (i - 1) * .017, hz(chord[i]), .61, .022, 'string')
-    }
-    note(time, 1750, .13, .036, 'noise', 800)
-  }
-  note(offbeat, 6000, .13, .014, 'noise', 4400, .023)
-
-  // A quiet pair of bird calls in the gap just before the reprise.
-  if (bar === 23 && count === 2) {
-    note(time, 1640, .15, .012, 'sine', 2160, .035)
-    note(time + .145, 1990, .18, .01, 'sine', 1490, .044)
+    note(time, bass, count ? .84 : 1.12, count ? .061 : .075, 'bass', bass, .018)
+    if (!sparse && !count) note(time, 123, .16, .028, 'sine', 63)
+  } else if (!sparse) {
+    strum(note, time, chord, count === 3)
+    if (count === 1) note(time, 1700, .14, .028, 'noise', 850)
   }
 
-  // The second pass lets a lower, finger-picked part answer the mallet.
+  // On the second pass, alternate thumb and fingers under the lower melody.
   if (sparse) {
-    note(offbeat, hz(chord[picking[count]]), .82, .034, 'string')
+    note(offbeat, hz(chord[picking[count]]), .91, count % 2 ? .032 : .041, 'pluck')
     if (bar % 2 === 0) return
+  } else if (count % 2 && bar < 24) {
+    note(offbeat, 5200, .13, .012, 'noise', 3800, .023)
   }
+
   for (let i = 0; i < 2; i++) {
-    const key = notes[1 + count * 2 + i]
+    const index = 1 + count * 2 + i
+    const key = notes[index]
     if (!key) continue
-    const at = i ? offbeat : time
+    const at = i ? offbeat : time + .008
     const pitch = hz(key - (sparse ? 12 : 0))
-    note(at, pitch, .92, i ? .036 : .047, 'mallet')
-    note(at, pitch * 2.003, .18, .01)
-    if (bar >= 24 && !i) note(at + .025, pitch / 2, .62, .024, 'string')
+    const held = !notes[index + 1]
+    const volume = i ? .033 : count ? .041 : .047
+    note(at, pitch, held ? 1.12 : .72, volume, 'mallet')
+    note(at, pitch * 2.003, .17, volume * .13)
+    if (bar >= 24 && !i && held) {
+      note(at + .026, pitch / 2, .82, .023, 'string')
+    }
   }
 }
 

@@ -60,8 +60,8 @@ function LevelPicker({ open, close, state, select, royal }) {
       </div>
       <p className="royal"><Icon name="crown" />{royal ? 'Royal corgi unlocked!' : campaign.length + ' stars unlock the crown'}</p>
       <div className="choices">
-        <button className="action" onClick={() => open('practice')}><Icon name="book" />Tutorials</button>
-        <button className="orb" onClick={() => open('help')} aria-label="How to play" title="How to play">?</button>
+        <button className="action" onClick={() => open('practice')}>Tutorials</button>
+        <button className="action" onClick={() => open('help')}>How to play</button>
       </div>
     </Dialog>
   )
@@ -99,7 +99,7 @@ function Settings({ options, toggle, open, close, royal }) {
       </div>
       <div className="choices">
         <button className="action" onClick={() => open('help')}>How to play</button>
-        <button className="orb danger" title="Reset progress" aria-label="Reset progress" onClick={() => open('clear')}><Icon name="trash" /></button>
+        <button className="action erase" onClick={() => open('clear')}>Reset progress</button>
       </div>
       <small>Brendan “Ringleader” Bobryk</small>
     </Dialog>
@@ -132,7 +132,7 @@ function Result(props) {
       <p className="loss">{hitHazard ? 'Stepped in poop!' : 'Try a different path.'}</p>
       <div className="choices">
         <button className="action primary" onClick={() => start(level)}>Restart level</button>
-        <button className="orb" aria-label="Title screen" title="Title screen" onClick={home}><Icon name="home" /></button>
+        <button className="action" onClick={home} title="Title screen"><Icon name="home" />Home</button>
       </div>
     </Dialog>
   )

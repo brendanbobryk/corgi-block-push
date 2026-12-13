@@ -4,6 +4,7 @@ import { title } from '../art'
 import welcome from '../art/welcome.webp'
 import { campaign } from '../game/levels.js'
 import { dailyLevel } from '../game/daily.js'
+import GameTool from './GameTool'
 import Icon from './Icon'
 import './TitleScreen.css'
 
@@ -41,9 +42,7 @@ export default function TitleScreen({ state, open, select }) {
         <button onClick={() => select(dailyLevel())}><Icon name="calendar" />Daily challenge</button>
         <button onClick={() => open('practice')}><Icon name="book" />Tutorials</button>
       </nav>
-      <button className="orb title-settings" aria-label="Settings" onClick={() => open('settings')}>
-        <Icon name="settings" />
-      </button>
+      <GameTool icon="settings" onClick={() => open('settings')}>Settings</GameTool>
     </section>
   )
 }
