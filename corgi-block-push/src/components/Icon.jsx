@@ -6,6 +6,13 @@ const artwork = {
     <path d="M9 29Q20 26 31 29" stroke="#fff387" strokeWidth="3" fill="none" />
     {[[4,9],[20,4],[36,9]].map(([cx,cy]) => <circle key={cx} r="3" cx={cx} cy={cy} stroke="#a44c0b" fill="#fff396" />)}
   </>,
+  home: <path d="M3 18 20 4l17 14M8 15v20h8V23h8v12h8V15" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" fill="none" />,
+  play: <path d="M9 6c0-3 2-4 5-2l21 13q4 3 0 6L14 36c-3 2-5 1-5-2Z" />,
+  book: <path d="M20 10Q12 4 3 7v25q9-3 17 3 8-6 17-3V7q-9-3-17 3v25M9 14l5 1m12 0 5-1M9 21l5 1m12 0 5-1" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />,
+  calendar: <g stroke="currentColor" strokeWidth="2.9" fill="none" strokeLinecap="round">
+    <rect x="4" y="7" width="32" height="29" rx="4" />
+    <path d="M12 3v8M28 3v8M4 16h32m-22 9 4 4 8-8" strokeLinejoin="round" />
+  </g>,
   levels: <g fill="none" stroke="currentColor" strokeWidth="2.8">
     {[5, 22].flatMap(x => [5, 22].map(y =>
       <rect key={x + '-' + y} x={x} y={y} width="12" height="12" rx="2.2" />))}

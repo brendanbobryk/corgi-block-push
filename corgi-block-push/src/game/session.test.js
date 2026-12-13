@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { solve, createBoard } from './engine.js'
 import { campaign, practice } from './levels.js'
 import { minimum, hasCrown, nextLevel } from './progress.js'
-import { sessionReducer as reduce } from './session.js'
+import { savedRun, sessionReducer as reduce } from './session.js'
 
 test('a win records the score once and a replay preserves it until progress is cleared', () => {
   const level = campaign[0]
@@ -61,4 +61,40 @@ test('the crown needs a perfect solution on each campaign puzzle and no other re
   assert.equal(hasCrown(records), true)
   records.first += 1
   assert.equal(hasCrown(records), false)
+})
+
+test('home stops auto-walk and selecting the same puzzle keeps committed moves', () => {
+  const initial = reduce({ revision: 0 }, { type: 'clear' })
+  const walking = reduce(initial, { type: 'tap', index: 6 })
+  assert.ok(walking.round.path.length)
+  const title = reduce(walking, { type: 'title' })
+  assert.deepEqual(title.round.path, [])
+  const resume = reduce(title, { type: 'select', level: title.level })
+  assert.equal(resume.round.board, walking.round.board)
+  assert.equal(reduce(resume, { type: 'walk', tick: walking.round.tick }), resume)
+  const lesson = reduce(title, { type: 'select', level: practice[0] })
+  assert.equal(lesson.atTitle, false)
+  assert.equal(lesson.level, practice[0])
+  assert.equal(lesson.round.board.moves, 0)
+  assert.equal(lesson.progress, initial.progress)
+})
+
+test('home after a win offers the next puzzle, while a loss requires a fresh attempt', () => {
+  const initial = reduce({ revision: 0 }, { type: 'clear' })
+  const won = solve(initial.round.board).reduce((s, direction) => reduce(s, { type: 'move', direction }), initial)
+  const hazard = reduce(won, { type: 'select', level: practice[1] })
+  const right = { type: 'move', direction: 'right' }
+  const lost = reduce(reduce(hazard, right), right)
+  assert.equal(lost.round.board.status, 'lost')
+  for (const [result, expected] of [[won, campaign[1]], [lost, practice[1]]]) {
+    const title = reduce(result, { type: 'title' })
+    assert.equal(title.atTitle, true)
+    assert.equal(title.level, expected)
+    assert.deepEqual(title.round.board, createBoard(expected))
+    assert.deepEqual(savedRun(title), savedRun(result))
+    assert.equal(title.progress.records.first, 7)
+    const cleared = reduce(title, { type: 'clear' })
+    assert.equal(cleared.atTitle, true)
+    assert.deepEqual(savedRun(cleared), { id: 'first', steps: [] })
+  }
 })

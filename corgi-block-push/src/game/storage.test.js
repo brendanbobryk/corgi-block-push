@@ -1,3 +1,4 @@
+import { initSession, savedRun, sessionReducer as reduce } from './session.js'
 import { recordWin } from './progress.js'
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
@@ -60,4 +61,20 @@ test('corrupt or unavailable storage falls back to playable defaults', () => {
   assert.equal(store('options', defaults), false)
   assert.deepEqual(loadOptions(), { ...defaults, motion: false })
   assert.deepEqual(loadRun(), { level: campaign[0], steps: [] })
+})
+
+test('launch waits for Play or Continue and preserves a saved push', () => {
+  assert.equal(initSession().atTitle, true)
+  const saved = { id: 'first', steps: ['right', 'right'] }
+  store('session', saved)
+  const title = initSession()
+  assert.equal(title.atTitle, true)
+  assert.deepEqual(savedRun(title), saved)
+  for (const type of ['move', 'tap', 'walk', 'hint']) {
+    assert.equal(reduce(title, { type, direction: 'left', index: 16 }), title)
+  }
+  const active = reduce(title, { type: 'select', level: campaign[0] })
+  assert.equal(active.atTitle, false)
+  assert.deepEqual(active.round.board.crates, [8, 18])
+  assert.equal(active.round.board.moves, 2)
 })

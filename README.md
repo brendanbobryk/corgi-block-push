@@ -12,6 +12,12 @@ Help a tricolor corgi find a biscuit and get home. Push wooden crates out of the
   <img src="corgi-block-push/src/art/house.webp" width="90" alt="Home">
 </p>
 
+## Start playing
+
+Each launch opens the backyard title screen. Choose **Play** for the first puzzle or **Continue** to return to your saved position. Pressing Enter from the title screen also starts play. You can jump straight to **Choose level**, **Tutorials**, the **Daily challenge** or the settings gear.
+
+Tap the house in the upper left during play to return to the title screen. This stops any queued walk and saves the last step you took. Switching apps briefly keeps you on the same screen.
+
 ## How to play
 
 | Action | Touch or mouse | Keyboard |
@@ -29,9 +35,9 @@ You can push one crate at a time. The space behind it must be open. A crate can�
 
 - **Campaign** has 15 puzzles, from Starter to Expert. Each has a star for reaching home in the minimum number of moves. Earn all 15 to unlock the royal crown.
 - **Daily challenge** uses your local date. Everyone on the same date gets the same puzzle. Completing it on consecutive days builds a streak.
-- **Practice** contains the three original tutorials and the open playground.
+- **Tutorials** contains the three original tutorials and the open playground.
 
-Tap the grid icon or level name to open the level picker during play. Settings includes the original pixel corgi, independent music and sound controls, an animation toggle, and a confirmed progress reset. Sound starts with the first interaction.
+Tap the level name to open the level picker during play. Settings includes the original pixel corgi, independent music and sound controls, an animation toggle, and a confirmed progress reset. Sound starts with the first interaction.
 
 ## Run locally
 
@@ -57,7 +63,7 @@ npm run preview
 
 Serve the contents of `corgi-block-push/dist/` over HTTPS. Relative asset paths work at the site root and under a subdirectory. After the first successful online load, a service worker caches the production game for offline play. On supported devices, add the game to the home screen for standalone play. Close all open game tabs to activate a downloaded update.
 
-Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Practice. Changing puzzles starts a new attempt. Reloading restores the current position and move count. After a loss, reloading starts that level from move zero.
+Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Tutorials. Changing puzzles starts a new attempt. Continue restores the current position and move count. After a loss, the next attempt starts at move zero.
 
 ## Development
 

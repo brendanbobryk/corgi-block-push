@@ -36,7 +36,7 @@ function Rating({ level, best }) {
     : <span className="rating" aria-label="Completed"><Icon name="check" /></span>
 }
 
-function LevelPicker({ open, state, start, isPractice, royal }) {
+function LevelPicker({ open, close, state, select, royal }) {
   const { level, progress } = state
   const { records, streak } = progress
   const [today, setToday] = useState(() => dailyLevel())
@@ -57,28 +57,9 @@ function LevelPicker({ open, state, start, isPractice, royal }) {
   yesterday.setDate(yesterday.getDate() - 1)
   const count = streak && streak.day >= dayStamp(yesterday) ? streak.count : 0
 
-  function choose(item) {
-    if (item.id === level.id && state.round.board.status === 'playing') open(null)
-    else start(item)
-  }
-
-  if (isPractice) return (
-    <Dialog title="Practice" close={() => open('levels')}>
-      <p>Try each move at your own pace.</p>
-      {practice.map((item, i) => (
-        <button key={item.id} className="action lesson" onClick={() => choose(item)}>
-          <img src={[art.bone, art.poop, art.crate, art.puppy.down][i]} alt="" />
-          {item.name}
-          <Rating level={item} best={records[item.id]} />
-        </button>
-      ))}
-      <button className="link" onClick={() => open('levels')}>Back to levels</button>
-    </Dialog>
-  )
-
   return (
-    <Dialog title="Levels" close={() => open(state.round.board.status === 'won' ? 'result' : null)}>
-      <button className="daily-card" onClick={() => choose(today.id === 'daily:' + dayStamp() ? today : dailyLevel())}>
+    <Dialog title="Levels" close={close}>
+      <button className="daily-card" onClick={() => select(today.id === 'daily:' + dayStamp() ? today : dailyLevel())}>
         <span>Daily challenge<small>{count ? count + '-day streak' : 'A new puzzle every day'}</small></span>
         <Rating level={today} best={records[today.id]} />
       </button>
@@ -92,23 +73,41 @@ function LevelPicker({ open, state, start, isPractice, royal }) {
             aria-current={level.id === item.id ? 'step' : undefined}
             title={item.name + ' · ' + item.difficulty + (records[item.id] ? ' · Best ' + records[item.id] : '')}
             aria-label={item.name + ', ' + item.difficulty + (records[item.id] ? ', best ' + records[item.id] : '')}
-            onClick={() => choose(item)}>
+            onClick={() => select(item)}>
             {index + 1}
             <Rating level={item} best={records[item.id]} />
           </button>)}
       </div>
       <p className="royal"><Icon name="crown" />{royal ? 'Royal corgi unlocked!' : 'Earn all 15 stars to unlock a crown!'}</p>
-      <button className="action secondary" onClick={() => open('practice')}>Practice puzzles</button>
+      <button className="action secondary" onClick={() => open('practice')}>Tutorials</button>
       <button className="link" onClick={() => open('help')}>How to play</button>
     </Dialog>
   )
 }
 
-function Settings({ options, toggle, open, royal }) {
+function Tutorials({ state, select, open, close }) {
+  const pictures = [art.bone, art.poop, art.crate, art.puppy.down]
+  const tips = ['Pick up the treat and get home.', 'Find a safe path around the poop.',
+    'Make room to push the crates.', 'Explore at your own pace.']
+  return (
+    <Dialog title="Tutorials" close={close}>
+      {practice.map((item, i) => (
+        <button key={item.id} className="action lesson" onClick={() => select(item)}>
+          <img src={pictures[i]} alt="" />
+          <span>{item.name}<small>{tips[i]}</small></span>
+          <Rating level={item} best={state.progress.records[item.id]} />
+        </button>
+      ))}
+      <button className="link" onClick={() => open('help')}>How to play</button>
+    </Dialog>
+  )
+}
+
+function Settings({ options, toggle, open, close, royal }) {
   const labels = { music: 'Music', effects: 'Sound effects', motion: 'Animations', classic: 'Pixel corgi' }
   if (royal) labels.crown = 'Royal crown'
   return (
-    <Dialog title="Settings" close={() => open(null)}>
+    <Dialog title="Settings" close={close}>
       <div className="switches">
         {Object.entries(labels).map(([key, label]) =>
           <button role="switch" aria-checked={options[key]} key={key} onClick={() => toggle(key)}>
@@ -124,9 +123,9 @@ function Settings({ options, toggle, open, royal }) {
   )
 }
 
-function Guide({ open }) {
+function Guide({ close }) {
   return (
-    <Dialog title="How to play" close={() => open(null)}>
+    <Dialog title="How to play" close={close}>
       <div className="guide">
         <p><img src={art.puppy.down} alt="" />Swipe to take one step or tap a clear tile to walk there.</p>
         <p><img src={art.crate} alt="" />Walk into a crate to push it one tile. You can’t pull it back. Restart to try again.</p>
@@ -135,7 +134,7 @@ function Guide({ open }) {
         <p><img src={art.star} alt="" />Finish in the fewest possible moves to earn a perfect star.</p>
       </div>
       <p className="keys">Arrows or WASD to move<br />R to restart · H for a hint</p>
-      <button className="action primary" onClick={() => open(null)}>Got it!</button>
+      <button className="action primary" onClick={close}>Got it!</button>
     </Dialog>
   )
 }
@@ -156,13 +155,14 @@ function Celebration() {
   return <canvas className="confetti" ref={canvas} aria-hidden="true" />
 }
 
-function Result({ state, options, start, open, royal }) {
+function Result({ state, options, start, open, home, royal }) {
   const { level, round: { board }, previousBest, progress } = state
   if (board.status === 'lost') return (
     <Dialog title="Attempt over">
       <img className="reward" src={board.hazards.includes(board.dog) ? art.poop : art.puppy.down} alt="" />
       <p>{board.hazards.includes(board.dog) ? 'Your corgi stepped in poop. ' : ''}Restart the puzzle to try again.</p>
       <button className="action primary" onClick={() => start(level)}>Restart level</button>
+      <button className="link" onClick={home}>Title screen</button>
     </Dialog>
   )
 
@@ -194,22 +194,23 @@ function Result({ state, options, start, open, royal }) {
         <button className="action secondary" onClick={() => start(level)}>Replay</button>
         {next && <button className="action secondary" onClick={() => open('levels')}>Levels</button>}
       </div>
+      <button className="link" onClick={home}>Title screen</button>
     </Dialog>
   )
 }
 
 export default function Menus(props) {
-  const { menu, open, clear } = props
+  const { menu, close, clear } = props
   switch (menu) {
-    case 'levels':
-    case 'practice': return <LevelPicker key={menu} {...props} isPractice={menu === 'practice'} />
+    case 'levels': return <LevelPicker {...props} />
+    case 'practice': return <Tutorials {...props} />
     case 'settings': return <Settings {...props} />
-    case 'help': return <Guide open={open} />
+    case 'help': return <Guide close={close} />
     case 'clear': return (
-      <Dialog title="Reset progress?" close={() => open('settings')}>
+      <Dialog title="Reset progress?" close={close}>
         <p>This clears all your records, perfect stars, daily streak and current puzzle on this device.</p>
         <p>This permanently deletes your progress.</p>
-        <button className="action primary" onClick={() => open('settings')}>Keep progress</button>
+        <button className="action primary" onClick={close}>Keep progress</button>
         <button className="action erase" onClick={clear}>Clear everything</button>
       </Dialog>
     )

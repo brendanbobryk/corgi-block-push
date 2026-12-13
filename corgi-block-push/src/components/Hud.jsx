@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import Icon from './Icon'
 import { bone, house, title } from '../art'
 
-export function Header({ open }) {
+export function Header({ open, home }) {
   return (
     <header>
-      <button className="orb" aria-label="Levels" title="Levels and daily challenge" onClick={() => open('levels')}>
-        <Icon name="levels" />
+      <button className="orb" aria-label="Title screen" title="Title screen" onClick={home}>
+        <Icon name="home" />
       </button>
       <h1 aria-label="Corgi Block Push">
         <img src={title} alt="Corgi Block Push" />
@@ -23,6 +23,7 @@ export function Score({ level, best, moves, open }) {
     <div className="scorebar">
       <div className="stat"><Icon name="paw" /><div>Moves<strong key={moves}>{moves}</strong></div></div>
       <button className="level-name" onClick={() => open('levels')} aria-label={level.name + ', select level'}>
+        <Icon name="levels" />
         {level.difficulty === 'Practice' ? (level.id === '13' ? 'Free play' : 'Lesson ' + (Number(level.id) + 1)) : level.name}
       </button>
       <div className="stat"><Icon name="trophy" /><div>Best<strong>{best ?? '–'}</strong></div></div>

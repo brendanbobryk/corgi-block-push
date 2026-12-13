@@ -10,12 +10,16 @@
 | `src/game/levels.js` and `daily.js` | Authored puzzles and seeded daily challenges |
 | `src/game/round.js` and `session.js` | Input, timed steps, saved routes, level changes and wins |
 | `src/game/progress.js` and `storage.js` | Stars, crown, streaks and validated browser saves |
-| `src/components/` | Board, pointer gestures, controls and dialogs |
+| `src/components/` | Title screen, board, pointer gestures, controls and dialogs |
 | `src/audio/` | Web Audio instruments, original score and interaction cues |
 | `src/art/` | Optimized artwork and classic pixel sprites |
 | `vite.config.js` and `sw.js` | Production caching, versioning and offline launch |
 
 The game runs entirely on the client. React renders the current board. The reducer uses the same move rules for keyboard, swipes and queued steps. Walking to a distant tile avoids hazards and never pushes a crate. Moving onto an adjacent hazard or crate is a deliberate action. Moves are final within an attempt. The game stores directions for replay on reload. Restarting or losing clears the route and any queued steps, so the same puzzle starts from its initial position.
+
+## Title screen and saves
+
+Every launch begins at the title screen. The session loads the saved puzzle behind it and ignores board input until play begins. Selecting the current puzzle resumes it. Selecting a different puzzle or pressing Restart starts a fresh attempt. Both the home button and a fresh launch offer the next puzzle after a win, or the same puzzle at move zero after a loss. The browser stores only the puzzle ID and steps for the current attempt.
 
 ## Board animation
 

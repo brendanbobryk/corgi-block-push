@@ -125,7 +125,12 @@ h1 img { width: 100%; aspect-ratio: 790 / 292; }
 }
 .stat .icon { width: calc(24 * var(--unit)); height: auto; color: #9a570e; }
 .stat .paw { width: calc(22 * var(--unit)); color: #24715b; }
+.level-name .levels { width: .69em; height: .69em; color: var(--honey); }
 .level-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
   color: var(--ink);
   font: 700 max(20px, 27 * var(--unit))/1 var(--display);
   text-shadow: 0 1px 2px #133529;
@@ -205,5 +210,5 @@ button.orb:active, .tool:active .orb, .level-name:active { transform: translateY
 @media (max-width: 340px), (orientation: portrait) and (max-height: 530px), (orientation: landscape) and (max-width: 640px) {
   .level-name { font-size: 18px; }
   .mission { font-size: 17px; }
-  .stat .icon { display: none; }
+  .stat .icon, .level-name .levels { display: none; }
 }

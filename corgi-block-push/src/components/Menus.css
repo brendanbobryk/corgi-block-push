@@ -155,7 +155,8 @@
 }
 span.rating { border-radius: 50%; padding: 3px; color: #113431; background: #a6d5ac; }
 .level-grid .rating { width: 19px; height: 19px; position: absolute; top: -6px; right: -5px; }
-.lesson { gap: 14px; justify-content: flex-start; padding: 9px 12px; }
+.lesson { gap: 11px; justify-content: flex-start; padding: 11px; text-align: left; }
+.lesson small { display: block; color: #fef1ce; font: 600 13px/1.25 'DM Sans', sans-serif; margin-top: 3px; }
 .lesson > img:first-child { width: 38px; height: 40px; object-fit: contain; }
 .lesson .rating { margin-left: auto; }
 
