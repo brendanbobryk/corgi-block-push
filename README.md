@@ -28,7 +28,7 @@ The space behind a crate must be clear. A crate cannot cover the biscuit, doghou
 
 Tap the house to return to the title screen or the level name to switch puzzles. Settings controls music, sound effects, animations and the original pixel skin. Sound starts with the first interaction. A reset of all progress requires confirmation.
 
-Finish a campaign puzzle in the minimum number of moves to earn a star. All 15 stars unlock the crown. Solving the daily puzzle on consecutive days builds a streak.
+Finish a campaign puzzle in the minimum number of moves to earn a star. All 15 stars unlock the crown. Solving the daily puzzle on consecutive days builds a streak. Tap the corgi in the doorway after a win to see his waddle again. Turning off Animations keeps the raised-paw pose still.
 
 ## Development
 

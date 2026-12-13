@@ -13,6 +13,10 @@
 }
 
 :root {
+  --cedar: url("./art/cedar.webp");
+  --wood-green: url("./art/pine.webp");
+  --wood-gold: url("./art/honey.webp");
+  --wood-round: url("./art/pine-dial.webp");
   --ink: #fff9e8;
   --honey: #ffda83;
   --pine: #13463a;

@@ -65,50 +65,39 @@
   animation: garden-in .32s ease-out;
 }
 .title-actions button {
-  --rim: #103f30;
-  --edge: #083f35;
-  --glint: #c7ffd657;
-  --lip: #0f4836ba;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 94%;
   height: max(45px, 53 * var(--u));
-  padding-left: 1.26em;
-  color: #fff9e4;
-  border-radius: .84em;
-  border: max(2px, 2.3 * var(--u)) solid #ffdf99;
-  background: linear-gradient(#389774, #20775e 48%, #136352 53%, #135547);
-  box-shadow: 0 0 0 1.6px var(--rim), 0 5px 0 var(--edge), 0 9px 10px #1b290683,
-    inset 0 2px 1px var(--glint), inset 0 -3px var(--lip);
-  font: 700 max(19px, 23 * var(--u))/1 var(--display);
-  text-shadow: 0 2px 2px #073430;
-  transition: transform .13s ease-out, filter .13s;
+  padding: 0 0 .12em 1.26em;
+  color: #fff3c9;
+  border-radius: 14% / 45%;
+  background: var(--wood-green) center / 100% 100% no-repeat;
+  font: 700 max(19px, 24 * var(--u))/1 var(--display);
+  text-shadow: 0 2px 1px #102d17;
+  filter: drop-shadow(0 5px 3px #1f1d0899) brightness(var(--light, 1));
+  transition: transform .14s ease-out, filter .14s;
 }
 .title-actions .icon {
   width: 1em;
   height: 1em;
   position: absolute;
   left: 11%;
-  color: #ffe39d;
-  filter: drop-shadow(0 2px 1px #154237);
+  color: #ffdf91;
+  filter: drop-shadow(0 2px 1px #143210);
 }
 .title-actions .launch {
-  --rim: #84431a;
-  --edge: #814116;
-  --glint: #fffedb;
-  --lip: #cb7121a3;
   margin-bottom: max(4px, 6 * var(--u));
   padding-left: 0;
   gap: .38em;
   width: 100%;
   height: max(59px, 75 * var(--u));
-  color: #5b3010;
+  color: #502304;
   font-size: max(29px, 38 * var(--u));
-  border-color: #fff2b6;
-  background: linear-gradient(#ffeb9e, #ffcf54 48%, #ffbf43 52%, #ffad34);
-  text-shadow: 0 2px 1px #fff4b4;
+  background-image: var(--wood-gold);
+  text-shadow: 0 1px 1px #fff1aa;
   overflow: hidden;
   isolation: isolate;
 }
@@ -116,7 +105,7 @@
   position: static;
   width: .85em;
   height: .85em;
-  color: #774013;
+  color: #653008;
   filter: drop-shadow(0 2px 0 #fff2aa);
 }
 .launch span { font-size: .82em; }
@@ -129,7 +118,7 @@
 .launch::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 6% 3% 13%;
   z-index: -1;
   background: linear-gradient(110deg, transparent 38%, #fff9cd6b 48%, #fff9cd6b 53%, transparent 61%);
   animation: sunshine 6s 1s ease-in-out infinite both;
@@ -141,9 +130,9 @@
 @keyframes title-in { from { opacity: 0; transform: translateY(-10%) scale(.95); } }
 @keyframes garden-in { from { opacity: 0; transform: translateY(10px); } }
 @media (hover: hover) {
-  .title-actions button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .title-actions button:hover { transform: translateY(-2px); --light: 1.1; }
 }
-.title-actions button:active { transform: translateY(3px); filter: brightness(.95); }
+.title-actions button:active { transform: translateY(3px) scale(.98); --light: .95; }
 @media (orientation: landscape) {
   .title-screen {
     --u: min(var(--width) / 855, var(--height) / 522, 1.52px);

@@ -1,4 +1,7 @@
 import { useMemo } from 'react'
+import { preload } from 'react-dom'
+import houseScene from './art/homecoming.webp'
+import gait from './art/waddle.webp'
 import { audio } from './audio'
 import Board from './components/Board'
 import { Controls, Header, Mission, Score, Status } from './components/Hud'
@@ -14,6 +17,12 @@ export default function App() {
   const { atTitle, level, round, progress: { records }, revision } = state
   const { open, home, select, start } = actions
   const royal = useMemo(() => hasCrown(records), [records])
+
+  // Let the illustration and walk cycle load during play, before the first win.
+  if (!atTitle) {
+    preload(houseScene, { as: 'image', fetchPriority: 'low' })
+    preload(gait, { as: 'image', fetchPriority: 'low' })
+  }
 
   return (
     <main className={options.motion ? '' : 'still'} onPointerDownCapture={audio.unlock}

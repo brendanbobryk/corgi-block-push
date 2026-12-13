@@ -1,4 +1,16 @@
 const artwork = {
+  sun: <>
+    <circle cx="20" cy="20" r="10" />
+    {Array.from({ length: 8 }, (_, i) =>
+      <path key={i} transform={'rotate(' + i * 45 + ' 20 20)'} d="M18 5q2-7 4 0l.5 2h-5Z" />)}
+  </>,
+  music: <path d="M14 9 35 4v24a7 6 0 1 1-4-5.4V13l-13 3v15a7 6 0 1 1-4-5.4Z" />,
+  effects: <>
+    <path d="M3 14h7L21 5v30l-11-9H3Z" />
+    <path d="M27 13q7 7 0 14M32 8q12 12 0 24" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" />
+  </>,
+  motion: <path d="M24 1Q26 17 39 19 26 21 24 37 22 21 9 19 22 17 24 1M8 21Q9 29 16 30 9 31 8 39 7 31 0 30 7 29 8 21M8 1Q9 7 15 8 9 9 8 15 7 9 1 8 7 7 8 1" />,
+  trash: <path d="M6 10h28M9 10l2 25h18l2-25M15 10V5h10v5m-8 7v11m6-11v11" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />,
   crown: <>
     <path d="M4 9 13 17 20 4 27 17 36 9 32 33Q20 30 8 33Z" stroke="#8f3b03" strokeLinejoin="round" strokeWidth="3" fill="#ffb419" />
     <path d="M8 15 14 20 20 10 26 20 32 15 31 24 9 24Z" fill="#fff069"/>

@@ -1,33 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import confetti from 'canvas-confetti'
+import { useEffect, useState } from 'react'
+import Dialog from './Dialog'
+import Homecoming from './Homecoming'
 import { dailyLevel, dayStamp } from '../game/daily.js'
 import { campaign, practice } from '../game/levels.js'
-import { minimum, nextLevel } from '../game/progress.js'
+import { minimum } from '../game/progress.js'
 import * as art from '../art'
 import Icon from './Icon'
 import './Menus.css'
-
-function Dialog({ title, close, children }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const dialog = ref.current
-    dialog.showModal()
-    dialog.focus({ preventScroll: true })
-    return () => dialog.close()
-  }, [])
-
-  return (
-    <dialog className="popup" aria-labelledby="menu-heading" ref={ref}
-      onCancel={event => { event.preventDefault(); close?.() }}
-      onClick={event => { if (event.target === event.currentTarget) close?.() }}>
-      <section className="sheet">
-        <h2 id="menu-heading">{title}</h2>
-        {close && <button className="orb dismiss" onClick={close} aria-label="Close"><Icon name="close" /></button>}
-        <div className="contents">{children}</div>
-      </section>
-    </dialog>
-  )
-}
 
 function Rating({ level, best }) {
   if (!best) return null
@@ -60,7 +39,8 @@ function LevelPicker({ open, close, state, select, royal }) {
   return (
     <Dialog title="Levels" close={close}>
       <button className="daily-card" onClick={() => select(dailyLevel())}>
-        <span>Daily challenge<small>{count ? count + '-day streak' : 'A new puzzle every day'}</small></span>
+        <Icon name="sun" />
+        <span>Daily challenge<small>{count ? count + '-day streak' : 'Fresh puzzle every day'}</small></span>
         <Rating level={today} best={records[today.id]} />
       </button>
       <div className="totals">
@@ -69,7 +49,7 @@ function LevelPicker({ open, close, state, select, royal }) {
       </div>
       <div className="level-grid">
         {campaign.map((item, index) =>
-          <button className={'action ' + (records[item.id] ? 'primary' : '')} key={item.id}
+          <button className={records[item.id] ? 'cleared' : undefined} key={item.id}
             aria-current={level.id === item.id ? 'step' : undefined}
             title={item.name + ' · ' + item.difficulty + (records[item.id] ? ' · Best ' + records[item.id] : '')}
             aria-label={item.name + ', ' + item.difficulty + (records[item.id] ? ', best ' + records[item.id] : '')}
@@ -78,9 +58,11 @@ function LevelPicker({ open, close, state, select, royal }) {
             <Rating level={item} best={records[item.id]} />
           </button>)}
       </div>
-      <p className="royal"><Icon name="crown" />{royal ? 'Royal corgi unlocked!' : 'Earn all ' + campaign.length + ' stars to unlock a crown!'}</p>
-      <button className="action secondary" onClick={() => open('practice')}>Tutorials</button>
-      <button className="link" onClick={() => open('help')}>How to play</button>
+      <p className="royal"><Icon name="crown" />{royal ? 'Royal corgi unlocked!' : campaign.length + ' stars unlock the crown'}</p>
+      <div className="choices">
+        <button className="action" onClick={() => open('practice')}><Icon name="book" />Tutorials</button>
+        <button className="orb" onClick={() => open('help')} aria-label="How to play" title="How to play">?</button>
+      </div>
     </Dialog>
   )
 }
@@ -91,13 +73,13 @@ function Tutorials({ state, select, open, close }) {
   return (
     <Dialog title="Tutorials" close={close}>
       {practice.map(item => (
-        <button key={item.id} className="action lesson" onClick={() => select(item)}>
+        <button key={item.id} title={item.tip} className="action lesson" onClick={() => select(item)}>
           <img src={lessonIcons[item.icon]} alt="" />
-          <span>{item.name}<small>{item.tip}</small></span>
+          <span>{item.name}</span>
           <Rating level={item} best={state.progress.records[item.id]} />
         </button>
       ))}
-      <button className="link" onClick={() => open('help')}>How to play</button>
+      <button className="action primary" onClick={() => open('help')}>How to play</button>
     </Dialog>
   )
 }
@@ -110,14 +92,16 @@ function Settings({ options, toggle, open, close, royal }) {
       <div className="switches">
         {Object.entries(labels).map(([key, label]) =>
           <button role="switch" aria-checked={options[key]} key={key} onClick={() => toggle(key)}>
+            {key === 'classic' ? <img src={art.classic.down} alt="" /> : <Icon name={key} />}
             {label}
-            {key === 'classic' && <img src={art.classic.down} alt="" />}
             <span aria-hidden="true">{options[key] ? 'On' : 'Off'}</span>
           </button>)}
       </div>
-      <button className="action" onClick={() => open('help')}>How to play</button>
-      <button className="link danger" onClick={() => open('clear')}>Reset progress</button>
-      <small>Created by Brendan “Ringleader” Bobryk</small>
+      <div className="choices">
+        <button className="action" onClick={() => open('help')}>How to play</button>
+        <button className="orb danger" title="Reset progress" aria-label="Reset progress" onClick={() => open('clear')}><Icon name="trash" /></button>
+      </div>
+      <small>Brendan “Ringleader” Bobryk</small>
     </Dialog>
   )
 }
@@ -126,11 +110,11 @@ function Guide({ close }) {
   return (
     <Dialog title="How to play" close={close}>
       <div className="guide">
-        <p><img src={art.puppy.down} alt="" />Swipe to take one step or tap a clear tile to walk there.</p>
-        <p><img src={art.crate} alt="" />Walk into a crate to push it one tile. You can’t pull it back. Restart to try again.</p>
-        <p><img src={art.poop} alt="" />Avoid poop. Stepping in it ends the attempt and requires a restart.</p>
-        <p><img src={art.bone} alt="" />Pick up the treat, then get to the red doghouse.</p>
-        <p><img src={art.star} alt="" />Finish in the fewest possible moves to earn a perfect star.</p>
+        <p><img src={art.puppy.down} alt="" />Swipe one step or tap a clear tile to walk there.</p>
+        <p><img src={art.crate} alt="" />Push crates one tile at a time. You can’t pull them back.</p>
+        <p><img src={art.poop} alt="" />Stepped in poop? Restart the level.</p>
+        <p><img src={art.bone} alt="" />Grab the treat, then head home.</p>
+        <p><img src={art.star} alt="" />Use the fewest moves to earn a star.</p>
       </div>
       <p className="keys">Arrows or WASD to move<br />R to restart · H for a hint</p>
       <button className="action primary" onClick={close}>Got it!</button>
@@ -138,63 +122,18 @@ function Guide({ close }) {
   )
 }
 
-function Celebration() {
-  const canvas = useRef(null)
-  useEffect(() => {
-    const burst = confetti.create(canvas.current, { resize: true })
-    for (const x of [.08, .92]) {
-      burst({
-        particleCount: 30, angle: x < .5 ? 60 : 120, spread: 58, origin: { x, y: .77 },
-        colors: ['#f6d38a', '#b77734', '#73988b', '#ffd9b2', '#fff6e2'],
-        scalar: .84, startVelocity: 32, ticks: 140, gravity: .83,
-      })
-    }
-    return () => burst.reset()
-  }, [])
-  return <canvas className="confetti" ref={canvas} aria-hidden="true" />
-}
-
-function Result({ state, options, start, open, home, royal }) {
-  const { level, round: { board }, previousBest, progress } = state
+function Result(props) {
+  const { state: { level, round: { board } }, start, home } = props
+  if (board.status === 'won') return <Homecoming {...props} />
   const hitHazard = board.hazards.includes(board.dog)
-  if (board.status === 'lost') return (
+  return (
     <Dialog title="Attempt over">
       <img className="reward" src={hitHazard ? art.poop : art.puppy.down} alt="" />
-      <p>{hitHazard ? 'Your corgi stepped in poop. ' : ''}Restart the puzzle to try again.</p>
-      <button className="action primary" onClick={() => start(level)}>Restart level</button>
-      <button className="link" onClick={home}>Title screen</button>
-    </Dialog>
-  )
-
-  const next = nextLevel(level)
-  const target = minimum(level)
-  const perfect = board.moves === target
-  const record = previousBest != null && previousBest > board.moves
-  const daily = level.difficulty === 'Daily'
-  const unlocked = royal && campaign.includes(level) && previousBest !== target && perfect
-  const heading = unlocked ? 'Royal corgi!' : perfect ? 'Perfect!' : record ? 'New record!' : 'Home safe!'
-  const label = next ? (next.difficulty === 'Practice' ? 'Next puzzle' : 'Next level') : 'Choose level'
-  return (
-    <Dialog title={heading}>
-      {options.motion && <Celebration />}
-      <div className="prize">
-        <img className="reward" src={perfect ? art.star : art.house} alt="" />
-        <img src={options.classic ? art.classic.down : art.puppy.down} alt="" />
-        {royal && options.crown && <Icon name="crown" />}
+      <p className="loss">{hitHazard ? 'Stepped in poop!' : 'Try a different path.'}</p>
+      <div className="choices">
+        <button className="action primary" onClick={() => start(level)}>Restart level</button>
+        <button className="orb" aria-label="Title screen" title="Title screen" onClick={home}><Icon name="home" /></button>
       </div>
-      <p className="outcome">{daily ? progress.streak.count + '-day streak' : level.name + ' complete!'}</p>
-      <div className="summary">
-        <div>Moves<strong>{board.moves}</strong></div>
-        <div>Best<strong>{progress.records[level.id]}</strong></div>
-        <div>Perfect<strong>{target}</strong></div>
-      </div>
-      <p>{unlocked ? 'All ' + campaign.length + ' stars! You unlocked the crown.' : perfect ? 'You found the shortest route!' : 'Earn a star in ' + target + ' moves.'}</p>
-      <button className="action primary" onClick={() => next ? start(next) : open('levels')}>{label}</button>
-      <div className="row">
-        <button className="action secondary" onClick={() => start(level)}>Replay</button>
-        {next && <button className="action secondary" onClick={() => open('levels')}>Levels</button>}
-      </div>
-      <button className="link" onClick={home}>Title screen</button>
     </Dialog>
   )
 }
@@ -208,8 +147,7 @@ export default function Menus(props) {
     case 'help': return <Guide close={close} />
     case 'clear': return (
       <Dialog title="Reset progress?" close={close}>
-        <p>This clears all your records, perfect stars, daily streak and current puzzle on this device.</p>
-        <p>This permanently deletes your progress.</p>
+        <p>This permanently clears your records, stars, daily streak and current puzzle on this device.</p>
         <button className="action primary" onClick={close}>Keep progress</button>
         <button className="action erase" onClick={clear}>Clear everything</button>
       </Dialog>
