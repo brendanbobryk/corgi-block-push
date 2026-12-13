@@ -158,8 +158,7 @@
   50% { opacity: 1; scale: 1; rotate: 75deg; }
 }
 .still .stride, .still .waddle, .still .stride::after { animation: none !important; }
-.doorway[data-gender="female"] { --build: .9; }
-.doorway { scale: var(--build, 1) 1; transform-origin: center bottom; }
-.doorway[data-age="puppy"] { scale: calc(.91 * var(--build, 1)) .84; }
+.doorway { transform-origin: center bottom; }
+.doorway[data-age="puppy"] { scale: .88; }
 .doorway[data-pixel="true"] { image-rendering: pixelated; }
 .doorway[data-pixel="true"] .stride { top: 12%; }

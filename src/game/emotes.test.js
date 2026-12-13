@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { emoteDurations, watchIdle } from './emotes.js'
 
 // A visible page with a controllable monotonic clock and exactly one timer.
-function page(motion = true) {
+function page(motion = true, between = null) {
   let now = 0, timer
   const view = Object.assign(new EventTarget(), {
     document: new EventTarget(),
@@ -18,7 +18,7 @@ function page(motion = true) {
     },
   })
   const poses = [], actions = []
-  const stop = watchIdle(view, { motion, show: pose => poses.push(pose), dispatch: action => actions.push(action) })
+  const stop = watchIdle(view, { motion, between, show: pose => poses.push(pose), dispatch: action => actions.push(action) })
   function advance(ms) {
     const end = now + ms
     while (timer && timer.at <= end) {
@@ -86,4 +86,13 @@ test('background time, restored pages and discarded observers never carry over i
   input('click')
   advance(300_000)
   assert.deepEqual(actions, [])
+})
+
+test('title head tilt starts and ends with the same standing pose', () => {
+  const { advance, poses, stop } = page(true, 'stand')
+  advance(27_000)
+  const tilt = poses.indexOf('tilt')
+  assert.equal(poses[tilt - 1], 'stand')
+  assert.equal(poses[tilt + 1], 'stand')
+  stop()
 })

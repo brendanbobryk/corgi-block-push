@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useReducer, useState } from 'react'
 import { audio } from './audio'
-import { corgiArt } from './art'
 import { STEP_MS } from './components/useBoardMotion'
 import { initSession, savedRun, sessionReducer } from './game/session.js'
 import { defaults, loadOptions, store } from './game/storage.js'
@@ -17,12 +16,6 @@ function useOptions() {
     audio.configure(options)
     store('options', options)
   }, [options])
-
-  // Warm just this look’s three directions and idle sheet before the first step.
-  const art = corgiArt(options)
-  useEffect(() => {
-    for (const src of [art.down, art.right, art.up, art.emotes]) new Image().src = src
-  }, [art])
 
   function change(changes) {
     const value = { ...options, ...changes }

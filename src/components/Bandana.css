@@ -1,5 +1,6 @@
 .bandana-shader { position: absolute; }
 
+main:has(> .bandana-shader) .emote-scarf { filter: url(#scarf-emote); }
 main:has(> .bandana-shader) .mascot .welcome {
   filter: url(#scarf-welcome) drop-shadow(1px 4px 3px #28180242);
 }

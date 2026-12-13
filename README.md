@@ -82,9 +82,9 @@ The game applies a move before animating it. In `src/components/useBoardMotion.j
 
 ### Corgi sprites
 
-The original adult tricolor sprites live in `src/art/`. The `orange/`, `pup/` and `pup-orange/` folders follow the same naming scheme. Each uses the same ground line and grid. The two coat colors each have illustrated and pixel walk cycles for the doghouse. The Web Audio bark shifts pitch by age and gender.
+The adult tricolor set lives in `src/art/`. The `orange/`, `pup/` and `pup-orange/` folders follow the same naming scheme. The `lean/` tree mirrors these files for the female build. Keep the head, feet and props on the same grid while shaping the flanks and belly. Both coats have illustrated and pixel walk cycles for the doghouse. The Web Audio bark shifts pitch by age and gender.
 
-Each emote sheet has four columns and three rows. Adjacent frames form a pair. Keep headwear and scarf anchors in `src/components/Emote.jsx` aligned with both frames. The same component plays in the mirror, on the title screen and on the board. Idle time is local to one visible session. Only the 30-second and five-minute milestones are saved.
+Each emote sheet has four columns and three rows. The first pair is empty. Head tilt uses the standing face and a separate, fixed torso in `HeadTilt.jsx`. The other pairs show the tail twitch, scratch, yawn, stretch and sleep. Keep the scarf textures on the same grid, and set the headwear anchors in `Emote.jsx`. The mirror, title screen and board share these layers. Idle time is local to one visible session. Only the 30-second and five-minute milestones are saved.
 
 ### Pixel accessories
 

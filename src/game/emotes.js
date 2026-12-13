@@ -7,11 +7,13 @@ export const emoteDurations = {
 
 const awake = ['tilt', 'twitch', 'scratch', 'stretch']
 
-function idleSequence(motion) {
+function idleSequence(motion, between) {
   const nap = idleSeconds.nap * 1000
   const cues = []
   if (motion) {
-    const first = Math.floor(Math.random() * awake.length)
+    // On the title screen, step off the crate before tilting a planted head.
+    const start = between === 'stand' ? 1 : 0
+    const first = start + Math.floor(Math.random() * (awake.length - start))
     for (let i = 0; i < awake.length; i++) {
       const pose = awake[(first + i) % awake.length]
       const at = 5000 + i * 6000
@@ -39,7 +41,7 @@ export function watchIdle(view, { motion, show, dispatch, between = null }) {
     wake()
     if (view.document.hidden) return
     const since = view.performance.now()
-    const cues = idleSequence(motion)
+    const cues = idleSequence(motion, between)
     function next() {
       if (!cues.length) return
       const [at, pose, seconds] = cues.shift()

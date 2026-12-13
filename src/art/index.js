@@ -1,9 +1,17 @@
-// Vite resolves these to hashed URLs. Only the selected sprites load into memory.
-const sheets = import.meta.glob('./**/*{down,right,up,trot,welcome,emotes,waddle}.webp', { eager: true, import: 'default' })
+// The build resolves hashed URLs, so the browser only draws the selected set.
+// Lean sprites contour the ribs and flanks while preserving the face and paws.
+const sheets = import.meta.glob('./**/*{down,right,up,trot,welcome,emotes,scarves,waddle}.webp', { eager: true, import: 'default' })
 
-function poses(folder, style, scarf) {
-  const body = './' + folder + style
-  const dressed = body + scarf
+// All dyed looks share the red fabric. Removing it reveals the bare neck.
+export function corgiArt({ gender, age, coat, classic, bandana }) {
+  const bare = bandana === 'none'
+  const build = gender === 'female' ? './lean/' : './'
+  const puppy = age === 'puppy'
+  const orange = coat === 'orange'
+  const folder = puppy ? (orange ? 'pup-orange/' : 'pup/') : (orange ? 'orange/' : '')
+  const style = classic ? 'retro-' : ''
+  const body = build + folder + style
+  const dressed = body + (bare ? 'bare-' : '')
   const right = sheets[dressed + 'right.webp']
   return {
     right, left: right,
@@ -12,30 +20,12 @@ function poses(folder, style, scarf) {
     welcome: sheets[dressed + 'welcome.webp'],
     trot: sheets[dressed + 'trot.webp'],
     emotes: sheets[body + 'emotes.webp'],
-    waddle: sheets['./' + (folder.includes('orange') ? 'orange/' : '') + style + 'waddle.webp'],
+    scarves: bare ? undefined : sheets[build + (puppy ? 'pup/' : '') + style + 'scarves.webp'],
+    waddle: sheets[build + (orange ? 'orange/' : '') + style + 'waddle.webp'],
   }
 }
 
-function style(folder, pixel) {
-  return { dressed: poses(folder, pixel, ''), bare: poses(folder, pixel, 'bare-') }
-}
-
-function coat(folder) {
-  return { art: style(folder, ''), pixel: style(folder, 'retro-') }
-}
-
-const looks = {
-  adult: { tricolor: coat(''), orange: coat('orange/') },
-  puppy: { tricolor: coat('pup/'), orange: coat('pup-orange/') },
-}
-
-// All dyed looks share the red base. Removing the scarf reveals the neck fur.
-export function corgiArt({ age, coat, classic, bandana }) {
-  const variants = looks[age][coat][classic ? 'pixel' : 'art']
-  return bandana === 'none' ? variants.bare : variants.dressed
-}
-
-export const defaultDog = looks.adult.tricolor.art.dressed
+export const defaultDog = corgiArt({})
 export { default as title } from './title.webp'
 export { default as star } from './star.webp'
 export { default as house } from './house.webp'

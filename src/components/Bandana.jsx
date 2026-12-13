@@ -35,10 +35,10 @@ const young = {
   welcome: [.335, .34, .43, .253, .46, .432, .14],
 }
 const youngPixel = {
-  front: [.28, .56, .54, .34, .434, .673, .13],
-  profile: [.36, .49, .48, .36, .706, .628, .19],
+  front: [.28, .56, .54, .34, .43, .652, .12],
+  profile: [.36, .49, .48, .36, .685, .637, .195],
   back: [.275, .49, .50, .27],
-  welcome: [.32, .36, .58, .26, .53, .474, .15],
+  welcome: [.32, .36, .58, .26, .535, .464, .135],
 }
 
 const regions = {
@@ -47,9 +47,10 @@ const regions = {
 }
 
 export default memo(function Bandana({ color, pixel, age }) {
-  const poses = regions[age][pixel ? 'pixel' : 'art']
   const dye = dyes[color]
   if (!Array.isArray(dye)) return null
+  // Emotes keep the scarf on its own transparent sheet, away from the mouth.
+  const poses = { ...regions[age][pixel ? 'pixel' : 'art'], emote: [0, 0, 1, 1] }
   // R − 2G + B separates red cloth from orange fur. Exclude the tongue.
   const channels = dye.flatMap(amount => [amount, 1 - amount, 0, 0, 0])
   const values = [...channels, 4, -8, 4, 0, -.36].join(' ')

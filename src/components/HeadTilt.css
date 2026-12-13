@@ -1,0 +1,62 @@
+.head-tilt, .tilt-pivot {
+  position: absolute;
+  inset: 0;
+}
+.head-tilt {
+  --neck: 45%;
+  --cheek: 33.6%;
+  --chin: 54%;
+  filter: drop-shadow(0 2px 1px #21180e66);
+}
+[data-age="puppy"] .head-tilt { --neck: 53%; --cheek: 30.8%; --chin: 62%; }
+.classic .head-tilt { --neck: 54%; --chin: 62%; }
+.classic [data-age="puppy"] .head-tilt { --neck: 59%; --chin: 68%; }
+
+.tilt-body, .tilt-pivot > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+main:has(> .bandana-shader) .tilt-body { filter: url(#scarf-front); }
+
+/* Overlap the jaw and chest but cut the original mouth out of the torso. */
+.tilt-body {
+  clip-path: polygon(0 var(--neck), 31% var(--neck), 34% calc(var(--neck) + 2%),
+    42% var(--neck), 48% var(--chin),
+    58% var(--chin), 64% var(--neck), 100% var(--neck), 100% 100%, 0 100%);
+}
+.tilt-pivot {
+  transform-origin: 47% calc(var(--neck) - 4%);
+  animation: curious-tilt var(--duration) ease-in-out both;
+}
+/* Feather the fur below the chin. Keep the dark left shoulder off the head. */
+.tilt-pivot > img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 56% 100%,
+    36% calc(var(--neck) + 5%), var(--cheek) var(--neck),
+    calc(var(--cheek) - 1.4%) calc(var(--neck) - 2%), 0 calc(var(--neck) - 2%));
+  mask-image: radial-gradient(ellipse 32% 46% at 52% calc(var(--neck) - 32%), black 95%, transparent);
+}
+
+/* Hard edges follow the pixel outline, including the tips of both ears. */
+.classic .tilt-body {
+  clip-path: polygon(0 var(--neck), 40% var(--neck), 45% var(--chin),
+    55% var(--chin), 60% var(--neck), 100% var(--neck), 100% 100%, 0 100%);
+}
+.classic .tilt-pivot {
+  transform-origin: 50% calc(var(--neck) - 3%);
+  animation-timing-function: steps(5);
+}
+.classic .tilt-pivot > img {
+  --jaw: calc(var(--neck) - 2%);
+  mask: none;
+  clip-path: polygon(0 0, 100% 0, 100% var(--jaw), 74% var(--jaw),
+    57% calc(var(--jaw) + 11%), 50% calc(var(--jaw) + 13%),
+    43% calc(var(--jaw) + 11%), 26% var(--jaw), 0 var(--jaw));
+}
+
+@keyframes curious-tilt {
+  0%, 100% { transform: rotate(0); }
+  24% { transform: rotate(14deg); }
+  40%, 71% { transform: rotate(12deg); }
+}
+.still .tilt-pivot { animation: none; transform: rotate(12deg); }

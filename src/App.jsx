@@ -26,10 +26,17 @@ export default function App() {
   const notice = current && <BadgeNotice badge={current} />
   const banner = !menu && round.board.status === 'playing' && notice
 
+  // Fetch the selected layers before the first idle pose, even on a cold start.
+  const art = corgiArt(look)
+  const face = corgiArt({ ...look, bandana: 'none' }).down
+  for (const layer of [art.down, art.right, art.up, face, art.emotes, art.scarves]) {
+    if (layer) preload(layer, { as: 'image', fetchPriority: 'low' })
+  }
+
   // Let the illustration and walk cycle load during play, before the first win.
   if (!atTitle) {
     preload(houseScene, { as: 'image', fetchPriority: 'low' })
-    preload(corgiArt(look).waddle, { as: 'image', fetchPriority: 'low' })
+    preload(art.waddle, { as: 'image', fetchPriority: 'low' })
   }
 
   return (

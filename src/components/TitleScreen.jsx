@@ -2,6 +2,8 @@ import { useState } from 'react'
 import Headwear from './Headwear'
 import Corgi from './Corgi'
 import { corgiArt, title, crate, bone } from '../art'
+import pixelCrate from '../art/retro-crate.webp'
+import pixelBone from '../art/retro-bone.webp'
 import { campaign } from '../game/levels.js'
 import { dailyLevel } from '../game/daily.js'
 import GameTool from './GameTool'
@@ -22,11 +24,11 @@ function Mascot({ look, bark, emote }) {
       <Headwear hat={look.hat} pixel={look.classic} portrait />
       {emote && (
         <span className="play-break" aria-hidden="true">
-          <img className="spare-crate" src={crate} alt="" />
+          <img className="spare-crate" src={look.classic ? pixelCrate : crate} alt="" />
           <span className={'puppy down' + (look.classic ? ' classic' : '')}>
             <Corgi look={look} emote={emote === 'stand' ? null : emote} />
           </span>
-          <img className="spare-bone" src={bone} alt="" />
+          <img className="spare-bone" src={look.classic ? pixelBone : bone} alt="" />
         </span>
       )}
       {greetings > 0 && <Icon key={greetings} name="heart" />}

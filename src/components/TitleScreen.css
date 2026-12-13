@@ -44,6 +44,7 @@
   aspect-ratio: 6/5;
   min-height: 0;
   border-radius: 36%;
+  transform-origin: center bottom;
   animation: garden-in .45s ease-out;
 }
 .mascot::before {
@@ -187,13 +188,7 @@
 
 /* Leave the portrait in the layout. Once the dog hops down, it stays beside
    the crate between tricks until the next interaction. */
-.mascot {
-  --build: 1;
-  transform-origin: center bottom;
-  scale: var(--build) 1;
-}
-.mascot[data-gender="female"] { --build: .94; }
-.mascot[data-age="puppy"] { scale: calc(.92 * var(--build)) .86; }
+.mascot[data-age="puppy"] { scale: .89; }
 .mascot[data-resting="true"] { scale: 1; }
 .mascot[data-resting="true"] > :is(.welcome, .space-helmet, .crown) { visibility: hidden; }
 .play-break {
@@ -212,9 +207,13 @@
 .play-break > img { position: absolute; filter: drop-shadow(1px 4px 3px #28180260); }
 .spare-crate { width: 39%; bottom: 9%; right: 3%; }
 .spare-bone { width: 24%; bottom: 0; right: 6%; }
+.classic .play-break > img { image-rendering: pixelated; }
+.classic .spare-crate { width: 48%; bottom: 8%; right: 2%; }
+.classic .spare-bone { width: 24%; bottom: 6%; right: 0; }
 .classic .play-break .puppy { height: 79%; left: -4%; }
-.play-break:has(.space-helmet) .puppy { scale: .91; transform-origin: center bottom; }
-.play-break .puppy:not(.classic) .costume > .crown {
+.play-break:has(.space-helmet) .puppy { height: 80%; left: 5%; }
+.classic .play-break:has(.space-helmet) .puppy { height: 72%; left: 0; }
+.play-break .puppy:not(.classic) :is(.costume, .tilt-pivot) > .crown {
   width: 32%; height: 32%;
   left: 34%; top: -12%;
 }

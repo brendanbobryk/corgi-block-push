@@ -134,8 +134,13 @@
    Cues only translate the sprite, independently of the collectible artwork. */
 .pose {
   position: absolute;
-  width: 110%; height: 95%; bottom: 5%;
+  width: calc(110% * var(--size-factor, 1));
+  height: calc(95% * var(--size-factor, 1));
+  bottom: 5%;
+  transform-origin: 50% 100%;
 }
+/* Lay out at the final size so the pixel grid stays crisp under filters. */
+.pose[data-age="puppy"] { --size-factor: .88; }
 .costume {
   position: absolute;
   inset: 0;
@@ -197,11 +202,11 @@
 .trail[data-direction="left"] svg { rotate: -90deg; }
 .trail[data-direction="right"] svg { rotate: 90deg; }
 .pose .crown { position: absolute; width: 40%; height: 40%; left: 30%; top: -20%; filter: drop-shadow(0 1px 2px #5c250859); }
-.left:not([data-stride]) .pose .crown, [data-stride="left"] .pose .crown { left: 9%; rotate: -10deg; }
-.right:not([data-stride]) .pose .crown, [data-stride="right"] .pose .crown { left: 51%; rotate: 10deg; }
+.left:not([data-stride]) .costume > .crown, [data-stride="left"] .costume > .crown { left: 9%; rotate: -10deg; }
+.right:not([data-stride]) .costume > .crown, [data-stride="right"] .costume > .crown { left: 51%; rotate: 10deg; }
 .classic .pose .crown { width: 31%; height: 29%; left: 34.5%; top: -9%; rotate: none; }
-.classic.left .pose .crown { left: 14%; top: -7%; rotate: -9deg; }
-.classic.right .pose .crown { left: 55%; top: -7%; rotate: 9deg; }
+.classic.left .costume > .crown { left: 14%; top: -7%; rotate: -9deg; }
+.classic.right .costume > .crown { left: 55%; top: -7%; rotate: 9deg; }
 @keyframes settle { from { opacity: 0; translate: 0 2%; } }
 @keyframes idle { 50% { translate: 0 -1.5%; } }
 @keyframes glow { 50% { opacity: .7; } }
@@ -224,4 +229,4 @@
   to { opacity: 0; transform: translate(var(--scatter), -265%) rotate(70deg); }
 }
 @keyframes shake { 20%, 70% { translate: -6% 0; } 45%, 90% { translate: 6% 0; } }
-.puppy.down:not(.classic) .pose[data-age="puppy"] .costume > .crown { top: -17%; }
+.puppy:not(.classic) .pose[data-age="puppy"] :is(.down .costume, .tilt-pivot) > .crown { top: -17%; }

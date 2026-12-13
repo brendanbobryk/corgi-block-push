@@ -10,32 +10,36 @@
   top: -14%;
 }
 /* During a queued turn the visible stride can face a different way than the resting sprite. */
-.puppy.up:not([data-stride]) .space-helmet,
-.puppy[data-stride="up"] .space-helmet {
+.puppy.up:not([data-stride]) :where(.costume) > .space-helmet,
+.puppy[data-stride="up"] :where(.costume) > .space-helmet {
   width: 59%; height: 59%;
   left: 20.5%;
   top: -13%;
 }
-.puppy:is(.left, .right):not([data-stride]) .space-helmet,
-.puppy[data-stride="left"] .space-helmet,
-.puppy[data-stride="right"] .space-helmet {
+.puppy:is(.left, .right):not([data-stride]) :where(.costume) > .space-helmet,
+.puppy[data-stride="left"] :where(.costume) > .space-helmet,
+.puppy[data-stride="right"] :where(.costume) > .space-helmet {
   --far-pod: none;
   width: 66%;
   left: 41%;
   top: -10%;
   transform: rotate(19deg);
 }
-.puppy.left:not([data-stride]) .space-helmet,
-.puppy[data-stride="left"] .space-helmet {
+.puppy.left:not([data-stride]) :where(.costume) > .space-helmet,
+.puppy[data-stride="left"] :where(.costume) > .space-helmet {
   left: -7%;
   transform: scaleX(-1) rotate(19deg);
 }
-.puppy[data-trotting][data-stride="left"] .space-helmet { left: -11%; }
-.puppy[data-trotting][data-stride="right"] .space-helmet { left: 45%; }
+.puppy[data-trotting][data-stride="left"] :where(.costume) > .space-helmet { left: -11%; }
+.puppy[data-trotting][data-stride="right"] :where(.costume) > .space-helmet { left: 45%; }
 .space-helmet .far-pod { display: var(--far-pod, block); }
 
-.mascot:has(> .space-helmet) { scale: .9; transform-origin: center bottom; }
+.mascot:has(> .space-helmet) { scale: .9; }
 .mascot > .space-helmet { width: 52%; left: 22.5%; top: -11.25%; transform: rotate(-5deg); }
+
+.mascot[data-age="puppy"]:not(.classic) > .space-helmet {
+  width: 54%; left: 20.5%; top: -11%;
+}
 
 /* Match the 128px helmet to the 192 × 204 portrait, including the head tilt. */
 .mascot.classic > .space-helmet {
@@ -50,16 +54,16 @@
   left: 14%; top: -5%;
   transform: none;
 }
-.puppy.classic.up .pose .space-helmet { width: 64%; height: 58%; left: 16.5%; }
-.puppy.classic:is(.left, .right) .pose .space-helmet {
+.puppy.classic.up .costume > .space-helmet { width: 64%; height: 58%; left: 16.5%; }
+.puppy.classic:is(.left, .right) .costume > .space-helmet {
   width: 64%; height: 69%;
   left: 34%;
 }
-.puppy.classic.left .pose .space-helmet { left: 2%; transform: scaleX(-1); }
+.puppy.classic.left .costume > .space-helmet { left: 2%; transform: scaleX(-1); }
 /* The puppy muzzle sits lower in the frame. Keep the rim below the mouth. */
-.puppy.down .pose[data-age="puppy"] .costume > .space-helmet {
-  height: 86%;
+.puppy .pose[data-age="puppy"] :is(.down .costume, .tilt-pivot) > .space-helmet {
+  height: 89%;
 }
-.puppy.classic.down .pose[data-age="puppy"] .costume > .space-helmet {
+.puppy.classic .pose[data-age="puppy"] :is(.down .costume, .tilt-pivot) > .space-helmet {
   height: 83%;
 }
