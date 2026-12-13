@@ -115,7 +115,7 @@
   gap: 2cqw;
   width: 100%;
 }
-.choices .action {
+.choices .action, .action.help {
   padding-inline: .32em;
   font-size: clamp(16px, 5cqw, 21px);
   white-space: nowrap;
@@ -144,11 +144,10 @@
   font: 600 13px/1.15 'DM Sans', sans-serif;
   color: #643305;
 }
-.totals, .totals span, .royal { display: flex; align-items: center; gap: .28em; }
+.totals, .totals span { display: flex; align-items: center; gap: .28em; }
 .totals { width: 100%; justify-content: space-evenly; font-size: 14px; }
 .totals .icon { width: 19px; height: 19px; color: #246331; }
-.totals img, .royal .icon { width: 23px; height: 23px; flex-shrink: 0; }
-.royal { font-size: clamp(14px, 3.8cqw, 16px); }
+.totals img { width: 23px; height: 23px; flex-shrink: 0; }
 .level-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -189,8 +188,21 @@
 }
 span.rating { border-radius: 50%; padding: 3px; color: #144016; background: #a6da8c; }
 .level-grid .rating { width: 19px; height: 19px; position: absolute; top: -4px; right: -3px; }
-.lesson { font-size: clamp(17px, 5cqw, 23px); padding-block: .33em .6em; }
-.lesson > img:first-child { width: 10cqw; height: 11cqw; object-fit: contain; }
+.lesson {
+  --lesson-height: clamp(50px, 15cqw, 68px);
+  min-height: var(--lesson-height);
+  padding: 0 6cqw .25em;
+  font-size: clamp(17px, 5cqw, 23px);
+}
+/* Clear the curved end caps and keep the label centered even before a star is earned. */
+.lesson-icon {
+  width: calc(var(--lesson-height) * .56);
+  height: calc(var(--lesson-height) * .58);
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #102913a6);
+}
+.lesson .rating { width: 1.2em; height: 1.2em; }
+.lesson .rating .icon { width: 100%; height: 100%; color: inherit; }
 
 /* Settings and field guide */
 .switches, .guide { width: 100%; }
@@ -250,7 +262,7 @@ span.rating { border-radius: 50%; padding: 3px; color: #144016; background: #a6d
   font-size: clamp(14px, 4.15cqw, 17px);
   padding: 8px 0;
 }
-.guide img { width: 10cqw; height: 11cqw; object-fit: contain; }
+.guide img { flex: none; width: 10cqw; height: 11cqw; object-fit: contain; }
 .keys { font-size: 14px; }
 .reward { width: 25cqw; height: 26cqw; object-fit: contain; filter: drop-shadow(0 3px 4px #5d31085c); }
 .loss { font: 700 max(20px, 6cqw)/1 var(--display); }
@@ -271,4 +283,28 @@ span.rating { border-radius: 50%; padding: 3px; color: #144016; background: #a6d
   .sheet h2 { height: 68px; }
   .sheet .dismiss { top: 7px; }
   .reward { height: 52px; }
+  /* A short screen can fit all four lessons and Help in three rows. */
+  .popup:has(.lesson) { width: min(636px, var(--width) - 8px); }
+  .sheet:has(.lesson)::before {
+    border-image-slice: 310 226 300 fill;
+    border-image-width: 76px 64px 78px;
+  }
+  .sheet:has(.lesson) .dismiss { --diameter: 46px; right: 9px; }
+  .action.help { min-height: 50px; font-size: 19px; }
+  @container (min-width: 514px) {
+    .contents:has(.lesson) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 4px 10cqw 7px;
+      gap: 10px;
+    }
+    .lesson {
+      --lesson-height: 52px;
+      grid-template-columns: 32px 1fr 32px;
+      padding-inline: 2.5cqw;
+      gap: 3px;
+      font-size: 3cqw;
+    }
+    .action.help { grid-column: 1 / -1; justify-self: center; width: 50%; }
+  }
 }

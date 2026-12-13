@@ -18,7 +18,11 @@ function Rating({ level, best }) {
     : <span className="rating" aria-label="Completed"><Icon name="check" /></span>
 }
 
-function LevelPicker({ open, close, state, select, royal }) {
+function HowToPlayButton({ open }) {
+  return <button className="action help" onClick={() => open('help')}>How to play</button>
+}
+
+function LevelPicker({ open, close, state, select }) {
   const { level, progress } = state
   const { records, streak } = progress
   const [today, setToday] = useState(dailyLevel)
@@ -60,10 +64,9 @@ function LevelPicker({ open, close, state, select, royal }) {
             <Rating level={item} best={records[item.id]} />
           </button>)}
       </div>
-      <p className="royal"><Icon name="crown" />{royal ? 'Royal corgi unlocked!' : campaign.length + ' stars unlock the crown'}</p>
       <div className="choices">
         <button className="action" onClick={() => open('practice')}>Tutorials</button>
-        <button className="action" onClick={() => open('help')}>How to play</button>
+        <HowToPlayButton open={open} />
       </div>
     </Dialog>
   )
@@ -76,12 +79,12 @@ function Tutorials({ state, select, open, close }) {
     <Dialog title="Tutorials" close={close}>
       {practice.map(item => (
         <button key={item.id} title={item.tip} className="action lesson" onClick={() => select(item)}>
-          <img src={lessonIcons[item.icon]} alt="" />
+          <img className="lesson-icon" src={lessonIcons[item.icon]} alt="" />
           <span>{item.name}</span>
           <Rating level={item} best={state.progress.records[item.id]} />
         </button>
       ))}
-      <button className="action primary" onClick={() => open('help')}>How to play</button>
+      <HowToPlayButton open={open} />
     </Dialog>
   )
 }
@@ -114,7 +117,7 @@ function Settings({ options, change, open, close, royal }) {
           </button>)}
       </div>
       <div className="choices">
-        <button className="action" onClick={() => open('help')}>How to play</button>
+        <HowToPlayButton open={open} />
         <button className="action erase" onClick={() => open('clear')}>Reset progress</button>
       </div>
       <small>Brendan “Ringleader” Bobryk</small>

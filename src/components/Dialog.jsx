@@ -5,8 +5,8 @@ import Icon from './Icon'
 // scales with the height of the board's top edge, even in landscape.
 function SignTitle({ title, victory }) {
   const size = victory ? 80 : title.length > 12 ? 75 : 84
-  // Descenders extend below the baseline on labels such as “Settings”.
-  const offset = victory ? 0 : /[gjpqy]/.test(title) ? -7 : 5
+  // Center the main letterforms on the arc, leaving room below for descenders.
+  const offset = victory || /[gjpqy]/.test(title) ? 0 : 5
   return (
     <h2 id="menu-heading">
       <span className="sr-only">{title}</span>
