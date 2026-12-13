@@ -1,11 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
 import * as art from '../art'
+import { neighbor } from '../game/engine.js'
 import Icon from './Icon'
+import { position, useBoardMotion } from './useBoardMotion'
 import './Board.css'
-
-function position(index, size) {
-  return { transform: 'translate(' + (index % size) * 100 + '%, ' + Math.floor(index / size) * 100 + '%)' }
-}
 
 function Piece({ index, size, kind, src, alt, children }) {
   return (
@@ -23,13 +21,14 @@ function Sparks({ count = 7 }) {
   </span>
 }
 
-export default function Board({ round, dispatch, classic, crowned, paused }) {
+export default function Board({ round, dispatch, classic, crowned, paused, motion }) {
   const { board, cue, tick, hint, path } = round
   const { size, walls, home, treat, dog, collected, hazards, crates, facing, status } = board
   const gesture = useRef(null)
   const tiles = useRef(null)
   const pups = classic ? art.classic : art.puppy
-  const previous = round.history.at(-1)
+  const layer = useBoardMotion(board, motion)
+  const destination = path.reduce((cell, dir) => neighbor(cell, dir, size), dog)
   const direction = status === 'playing' ? facing : 'down'
   const hintAngle = hint - dog === size ? 180 : hint - dog === -size ? 0 : hint > dog ? 90 : -90
 
@@ -97,7 +96,7 @@ export default function Board({ round, dispatch, classic, crowned, paused }) {
               }} />
           ))}
         </div>
-        <div className="objects" aria-hidden="true">
+        <div className="objects" aria-hidden="true" ref={layer}>
           {walls.map(index =>
             <Piece key={'hedge' + index} kind="hedge" index={index} size={size} src={art.hedge} />)}
           <Piece kind={'house' + (collected ? ' ready' : '')} index={home} size={size} src={art.house}>
@@ -110,16 +109,19 @@ export default function Board({ round, dispatch, classic, crowned, paused }) {
           {!collected && <Piece kind="treat" index={treat} size={size} src={art.bone}>
             <i /><i /><i />
           </Piece>}
-          {collected && cue === 'treat' && <Piece kind="pickup" index={treat} size={size}><Sparks /></Piece>}
-          {previous && ['step', 'treat', 'push'].includes(cue) &&
-            <Piece key={'paw' + tick} kind={'trail ' + facing} index={previous.dog} size={size}>
-              <Icon name="paw" />
-            </Piece>}
-          <Piece kind={'puppy ' + direction + (classic ? ' classic' : '')} index={dog} size={size}>
-            <span key={tick} className="pose" data-cue={cue}>
+          {collected && motion && <Piece kind="pickup" index={treat} size={size} src={art.bone}>
+            <Sparks />
+          </Piece>}
+          {motion && [0, 1, 2].map(slot => (
+            <span key={slot} className="piece trail"><Icon name="paw" /></span>
+          ))}
+          {path.length > 0 && <Piece kind="destination" index={destination} size={size} />}
+          <Piece key="dog" kind={'puppy ' + direction + (classic ? ' classic' : '')} index={dog} size={size}>
+            <span className="pose" data-cue={cue} data-beat={tick % 2}>
               <img src={pups[direction]} alt="" />
+              {!classic && <span className="trot"><img src={art.trot} alt="" /></span>}
               {crowned && <Icon name="crown" />}
-              {cue === 'bark' && <Icon name="heart" />}
+              {cue === 'bark' && <Icon key={tick} name="heart" />}
             </span>
           </Piece>
           {hint != null && <Piece kind="hint-mark" index={hint} size={size}>

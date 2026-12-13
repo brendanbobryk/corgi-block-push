@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useReducer, useState } from 'react'
 import { audio } from './audio'
 import { puppy, classic } from './art'
 import Board from './components/Board'
+import { STEP_MS } from './components/useBoardMotion'
 import { Controls, Header, Mission, Score } from './components/Hud'
 import Menus from './components/Menus'
 import { initSession, sessionReducer } from './game/session.js'
@@ -78,7 +79,7 @@ export default function App() {
 
   useEffect(() => {
     if (menu || !path.length) return
-    const timer = setTimeout(() => dispatch({ type: 'walk', tick }), 173)
+    const timer = setTimeout(() => dispatch({ type: 'walk', tick }), STEP_MS + 4)
     return () => clearTimeout(timer)
   }, [menu, path, tick])
 
@@ -98,7 +99,7 @@ export default function App() {
       const direction = directions[key]
       if (!direction && !['z', 'r', 'h', 'escape'].includes(key)) return
       event.preventDefault()
-      if (event.repeat && (!direction || event.timeStamp - last < 140)) return
+      if (event.repeat && (!direction || event.timeStamp - last < STEP_MS - 16)) return
       last = event.timeStamp
       audio.unlock()
       if (key === 'z') undo()
@@ -125,7 +126,8 @@ export default function App() {
       <div className="play-area" inert={paused}>
         <Header open={open} />
         <Score level={level} best={progress.records[level.id]} moves={board.moves} open={open} />
-        <Board key={revision} paused={paused} round={round} dispatch={dispatch} classic={options.classic} crowned={royal && options.crown} />
+        <Board key={revision} round={round} dispatch={dispatch} paused={paused}
+          motion={options.motion && !menu} classic={options.classic} crowned={royal && options.crown} />
         <Mission round={round} open={open} beginner={level === campaign[0] && !progress.records[level.id]} />
         <Controls undo={undo} reset={() => start(level)} hint={() => dispatch({ type: 'hint' })} canUndo={!finished && round.history.length > 0} />
         <div className="sr-only" role="status">

@@ -34,7 +34,7 @@ export function createBoard({ rows }) {
   }
 }
 
-function neighbor(index, direction, size) {
+export function neighbor(index, direction, size) {
   switch (direction) {
     case 'up': return index >= size ? index - size : -1
     case 'down': return index + size < size * size ? index + size : -1
