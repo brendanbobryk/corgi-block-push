@@ -10,7 +10,7 @@ import './Wardrobe.css'
 const hints = {
   home: 'Finish a level or daily puzzle for pink.',
   snack: 'Collect 10 treats for violet.',
-  data: 'A secret achievement unlocks the helmet.',
+  data: 'A secret achievement unlocks the space helmet.',
   royal: 'Earn all 15 stars for the crown.',
 }
 
@@ -71,7 +71,7 @@ export default function Wardrobe({ badges, options, change, close }) {
                     </span>
                   : <Headwear hat={item.id} pixel={pixel} />}
               </span>
-              {item.id === 'helmet' ? 'Helmet' : item.name}
+              {item.name}
             </Choice>
           ))}
         </div>

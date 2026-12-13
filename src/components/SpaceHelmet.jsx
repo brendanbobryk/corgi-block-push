@@ -1,31 +1,36 @@
 import { memo, useId } from 'react'
+import portraitHelmet from '../art/retro-welcome-helmet.svg'
 import './SpaceHelmet.css'
 
-export default memo(function SpaceHelmet({ pixel = false }) {
+export default memo(function SpaceHelmet({ pixel = false, portrait = false }) {
   const id = useId()
+  if (pixel && portrait) return <img className="space-helmet pixel-dome" src={portraitHelmet} alt="" />
   if (pixel) return (
-    <svg className="space-helmet" viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true">
-      <g className="pixel-dome" shapeRendering="crispEdges" fill="#15203b">
-        <path d="M18 1H46V2H51V4H55V7H58V12H60V18H61V41H59V46H56V50H52V54H47V57H17V54H12V50H8V46H5V41H3V18H4V12H6V7H9V4H13V2H18Z"
-          fill="#65dfff" fillOpacity=".12" stroke="#15203b" strokeWidth="2" />
-        <path fill="#8bddf3" d="M18 2H46V3H51V5H55V8H57V13H59V19H60V36H58V20H57V14H55V9H52V7H49V5H43V4H21V5H15V7H12V10H9V14H7V20H6V34H4V18H5V12H7V8H10V5H13V3H18Z" />
-        <path fill="#fffce7" d="M19 2H37V4H19ZM13 4H19V6H13ZM8 8H11V12H8ZM6 13H8V19H6ZM54 14H56V19H54ZM55 20H57V23H55Z" />
-        <path fill="#ccfaff" fillOpacity=".46" d="M16 7H27V8H23V10H18V12H15V15H12V11H14V9H16Z" />
+    <svg className="space-helmet" viewBox="0 0 96 96" preserveAspectRatio="none" aria-hidden="true">
+      <g className="pixel-dome" shapeRendering="crispEdges" fill="#251c29">
+        <path fill="#78dcff" fillOpacity=".09" stroke="#251c29" strokeWidth="2"
+          d="M33 1H63V2H71V4H77V7H81V10H84V15H87V20H89V27H91V38H92V56H90V64H87V70H83V75H78V79H72V83H65V86H31V83H24V79H18V75H13V70H9V64H6V56H4V38H5V27H7V20H9V15H12V10H15V7H19V4H25V2H33Z" />
+        <path fill="#7ec6e3" d="M33 2H63V3H71V5H77V8H81V11H84V16H86V20H88V27H90V38H91V55H89V40H88V29H86V22H84V17H82V12H79V10H75V7H69V5H61V4H35V5H27V7H21V10H17V13H14V17H12V22H10V29H8V40H7V55H5V38H6V27H8V20H10V15H13V11H16V8H20V5H25V3H33Z" />
+        <path fill="#fff7df" d="M33 2H55V4H33ZM25 3H33V5H25ZM20 5H25V7H20ZM16 8H20V10H16ZM13 11H16V14H13ZM10 15H13V20H10ZM8 21H10V26H8Z" />
+        <path fill="#dffaff" fillOpacity=".43" d="M31 7H47V8H40V9H35V10H31V12H27V14H24V16H21V17H19V14H21V12H23V10H27V9H31Z" />
+        <path fill="#edffff" d="M24 10H29V12H24ZM21 12H24V14H21ZM81 18H83V22H81ZM83 22H85V27H83ZM85 29H87V32H85Z" />
         {[0, 1].map(side => (
-          <g key={side} transform={side ? 'translate(64) scale(-1 1)' : undefined}>
-            <path d="M2 27H8V29H10V42H8V44H2V42H0V29H2Z" />
-            <path fill="#df8227" d="M3 29H7V31H8V41H6V42H3V40H2V30H3Z" />
-            <path fill="#ffca39" d="M3 29H6V31H7V38H6V40H2V30H3Z" />
-            <path fill="#fff6ae" d="M3 30H5V34H3Z" />
+          <g key={side} transform={side ? 'translate(96) scale(-1 1)' : undefined}>
+            <path fill="#699bb6" d="M6 55H8V61H10V66H12V70H15V73H19V76H17V75H13V71H10V68H8V64H6Z" />
+            <path d="M5 40H11V42H13V46H14V59H13V63H11V65H5V63H2V60H0V45H2V42H5Z" />
+            <path fill="#844228" d="M5 42H10V44H11V48H12V58H11V61H9V63H5V61H3V58H2V46H4V44H5Z" />
+            <path fill="#e48a30" d="M5 43H9V45H10V58H9V60H7V61H5V59H3V47H4V45H5Z" />
+            <path fill="#ffd665" d="M5 44H8V46H9V54H8V57H5V55H3V48H4V46H5Z" />
+            <path fill="#fff6c6" d="M5 46H7V49H6V52H4V48H5Z" />
           </g>
         ))}
-        <path d="M10 50H17V53H23V55H41V53H47V50H54V57H49V60H42V62H22V60H15V57H10Z" />
-        <path fill="#487b9e" d="M12 52H16V55H22V57H42V55H48V52H52V55H48V58H41V60H23V58H16V55H12Z" />
-        <path fill="#bef2ff" d="M12 52H16V55H22V57H42V55H48V52H52V54H48V57H41V59H23V57H16V54H12Z" />
-        <path fill="#fff" d="M12 52H15V54H12ZM17 55H22V57H17ZM23 57H28V59H23Z" />
-        <path d="M28 55H36V63H28Z" />
-        <path fill="#ffc335" d="M30 57H34V61H30Z" />
-        <path fill="#fff7af" d="M30 57H33V59H30Z" />
+        <path d="M15 73H20V76H24V79H29V81H35V83H41V84H55V83H61V81H67V79H72V76H76V73H81V82H77V85H72V87H67V89H61V91H54V92H42V91H35V89H29V87H24V85H19V82H15Z" />
+        <path fill="#456383" d="M17 75H19V78H24V81H29V83H35V85H41V86H55V85H61V83H67V81H72V78H77V75H79V81H75V83H70V86H65V87H60V89H54V90H42V89H36V87H31V86H26V83H21V81H17Z" />
+        <path fill="#8ab5cc" d="M17 75H19V78H24V81H29V83H35V85H41V86H55V85H61V83H67V81H72V78H77V75H79V79H75V81H71V83H66V85H60V87H54V88H42V87H36V85H30V84H25V82H21V80H17Z" />
+        <path fill="#fff0d6" d="M17 75H19V78H17ZM21 78H24V80H21ZM25 81H29V82H25ZM30 83H35V84H30ZM36 85H41V86H36ZM62 83H66V84H62Z" />
+        <path d="M44 85H52V93H44Z" />
+        <path fill="#cf6a2c" d="M46 86H50V91H46Z" />
+        <path fill="#ffdf78" d="M46 86H50V89H46Z" />
       </g>
     </svg>
   )

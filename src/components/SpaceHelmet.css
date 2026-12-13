@@ -37,14 +37,17 @@
 .mascot:has(> .space-helmet) { scale: .9; transform-origin: center bottom; }
 .mascot > .space-helmet { width: 52%; left: 22.5%; top: -11.25%; transform: rotate(-5deg); }
 
+/* Match the 128px helmet to the 192 × 204 portrait, including the head tilt. */
 .mascot.classic > .space-helmet {
-  width: 64%; height: 57.5%;
-  left: 20%; top: -3%;
-  transform: rotate(-10deg);
+  width: calc(100% * 128 / 192);
+  left: calc(100% * 41 / 192);
+  top: calc(-100% * 11 / 204);
+  transform: none;
+  image-rendering: pixelated;
 }
 .puppy.classic .pose .space-helmet {
   width: 72%; height: 77%;
-  left: 12.5%; top: -5%;
+  left: 14%; top: -5%;
   transform: none;
 }
 .puppy.classic.up .pose .space-helmet { width: 64%; height: 58%; left: 16.5%; }

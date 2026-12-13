@@ -16,8 +16,8 @@ function PixelCrown() {
   )
 }
 
-export default function Headwear({ hat, pixel }) {
-  if (hat === 'helmet') return <SpaceHelmet pixel={pixel} />
+export default function Headwear({ hat, pixel, portrait }) {
+  if (hat === 'helmet') return <SpaceHelmet pixel={pixel} portrait={portrait} />
   if (hat === 'crown') return pixel ? <PixelCrown /> : <Icon name="crown" />
   return null
 }

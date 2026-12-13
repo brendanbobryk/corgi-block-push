@@ -19,7 +19,7 @@ function Mascot({ look, bark }) {
     <button className={look.classic ? 'mascot classic' : 'mascot'}
       aria-label="Say hello to the corgi" onClick={greet}>
       <img className="welcome" src={look.classic ? pixelWelcome : welcome} alt="" fetchPriority="high" />
-      <Headwear hat={look.hat} pixel={look.classic} />
+      <Headwear hat={look.hat} pixel={look.classic} portrait />
       {greetings > 0 && <Icon key={greetings} name="heart" />}
     </button>
   )
