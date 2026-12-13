@@ -1,4 +1,4 @@
-// Positions are row-major indexes. Static tiles can be shared by every move and undo.
+// Positions are row-major indexes. Static tiles are shared across moves.
 export function createBoard({ rows }) {
   const size = rows.length
   const tiles = rows.join('')

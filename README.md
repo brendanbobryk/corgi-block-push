@@ -19,12 +19,11 @@ Help a tricolor corgi find a biscuit and get home. Push wooden crates out of the
 | Take one step | Swipe or drag anywhere on the board | Arrows or WASD |
 | Walk to a tile | Tap a clear destination | Follow the path one step at a time |
 | Push a crate | Tap an adjacent crate or swipe toward it | Move into it |
-| Undo a step during play | Undo | Z |
 | Start over | Restart | R |
 | See the next move | Hint | H |
 | Open settings | Gear button | Escape |
 
-You can push one crate at a time. The space behind it must be open. A crate can’t cover the treat, the doghouse or a hazard. Stepping in poop ends the attempt and clears its undo history. Restart the level from the beginning to try again. If you get stuck during play, Hint checks the current position and tells you when to undo a push.
+You can push one crate at a time. The space behind it must be open. A crate can’t cover the treat, the doghouse or a hazard. Every move counts. If you make a mistake, use Restart to try the level again from the beginning. Hint checks whether a solution is still possible and recommends restarting if the path is blocked. Stepping in poop ends the attempt.
 
 ## Challenges
 
@@ -58,7 +57,7 @@ npm run preview
 
 Serve the contents of `corgi-block-push/dist/` over HTTPS. Relative asset paths work at the site root and under a subdirectory. After the first successful online load, a service worker caches the production game for offline play. On supported devices, add the game to the home screen for standalone play. Close all open game tabs to activate a downloaded update.
 
-Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Practice. Changing puzzles starts a new attempt. Reloading restores an active attempt and its undo history. After a loss, reloading starts that level from move zero.
+Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Practice. Changing puzzles starts a new attempt. Reloading restores the current position and move count. After a loss, reloading starts that level from move zero.
 
 ## Development
 

@@ -3,16 +3,17 @@ import { createBoard, move, solve, walkTo } from './engine.js'
 // The exact same transition handles swipes, keys, walking and replayed saves.
 export function startRound(level, steps = []) {
   let board = createBoard(level)
-  const history = []
+  // Keep the existing save format with one direction per successful step.
+  const route = []
   for (const direction of steps) {
     const next = move(board, direction)
     // A saved route that ends in defeat must never resume one move before it.
     if (next.status === 'lost') return startRound(level)
     if (next === board || next.status !== 'playing') break
-    history.push(board)
+    route.push(direction)
     board = next
   }
-  return { board, history, path: [], cue: null, tick: 0 }
+  return { board, route, path: [], cue: null, tick: 0 }
 }
 
 function announce(round, cue, extra = {}) {
@@ -23,7 +24,7 @@ function announce(round, cue, extra = {}) {
 }
 
 function step(round, direction, path = []) {
-  const { board, history } = round
+  const { board, route } = round
   const next = move(board, direction)
   if (next === board) return announce(round, 'blocked')
 
@@ -35,18 +36,15 @@ function step(round, direction, path = []) {
 
   return announce(round, cue, {
     board: next,
-    history: next.status === 'lost' ? [] : [...history, board],
+    route: next.status === 'playing' ? [...route, direction] : [],
     path: next.status === 'playing' ? path : [],
     message: !next.collected && next.dog === next.home ? 'Find the treat first!' : null,
   })
 }
 
 export function roundReducer(round, action) {
-  const { board, history, path } = round
+  const { board, path } = round
   if (board.status !== 'playing') return round
-  if (action.type === 'undo' && history.length) {
-    return announce(round, 'undo', { board: history.at(-1), history: history.slice(0, -1) })
-  }
   switch (action.type) {
     case 'move':
       return step(round, action.direction)
@@ -73,7 +71,7 @@ export function roundReducer(round, action) {
       return path.length ? { ...round, path: [] } : round
     case 'hint': {
       const route = solve(board)
-      if (!route) return announce(round, 'blocked', { message: 'Path blocked! Undo or restart.' })
+      if (!route) return announce(round, 'blocked', { message: 'No route left. Restart the level.' })
       const direction = route[0]
       const hint = move(board, direction).dog
       const verb = board.crates.includes(hint) ? 'Push' : 'Move'
@@ -84,7 +82,6 @@ export function roundReducer(round, action) {
   }
 }
 
-export function saveSteps({ history, board }) {
-  if (board.status !== 'playing') return []
-  return [...history, board].slice(1).map(step => step.facing)
+export function saveSteps({ route, board }) {
+  return board.status === 'playing' ? route : []
 }

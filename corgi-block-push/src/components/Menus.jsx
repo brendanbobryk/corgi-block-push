@@ -129,12 +129,12 @@ function Guide({ open }) {
     <Dialog title="How to play" close={() => open(null)}>
       <div className="guide">
         <p><img src={art.puppy.down} alt="" />Swipe to take one step or tap a clear tile to walk there.</p>
-        <p><img src={art.crate} alt="" />Walk into a crate to push it one tile. You can’t pull it back.</p>
+        <p><img src={art.crate} alt="" />Walk into a crate to push it one tile. You can’t pull it back. Restart to try again.</p>
         <p><img src={art.poop} alt="" />Avoid poop. Stepping in it ends the attempt and requires a restart.</p>
         <p><img src={art.bone} alt="" />Pick up the treat, then get to the red doghouse.</p>
         <p><img src={art.star} alt="" />Finish in the fewest possible moves to earn a perfect star.</p>
       </div>
-      <p className="keys">Arrows or WASD to move<br />Z to undo during play · R to restart · H for a hint</p>
+      <p className="keys">Arrows or WASD to move<br />R to restart · H for a hint</p>
       <button className="action primary" onClick={() => open(null)}>Got it!</button>
     </Dialog>
   )
@@ -208,7 +208,7 @@ export default function Menus(props) {
     case 'clear': return (
       <Dialog title="Reset progress?" close={() => open('settings')}>
         <p>This clears all your records, perfect stars, daily streak and current puzzle on this device.</p>
-        <p>You can’t undo this.</p>
+        <p>This permanently deletes your progress.</p>
         <button className="action primary" onClick={() => open('settings')}>Keep progress</button>
         <button className="action erase" onClick={clear}>Clear everything</button>
       </Dialog>

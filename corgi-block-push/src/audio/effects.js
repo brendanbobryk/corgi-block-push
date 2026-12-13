@@ -58,10 +58,6 @@ export function createEffects(ctx, channel) {
       note(t + .09, 357, .15, .095, 'bass', 185)
       note(t + .25, 460, .65, .09, 'string', 233, .07)
     },
-    undo(t) {
-      note(t, 830, .19, .085, 'sine', 392, .024)
-      note(t + .073, 523, .18, .055, 'mallet', 330)
-    },
     reset(t) {
       note(t, 510, .28, .08, 'noise', 3300, .09)
       chime(t, [60, 67, 72], .055, .068)

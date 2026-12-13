@@ -156,7 +156,7 @@ h1 img { width: 100%; aspect-ratio: 790 / 292; }
   animation: mark .3s ease-out;
 }
 .mission img { width: 1.2em; filter: drop-shadow(0 2px 1px #16371c); }
-nav { display: flex; gap: calc(37 * var(--unit)); }
+nav { display: flex; gap: calc(58 * var(--unit)); }
 .tool {
   display: grid;
   justify-items: center;
@@ -167,14 +167,12 @@ nav { display: flex; gap: calc(37 * var(--unit)); }
   letter-spacing: .01em;
 }
 .tool .orb { --diameter: var(--tool); }
-.tool:disabled .orb { filter: saturate(.45) brightness(.82); }
-.tool:disabled .icon { opacity: .64; }
 .tool .hint { width: 60%; height: 60%; color: var(--honey); }
 @media (hover: hover) {
-  button.orb:hover, .tool:enabled:hover .orb { transform: translateY(-2px); filter: brightness(1.12); }
+  button.orb:hover, .tool:hover .orb { transform: translateY(-2px); filter: brightness(1.12); }
   .level-name:hover { color: var(--honey); }
 }
-button.orb:active, .tool:enabled:active .orb, .level-name:active { transform: translateY(2px); filter: brightness(.93); }
+button.orb:active, .tool:active .orb, .level-name:active { transform: translateY(2px); filter: brightness(.93); }
 @keyframes mark { from { transform: translateY(3px); opacity: .65; } }
 @media (orientation: landscape) and (max-height: 560px) {
   main { --board: min(var(--height) * .99, var(--width) * .52); --unit: min(var(--height) / 415, var(--width) / 800, 1.14px); }
@@ -196,7 +194,7 @@ button.orb:active, .tool:enabled:active .orb, .level-name:active { transform: tr
   .level-name { font-size: max(16px, 23 * var(--unit)); }
   .mission { max-width: 100%; }
   .mission span { padding-inline: .67em; }
-  nav { gap: 2.7vw; }
+  nav { gap: 6vw; }
 }
 @media (orientation: portrait) and (max-height: 590px) {
   main { --board: min(var(--width), var(--height) - 253px); }

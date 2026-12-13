@@ -39,10 +39,6 @@ export default function App() {
     setMenu(null)
   }
 
-  function undo() {
-    dispatch({ type: 'undo' })
-  }
-
   function toggle(key) {
     const value = { ...options, [key]: !options[key] }
     audio.configure(value)
@@ -97,13 +93,12 @@ export default function App() {
       const retry = board.status === 'lost' && key === 'r'
       if ((menu || finished) && !retry) return
       const direction = directions[key]
-      if (!direction && !['z', 'r', 'h', 'escape'].includes(key)) return
+      if (!direction && !['r', 'h', 'escape'].includes(key)) return
       event.preventDefault()
       if (event.repeat && (!direction || event.timeStamp - last < STEP_MS - 16)) return
       last = event.timeStamp
       audio.unlock()
-      if (key === 'z') undo()
-      else if (key === 'r') start(level)
+      if (key === 'r') start(level)
       else if (key === 'escape') open('settings')
       else if (key === 'h') dispatch({ type: 'hint' })
       else dispatch({ type: 'move', direction })
@@ -129,7 +124,7 @@ export default function App() {
         <Board key={revision} round={round} dispatch={dispatch} paused={paused}
           motion={options.motion && !menu} classic={options.classic} crowned={royal && options.crown} />
         <Mission round={round} open={open} beginner={level === campaign[0] && !progress.records[level.id]} />
-        <Controls undo={undo} reset={() => start(level)} hint={() => dispatch({ type: 'hint' })} canUndo={!finished && round.history.length > 0} />
+        <Controls reset={() => start(level)} hint={() => dispatch({ type: 'hint' })} />
         <div className="sr-only" role="status">
           {board.moves} {board.moves === 1 ? 'move' : 'moves'}. Row {Math.floor(board.dog / board.size) + 1}, column {board.dog % board.size + 1}.
           {cue === 'blocked' ? 'Blocked.' : cue === 'push' ? 'Crate pushed.' : ''}

@@ -16,7 +16,6 @@ const artwork = {
     {Array.from({ length: 8 }, (_, i) =>
       <path key={i} transform={'rotate(' + i * 45 + ' 20 20)'} strokeWidth="4" d="M20 3v4" />)}
   </g>,
-  undo: <path d="M15 6 5 16l10 10M6 16h16q12 0 12 11v6" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" />,
   restart: <path d="M6 6v11h11M6 17A14 14 0 1 1 9 29" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" />,
   hint: <path d="M15 27c0-6-6-6-6-14a11 11 0 0 1 22 0c0 8-6 8-6 14Zm0 5h10m-8 5h6M20 27v-9m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />,
   trophy: <path d="M10 5h20v5c0 17-20 17-20 0ZM10 8H4q0 12 10 12M30 8h6q0 12-10 12M20 24v6l-9 5h18l-9-5" stroke="currentColor" strokeWidth="2.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />,

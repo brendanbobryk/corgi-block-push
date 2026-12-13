@@ -31,7 +31,6 @@ function createPlayer(layer) {
     if (!queue.length) return
 
     const { from, to, pickup } = queue.shift()
-    const undo = to.moves < from.moves
     const pushing = from.crates !== to.crates
     const timing = { duration: STEP_MS, fill: 'both' }
     const slide = (element, start, end) => element.animate(
@@ -39,25 +38,22 @@ function createPlayer(layer) {
       { ...timing, easing: pushing ? 'cubic-bezier(.36,.08,.53,1)' : 'cubic-bezier(.24,.19,.47,1)' },
     )
 
-    // Face along the outgoing path on rewind and restore the saved facing at rest.
-    dog.dataset.stride = undo ? from.facing : to.facing
+    dog.dataset.stride = to.facing
     const travel = slide(dog, from.dog, to.dog)
     active.push(travel)
     // Hold stationary crates too. A queued push may have already changed their
     // logical destinations while the dog is still approaching them.
     crates.forEach((crate, i) => {
       active.push(slide(crate, from.crates[i], to.crates[i]))
-      if (from.crates[i] !== to.crates[i] && !undo) crate.dataset.push = to.facing
+      if (from.crates[i] !== to.crates[i]) crate.dataset.push = to.facing
     })
 
     // Each print lives across steps but never reappears from a restored save.
-    if (!undo) {
-      const mark = prints[from.moves % prints.length]
-      mark.dataset.direction = to.facing
-      const origin = position(from.dog, to.size)
-      mark.animate([{ ...origin, opacity: .55 }, { ...origin, opacity: 0 }],
-        { delay: 95, duration: 420, easing: 'ease-out' })
-    }
+    const mark = prints[from.moves % prints.length]
+    mark.dataset.direction = to.facing
+    const origin = position(from.dog, to.size)
+    mark.animate([{ ...origin, opacity: .55 }, { ...origin, opacity: 0 }],
+      { delay: 95, duration: 420, easing: 'ease-out' })
     if (pickup) pickup.dataset.contact = 'arriving'
 
     // If the sheet is still loading, keep the standing sprite visible and
@@ -66,7 +62,7 @@ function createPlayer(layer) {
       dog.dataset.trotting = ''
       active.push(sheet.animate(
         { transform: ['translateX(0)', 'translateX(-75%)'] },
-        { ...timing, direction: undo ? 'reverse' : 'normal', easing: 'steps(4, jump-none)' },
+        { ...timing, easing: 'steps(4, jump-none)' },
       ))
     }
     const lift = pushing ? '-3%' : '-6%'

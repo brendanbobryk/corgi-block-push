@@ -50,12 +50,9 @@ export function Mission({ round, open, beginner }) {
   )
 }
 
-export function Controls({ undo, reset, hint, canUndo }) {
+export function Controls({ reset, hint }) {
   return (
     <nav aria-label="Game controls">
-      <button className="tool" onClick={undo} disabled={!canUndo} title="Undo (Z)">
-        <span className="orb"><Icon name="undo" /></span>Undo
-      </button>
       <button className="tool" onClick={reset} title="Restart (R)">
         <span className="orb"><Icon name="restart" /></span>Restart
       </button>

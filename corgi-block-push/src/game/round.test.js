@@ -4,7 +4,7 @@ import { roundReducer as reduce, saveSteps, startRound } from './round.js'
 
 const right = { type: 'move', direction: 'right' }
 
-test('save and resume replay only successful moves and restore undo history', () => {
+test('save and resume preserve committed moves and crate positions', () => {
   const level = { rows: ['C.T', '.B.', '..H'] }
   const start = startRound(level)
   assert.deepEqual(saveSteps(start), [])
@@ -12,8 +12,9 @@ test('save and resume replay only successful moves and restore undo history', ()
   assert.deepEqual(saveSteps(pushed), ['right', 'down', 'right'])
   const resumed = startRound(level, [...saveSteps(pushed), 'bogus', 'up'])
   assert.deepEqual(resumed.board, pushed.board)
-  assert.deepEqual(resumed.history, pushed.history)
-  assert.deepEqual(saveSteps(reduce(resumed, { type: 'undo' })), ['right', 'down'])
+  assert.deepEqual(saveSteps(resumed), saveSteps(pushed))
+  assert.equal(reduce(pushed, { type: 'undo' }), pushed)
+  assert.equal(reduce(resumed, { type: 'undo' }), resumed)
 })
 
 test('walking or tapping into a hazard ends the attempt and clears the saved route', () => {
@@ -25,7 +26,7 @@ test('walking or tapping into a hazard ends the attempt and clears the saved rou
     const lost = reduce(safe, action)
     assert.equal(lost.cue, 'lose')
     assert.equal(lost.board.status, 'lost')
-    assert.deepEqual(lost.history, [])
+    assert.deepEqual(lost.route, [])
     assert.deepEqual(lost.path, [])
     assert.equal(reduce(lost, { type: 'undo' }), lost)
     assert.deepEqual(startRound(level, saveSteps(lost)), start)
@@ -36,7 +37,7 @@ test('walking or tapping into a hazard ends the attempt and clears the saved rou
 test('the loss flag alone blocks undo, hints, movement and saving earlier steps', () => {
   const active = reduce(startRound({ rows: ['C.T', '...', '..H'] }), right)
   const lost = { ...active, board: { ...active.board, status: 'lost' } }
-  assert.equal(lost.history.length, 1)
+  assert.equal(lost.route.length, 1)
   for (const type of ['undo', 'hint', 'tap', 'move']) {
     assert.equal(reduce(lost, { type, index: 2, direction: 'right' }), lost)
   }
@@ -56,15 +57,16 @@ test('a walk ignores stale ticks and stops on cancellation or manual movement', 
   assert.deepEqual(reduce(walking, right).path, [])
 })
 
-test('hint suggests undo after a deadlocking push and recovers after undo', () => {
+test('a deadlocking push sticks and hints recommend restarting', () => {
   const start = startRound({ rows: ['H#T', 'CB.', '...'] })
   const pushed = reduce(start, right)
   assert.equal(pushed.cue, 'push')
   const blocked = reduce(pushed, { type: 'hint' })
   assert.equal(blocked.cue, 'blocked')
-  assert.match(blocked.message, /undo/i)
-  const restored = reduce(blocked, { type: 'undo' })
-  assert.equal(reduce(restored, { type: 'hint' }).cue, 'hint')
+  assert.match(blocked.message, /restart/i)
+  assert.doesNotMatch(blocked.message, /undo/i)
+  assert.equal(reduce(blocked, { type: 'undo' }), blocked)
+  assert.equal(blocked.board, pushed.board)
 })
 
 test('failed pushes distinguish distance from a blocked destination', () => {

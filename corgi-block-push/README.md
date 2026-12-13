@@ -8,14 +8,14 @@
 | --- | --- |
 | `src/game/engine.js` | Immutable moves, shortest solutions and safe walking paths |
 | `src/game/levels.js` and `daily.js` | Authored puzzles and seeded daily challenges |
-| `src/game/round.js` and `session.js` | Input, timed steps, undo history, level changes and wins |
+| `src/game/round.js` and `session.js` | Input, timed steps, saved routes, level changes and wins |
 | `src/game/progress.js` and `storage.js` | Stars, crown, streaks and validated browser saves |
 | `src/components/` | Board, pointer gestures, controls and dialogs |
 | `src/audio/` | Web Audio instruments, original score and interaction cues |
 | `src/art/` | Optimized artwork and classic pixel sprites |
 | `vite.config.js` and `sw.js` | Production caching, versioning and offline launch |
 
-The game runs entirely on the client. React renders the current board. The reducer uses the same move rules for keyboard, swipes and queued steps. Walking to a distant tile avoids hazards and never pushes a crate. Moving onto an adjacent hazard or crate is a deliberate action. Undo works only during active play. A loss clears history and queued steps immediately. Saves store an empty route after a loss so a reload starts the same puzzle from its initial position.
+The game runs entirely on the client. React renders the current board. The reducer uses the same move rules for keyboard, swipes and queued steps. Walking to a distant tile avoids hazards and never pushes a crate. Moving onto an adjacent hazard or crate is a deliberate action. Moves are final within an attempt. The game stores directions for replay on reload. Restarting or losing clears the route and any queued steps, so the same puzzle starts from its initial position.
 
 ## Board animation
 

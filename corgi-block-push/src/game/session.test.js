@@ -38,6 +38,19 @@ test('restarting a failed puzzle resets every move and preserves earlier records
   assert.equal(retry.progress, progress)
 })
 
+test('only restarting the attempt resets a bad push, with best scores intact', () => {
+  const level = { id: 'crate', rows: ['H#T', 'CB.', '...'] }
+  const progress = { records: { crate: 5 }, streak: null }
+  const restart = { type: 'start', level }
+  const initial = reduce({ revision: 0, progress }, restart)
+  const pushed = reduce(initial, { type: 'move', direction: 'right' })
+  assert.equal(pushed.round.cue, 'push')
+  assert.equal(reduce(pushed, { type: 'undo' }), pushed)
+  const retry = reduce(pushed, restart)
+  assert.deepEqual(retry.round, initial.round)
+  assert.equal(retry.progress, progress)
+})
+
 test('the crown needs a perfect solution on each campaign puzzle and no other records', () => {
   const records = {}
   for (const level of campaign) {
