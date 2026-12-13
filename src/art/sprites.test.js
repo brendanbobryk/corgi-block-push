@@ -24,7 +24,10 @@ test('both builds share a grid with their bare face, outfits and emote layers', 
       const dog = folder + style
       const scarves = (folder.startsWith('pup') ? 'pup/' : '') + style + 'scarves'
       const atlas = canvas(dog + 'emotes')
-      assert.equal(atlas[0] / 4, atlas[1] / 3)
+      // HeadTilt aligns each cell to the native height of the standing sprite.
+      const [cell, height] = style ? [132, 126] : [284, 265]
+      assert.deepEqual(atlas, [4 * cell, 3 * cell])
+      assert.equal(canvas(dog + 'down')[1], height)
       for (const build of ['', 'lean/']) {
         assert.deepEqual(canvas(build + dog + 'emotes'), atlas)
         assert.deepEqual(canvas(build + scarves), atlas)

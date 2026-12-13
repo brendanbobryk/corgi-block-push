@@ -18,7 +18,7 @@
   justify-items: center;
 }
 .title-tools .trophy { color: #ffda69; }
-.mascot > .crown {
+.portrait > .crown {
   position: absolute;
   width: 19%; height: auto;
   left: 34%; top: -3%;
@@ -44,7 +44,7 @@
   aspect-ratio: 6/5;
   min-height: 0;
   border-radius: 36%;
-  transform-origin: center bottom;
+  --portrait-size: 1;
   animation: garden-in .45s ease-out;
 }
 .mascot::before {
@@ -53,8 +53,16 @@
   inset: 84% 2% -4%;
   background: radial-gradient(closest-side, #222706ac 20%, #25340870 68%, transparent);
 }
+/* Render directly at display size. Scaling a filtered portrait blurs the pixels. */
+.mascot .portrait {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% * (1 - var(--portrait-size)));
+  width: calc(100% * var(--portrait-size));
+  height: calc(100% * var(--portrait-size));
+}
 .mascot .welcome {
-  position: relative;
+  width: 100%;
   height: 100%;
   aspect-ratio: 6/5;
   filter: drop-shadow(1px 4px 3px #28180242);
@@ -62,7 +70,7 @@
 /* The pixel portrait includes the crate, treat and grass in one frame. */
 .mascot.classic, .mascot.classic .welcome { aspect-ratio: 16/17; }
 .mascot.classic .welcome { image-rendering: pixelated; }
-.mascot.classic > .crown {
+.mascot.classic .portrait > .crown {
   width: calc(100% * 52 / 192);
   left: calc(100% * 73 / 192);
   top: calc(-100% * 2 / 204);
@@ -188,9 +196,8 @@
 
 /* Leave the portrait in the layout. Once the dog hops down, it stays beside
    the crate between tricks until the next interaction. */
-.mascot[data-age="puppy"] { scale: .89; }
-.mascot[data-resting="true"] { scale: 1; }
-.mascot[data-resting="true"] > :is(.welcome, .space-helmet, .crown) { visibility: hidden; }
+.mascot[data-age="puppy"] { --portrait-size: .89; }
+.mascot[data-resting="true"] .portrait { visibility: hidden; }
 .play-break {
   position: absolute;
   inset: 0;
@@ -208,8 +215,9 @@
 .spare-crate { width: 39%; bottom: 9%; right: 3%; }
 .spare-bone { width: 24%; bottom: 0; right: 6%; }
 .classic .play-break > img { image-rendering: pixelated; }
-.classic .spare-crate { width: 48%; bottom: 8%; right: 2%; }
-.classic .spare-bone { width: 24%; bottom: 6%; right: 0; }
+/* Both props use their original dimensions on the 192 × 204 portrait grid. */
+.classic .spare-crate { width: calc(100% * 101 / 192 * var(--portrait-size)); bottom: 5%; right: 4%; }
+.classic .spare-bone { width: calc(100% * 49 / 192 * var(--portrait-size)); bottom: 2.5%; right: 4%; }
 .classic .play-break .puppy { height: 79%; left: -4%; }
 .play-break:has(.space-helmet) .puppy { height: 80%; left: 5%; }
 .classic .play-break:has(.space-helmet) .puppy { height: 72%; left: 0; }

@@ -28,8 +28,7 @@ export default function App() {
 
   // Fetch the selected layers before the first idle pose, even on a cold start.
   const art = corgiArt(look)
-  const face = corgiArt({ ...look, bandana: 'none' }).down
-  for (const layer of [art.down, art.right, art.up, face, art.emotes, art.scarves]) {
+  for (const layer of [art.down, art.right, art.up, art.emotes, art.scarves]) {
     if (layer) preload(layer, { as: 'image', fetchPriority: 'low' })
   }
 

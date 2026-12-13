@@ -1,6 +1,5 @@
 import { emoteDurations } from '../game/emotes.js'
 import { corgiArt } from '../art'
-import HeadTilt from './HeadTilt'
 import Headwear from './Headwear'
 import './Emote.css'
 
@@ -15,15 +14,18 @@ const art = {
   sleep:   [[68, 47, 59, -7], [70, 56, 58, 0]],
 }
 const pixel = {
-  twitch:  [[50, 32, 60, 0], [50, 32, 60, 0]],
-  scratch: [[55, 33, 68, -22], [52, 32, 68, -23]],
-  yawn:    [[50, 33, 65, 0], [50, 32, 65, 0]],
-  stretch: [[66, 40, 58, -4], [65, 49, 57, -4]],
-  sleep:   [[63, 47, 59, -6], [65, 54, 57, 0]],
+  twitch:  [[50, 30, 64, 0], [50, 30, 64, 0]],
+  scratch: [[55, 34, 71, -17], [54, 35, 71, -21]],
+  yawn:    [[50, 35, 70, 0], [50, 36, 70, 0]],
+  stretch: [[66, 38, 61, -6], [66, 49, 61, -4]],
+  sleep:   [[67, 47, 57, -5], [67, 53, 57, 0]],
+}
+const puppyPixel = {
+  stretch: [[65, 38, 62, -6], [65, 49, 62, -4]],
+  sleep:   [[64, 48, 59, -5], [64, 54, 59, 0]],
 }
 
-function hatPosition(look, [x, y, size, angle]) {
-  const small = look.age === 'puppy'
+function hatPosition(look, [x, y, size, angle], small) {
   const diameter = size * (small ? 1.06 : 1)
   const crown = look.hat === 'crown'
   const radians = angle * Math.PI / 180
@@ -37,10 +39,10 @@ function hatPosition(look, [x, y, size, angle]) {
 }
 
 export default function Emote({ id, look }) {
-  if (id === 'tilt') return <HeadTilt look={look} />
-
   const { emotes, scarves } = corgiArt(look)
-  const frames = (look.classic ? pixel : art)[id]
+  const puppy = look.age === 'puppy'
+  const fitted = look.classic && puppy && puppyPixel[id]
+  const frames = fitted || (look.classic ? pixel : art)[id]
   return (
     <span className={'emote ' + id} style={{ '--duration': emoteDurations[id] + 'ms' }}>
       {frames.map((anchor, i) => {
@@ -50,7 +52,7 @@ export default function Emote({ id, look }) {
           <span key={i} className="emote-frame" style={{ backgroundImage: 'url(' + emotes + ')', backgroundPosition: position }}>
             {look.bandana !== 'none' && <span className="emote-scarf" style={{ backgroundImage: 'url(' + scarves + ')' }} />}
             {look.hat !== 'none' && (
-              <span className="emote-cap" style={hatPosition(look, anchor)}>
+              <span className="emote-cap" style={hatPosition(look, anchor, puppy && !fitted)}>
                 <Headwear hat={look.hat} pixel={look.classic} />
               </span>
             )}

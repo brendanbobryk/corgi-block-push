@@ -84,7 +84,7 @@ The game applies a move before animating it. In `src/components/useBoardMotion.j
 
 The adult tricolor set lives in `src/art/`. The `orange/`, `pup/` and `pup-orange/` folders follow the same naming scheme. The `lean/` tree mirrors these files for the female build. Keep the head, feet and props on the same grid while shaping the flanks and belly. Both coats have illustrated and pixel walk cycles for the doghouse. The Web Audio bark shifts pitch by age and gender.
 
-Each emote sheet has four columns and three rows. The first pair is empty. Head tilt uses the standing face and a separate, fixed torso in `HeadTilt.jsx`. The other pairs show the tail twitch, scratch, yawn, stretch and sleep. Keep the scarf textures on the same grid, and set the headwear anchors in `Emote.jsx`. The mirror, title screen and board share these layers. Idle time is local to one visible session. Only the 30-second and five-minute milestones are saved.
+Each emote sheet has four columns and three rows. The first two cells hold the standing torso and head at the same scale and offset. `HeadTilt.jsx` layers them with the scarf in the first cell and pivots the face and hat together. Keep the pixel art on its native grid when drawing expressions, including the eyes, ear outlines and muzzle. The other pairs show the tail twitch, scratch, yawn, stretch and sleep. Keep the scarf textures on the same grid, and set the headwear anchors in `Emote.jsx`. The mirror, title screen and board share these layers. Idle time is local to one visible session. Only the 30-second and five-minute milestones are saved.
 
 ### Pixel accessories
 

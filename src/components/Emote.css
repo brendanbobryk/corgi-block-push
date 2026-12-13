@@ -1,4 +1,4 @@
-.pose[data-emote] .costume { visibility: hidden; }
+.pose[data-emote]:not([data-emote="tilt"]) .costume { visibility: hidden; }
 .emote {
   position: absolute;
   left: 50%;
@@ -12,6 +12,7 @@
   container-type: inline-size;
 }
 .classic .emote { image-rendering: pixelated; }
+.classic .emote:not(.stretch, .sleep) { bottom: -3%; }
 .emote-frame, .emote-scarf {
   position: absolute;
   inset: 0;

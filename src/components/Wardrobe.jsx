@@ -8,7 +8,6 @@ import Icon from './Icon'
 import './Wardrobe.css'
 
 const traits = { gender: genders, age: ages, coat: coats }
-const barkCue = { cue: 'bark' }
 const emotes = {
   tilt: 'Head tilt', twitch: 'Tail twitch', scratch: 'Ear scratch',
   yawn: 'Yawn', stretch: 'Stretch', sleep: 'Sleep',
@@ -25,8 +24,8 @@ function Portrait({ look, preview }) {
   const barking = preview?.id === 'bark'
   return (
     <span className={'puppy down' + (look.classic ? ' classic' : '')} aria-hidden="true">
-      <Corgi key={preview?.key} look={look} emote={barking ? undefined : preview?.id}
-        round={barking ? barkCue : undefined} />
+      <Corgi replay={preview?.key} look={look} emote={barking ? undefined : preview?.id}
+        round={barking ? { cue: 'bark', tick: preview.key } : undefined} />
     </span>
   )
 }

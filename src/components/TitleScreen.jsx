@@ -20,8 +20,10 @@ function Mascot({ look, bark, emote }) {
     <button className={look.classic ? 'mascot classic' : 'mascot'}
       data-gender={look.gender} data-age={look.age} data-resting={!!emote}
       aria-label="Say hello to the corgi" onClick={greet}>
-      <img className="welcome" src={corgiArt(look).welcome} alt="" fetchPriority="high" />
-      <Headwear hat={look.hat} pixel={look.classic} portrait />
+      <span className="portrait">
+        <img className="welcome" src={corgiArt(look).welcome} alt="" fetchPriority="high" />
+        <Headwear hat={look.hat} pixel={look.classic} portrait />
+      </span>
       {emote && (
         <span className="play-break" aria-hidden="true">
           <img className="spare-crate" src={look.classic ? pixelCrate : crate} alt="" />

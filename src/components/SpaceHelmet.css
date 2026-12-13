@@ -34,20 +34,25 @@
 .puppy[data-trotting][data-stride="right"] :where(.costume) > .space-helmet { left: 45%; }
 .space-helmet .far-pod { display: var(--far-pod, block); }
 
-.mascot:has(> .space-helmet) { scale: .9; }
-.mascot > .space-helmet { width: 52%; left: 22.5%; top: -11.25%; transform: rotate(-5deg); }
+.mascot:has(.portrait > .space-helmet) { --portrait-size: .9; }
+.mascot .portrait > .space-helmet { width: 52%; left: 22.5%; top: -11.25%; transform: rotate(-5deg); }
 
-.mascot[data-age="puppy"]:not(.classic) > .space-helmet {
+.mascot[data-age="puppy"]:not(.classic) .portrait > .space-helmet {
   width: 54%; left: 20.5%; top: -11%;
 }
 
 /* Match the 128px helmet to the 192 × 204 portrait, including the head tilt. */
-.mascot.classic > .space-helmet {
+.mascot.classic .portrait > .space-helmet {
   width: calc(100% * 128 / 192);
   left: calc(100% * 41 / 192);
   top: calc(-100% * 11 / 204);
   transform: none;
   image-rendering: pixelated;
+}
+.mascot.classic[data-age="puppy"] .portrait > .space-helmet {
+  width: calc(100% * 134 / 192);
+  left: calc(100% * 38 / 192);
+  top: calc(-100% * 12 / 204);
 }
 .puppy.classic .pose .space-helmet {
   width: 72%; height: 77%;
