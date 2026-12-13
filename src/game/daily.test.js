@@ -13,6 +13,8 @@ test('daily puzzles are stable by day and independent of call order', () => {
   assert.equal(today.name, 'Daily')
   assert.equal(today.difficulty, 'Daily')
   assert.equal(today.id, 'daily:2026-12-11')
+  assert.deepEqual(today.rows, ['#.#H.', '.#...', '.B#..', '.CB..', '#X..T'])
+  assert.equal(dailyLevel('2026-12-11'), today)
   assert.notDeepEqual(today.rows, dailyLevel('2026-12-12').rows)
   assert.deepEqual(today, dailyLevel('2026-12-11'))
 })

@@ -16,11 +16,11 @@ function createPlayer(layer) {
   const pose = dog.querySelector('.pose')
   const sheet = pose.querySelector('.trot img')
   const queue = []
-  let active = []
+  const active = []
 
   function clearStride() {
     for (const animation of active) animation.cancel()
-    active = []
+    active.length = 0
     delete dog.dataset.stride
     delete dog.dataset.trotting
     for (const crate of crates) delete crate.dataset.push
@@ -74,7 +74,7 @@ function createPlayer(layer) {
     travel.onfinish = () => {
       if (active[0] === travel) playNext()
     }
-    catchUp()
+    if (queue.length) catchUp()
   }
 
   function catchUp() {

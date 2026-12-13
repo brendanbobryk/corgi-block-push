@@ -31,22 +31,24 @@ const bridge = [
 ]
 const bars = [...verse, ...verse, ...bridge, ...verse]
 const beat = 60 / 98
+const picking = [1, 2, 3, 2]
 
-export function playBeat(note, time, tick) {
+function playBeat(note, time, tick) {
   const bar = Math.floor(tick / 4) % bars.length
   const count = tick % 4
-  const [chord, ...melody] = bars[bar]
+  const notes = bars[bar]
+  const chord = notes[0]
   const offbeat = time + beat * .57
   const sparse = bar >= 8 && bar < 16
 
   if (count % 2 === 0) {
-    const bass = chord[0] + (count === 2 ? 7 : 0)
-    note(time, hz(bass), .97, .083, 'bass', hz(bass), .018)
+    const bass = hz(chord[0] + (count === 2 ? 7 : 0))
+    note(time, bass, .97, .083, 'bass', bass, .018)
     note(time, 123, .17, .038, 'sine', 63)
   } else {
-    chord.slice(1).forEach((key, i) => {
-      note(time + i * .017, hz(key), .61, .022, 'string')
-    })
+    for (let i = 1; i < chord.length; i++) {
+      note(time + (i - 1) * .017, hz(chord[i]), .61, .022, 'string')
+    }
     note(time, 1750, .13, .036, 'noise', 800)
   }
   note(offbeat, 6000, .13, .014, 'noise', 4400, .023)
@@ -59,11 +61,11 @@ export function playBeat(note, time, tick) {
 
   // The second pass lets a lower, finger-picked part answer the mallet.
   if (sparse) {
-    note(offbeat, hz(chord[[1, 2, 3, 2][count]]), .82, .034, 'string')
+    note(offbeat, hz(chord[picking[count]]), .82, .034, 'string')
     if (bar % 2 === 0) return
   }
   for (let i = 0; i < 2; i++) {
-    const key = melody[count * 2 + i]
+    const key = notes[1 + count * 2 + i]
     if (!key) continue
     const at = i ? offbeat : time
     const pitch = hz(key - (sparse ? 12 : 0))

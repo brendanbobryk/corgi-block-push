@@ -35,12 +35,16 @@ export const campaign = [
 
 export const practice = [
   { id: '0', name: 'First walk', difficulty: 'Practice',
+    label: 'Lesson 1', icon: 'bone', tip: 'Pick up the treat and get home.',
     rows: ['#####', '#####', 'C.T.H', '#####', '#####'] },
   { id: '1', name: 'Watch your step', difficulty: 'Practice',
+    label: 'Lesson 2', icon: 'poop', tip: 'Find a safe path around the poop.',
     rows: ['#####', '#.T.#', 'C.X.H', '#####', '#####'] },
   { id: '2', name: 'Push a crate', difficulty: 'Practice',
+    label: 'Lesson 3', icon: 'crate', tip: 'Make room to push the crates.',
     rows: ['#####', '..#.#', 'CBTBH', '#...#', '#####'] },
   { id: '13', name: 'Playground', difficulty: 'Practice',
+    label: 'Free play', icon: 'corgi', tip: 'Explore at your own pace.',
     rows: ['.....', '.....', '.CTH.', '..BX.', '.....'] },
 ]
 

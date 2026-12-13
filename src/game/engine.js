@@ -72,27 +72,34 @@ export function move(board, direction) {
   return { ...board, dog, crates, collected, status, facing: direction, moves: board.moves + 1 }
 }
 
-// Facing, move count and the identities of individual crates don't affect future moves.
-function key(board) {
-  return `${board.dog}:${board.collected}:${[...board.crates].sort()}`
+// Search states depend only on crate positions, dog position and treat pickup.
+// Our 5×5 boards fit in a 32-bit occupancy mask. Larger custom maps use a sorted list.
+function key({ size, crates, dog, collected }) {
+  if (size > 5) return `${dog}:${collected}:${[...crates].sort()}`
+  let occupied = 0
+  for (const cell of crates) occupied |= 1 << cell
+  return (occupied * size * size + dog) * 2 + Number(collected)
 }
+
+// Order breaks ties between equally short routes for hints and tap-to-walk.
+const directions = ['up', 'down', 'left', 'right']
 
 // Breadth-first search gives a shortest sequence of steps, including any pushes.
 // Retain parent links instead of copying the path for every candidate.
 function search(start, finish, allowed) {
+  if (finish(start)) return []
   const queue = [{ board: start }]
   const seen = new Set([key(start)])
   for (let i = 0; i < queue.length; i++) {
     const node = queue[i]
-    if (finish(node.board)) {
-      const path = []
-      for (let step = node; step.parent; step = step.parent) path.push(step.direction)
-      return path.reverse()
-    }
-
-    for (const direction of ['up', 'down', 'left', 'right']) {
+    for (const direction of directions) {
       const board = move(node.board, direction)
       if (board === node.board || !allowed(board)) continue
+      if (finish(board)) {
+        const path = [direction]
+        for (let step = node; step.parent; step = step.parent) path.push(step.direction)
+        return path.reverse()
+      }
       const id = key(board)
       if (seen.has(id)) continue
       seen.add(id)

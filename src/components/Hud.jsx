@@ -24,7 +24,7 @@ export function Score({ level, best, moves, open }) {
       <div className="stat"><Icon name="paw" /><div>Moves<strong key={moves}>{moves}</strong></div></div>
       <button className="level-name" onClick={() => open('levels')} aria-label={level.name + ', select level'}>
         <Icon name="levels" />
-        {level.difficulty === 'Practice' ? (level.id === '13' ? 'Free play' : 'Lesson ' + (Number(level.id) + 1)) : level.name}
+        {level.label ?? level.name}
       </button>
       <div className="stat"><Icon name="trophy" /><div>Best<strong>{best ?? '–'}</strong></div></div>
     </div>
@@ -61,5 +61,17 @@ export function Controls({ reset, hint }) {
         <span className="orb"><Icon name="hint" /></span>Hint
       </button>
     </nav>
+  )
+}
+
+export function Status({ round }) {
+  const { board, cue, message } = round
+  const { moves, dog, size } = board
+  return (
+    <div className="sr-only" role="status">
+      {moves} {moves === 1 ? 'move' : 'moves'}. Row {Math.floor(dog / size) + 1}, column {dog % size + 1}.
+      {cue === 'blocked' ? 'Blocked.' : cue === 'push' ? 'Crate pushed.' : ''}
+      {board.collected ? 'Treat collected. Head home!' : 'Collect the treat!'} {message}
+    </div>
   )
 }

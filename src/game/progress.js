@@ -17,10 +17,11 @@ export function nextLevel(level) {
   return index < 0 ? null : list[index + 1] ?? null
 }
 
-const minimums = new Map()
+// Authored levels persist, but obsolete daily puzzles can be garbage-collected.
+const minimums = new WeakMap()
 export function minimum(level) {
-  if (!minimums.has(level.id)) minimums.set(level.id, solve(createBoard(level)).length)
-  return minimums.get(level.id)
+  if (!minimums.has(level)) minimums.set(level, solve(createBoard(level)).length)
+  return minimums.get(level)
 }
 
 export function hasCrown(records) {

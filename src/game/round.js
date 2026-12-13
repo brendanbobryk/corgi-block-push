@@ -1,5 +1,7 @@
 import { createBoard, move, solve, walkTo } from './engine.js'
 
+const noSteps = Object.freeze([])
+
 // The exact same transition handles swipes, keys, walking and replayed saves.
 export function startRound(level, steps = []) {
   let board = createBoard(level)
@@ -36,10 +38,18 @@ function step(round, direction, path = []) {
 
   return announce(round, cue, {
     board: next,
-    route: next.status === 'playing' ? [...route, direction] : [],
+    route: next.status === 'playing' ? [...route, direction] : noSteps,
     path: next.status === 'playing' ? path : [],
     message: !next.collected && next.dog === next.home ? 'Find the treat first!' : null,
   })
+}
+
+function blockedMessage({ dog, size, walls, crates }, index) {
+  if (walls.includes(index)) return null
+  if (!crates.includes(index)) return 'No clear path. Try a push!'
+  const dx = Math.abs(index % size - dog % size)
+  const dy = Math.abs(Math.floor(index / size) - Math.floor(dog / size))
+  return dx + dy === 1 ? 'That crate is blocked!' : 'Stand beside a crate to push it.'
 }
 
 export function roundReducer(round, action) {
@@ -50,18 +60,7 @@ export function roundReducer(round, action) {
       return step(round, action.direction)
     case 'tap': {
       const route = walkTo(board, action.index)
-      if (!route) {
-        const { dog, size } = board
-        const { index } = action
-        let message = 'No clear path. Try a push!'
-        if (board.walls.includes(index)) message = null
-        if (board.crates.includes(index)) {
-          const dx = Math.abs(index % size - dog % size)
-          const dy = Math.abs(Math.floor(index / size) - Math.floor(dog / size))
-          message = dx + dy === 1 ? 'That crate is blocked!' : 'Stand beside a crate to push it.'
-        }
-        return announce(round, 'blocked', { message })
-      }
+      if (!route) return announce(round, 'blocked', { message: blockedMessage(board, action.index) })
       if (!route.length) return announce(round, 'bark')
       return step(round, route[0], route.slice(1))
     }
@@ -83,5 +82,5 @@ export function roundReducer(round, action) {
 }
 
 export function saveSteps({ route, board }) {
-  return board.status === 'playing' ? route : []
+  return board.status === 'playing' ? route : noSteps
 }

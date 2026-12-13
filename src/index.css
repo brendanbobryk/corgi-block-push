@@ -1,5 +1,16 @@
-@import '@fontsource/dm-sans/latin-600.css';
-@import '@fontsource/alegreya/latin-700.css';
+/* Only ship the two WOFF2 faces used by the game and its offline cache. */
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/alegreya/files/alegreya-latin-700-normal.woff2') format('woff2');
+}
 
 :root {
   --ink: #fff9e8;
@@ -27,11 +38,10 @@ button {
   cursor: pointer;
   touch-action: manipulation;
 }
-button:disabled { cursor: default; }
 button:focus-visible { outline: 3px solid #ffdd82; outline-offset: 4px; }
 img, svg { display: block; pointer-events: none; -webkit-user-drag: none; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3, strong { font: 700 1em var(--display); }
+h1, h2, p { margin: 0; }
+h1, h2, strong { font: 700 1em var(--display); }
 .icon { width: 100%; height: 100%; }
 .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .still *, .still *::before, .still *::after {

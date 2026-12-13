@@ -30,7 +30,7 @@ export function createSynth(ctx) {
     if (echo) {
       // Short, quiet stereo reflections with no feedback loop.
       for (const [time, pan] of [[.113, -.6], [.187, .6]]) {
-        const delay = ctx.createDelay()
+        const delay = ctx.createDelay(.2)
         delay.delayTime.value = time
         const side = ctx.createStereoPanner()
         side.pan.value = pan
@@ -41,6 +41,8 @@ export function createSynth(ctx) {
     }
 
     const sources = new Set()
+    const release = event => sources.delete(event.target)
+
     function note(at, frequency, duration, level, timbre = 'sine', end = frequency, attack = .005) {
       const envelope = ctx.createGain()
       envelope.gain.setValueAtTime(0, at)
@@ -66,7 +68,7 @@ export function createSynth(ctx) {
       pitch.setValueAtTime(frequency, at)
       if (frequency !== end) pitch.exponentialRampToValueAtTime(end, at + duration * .7)
       sources.add(source)
-      source.onended = () => sources.delete(source)
+      source.onended = release
       source.start(at)
       source.stop(at + duration)
     }

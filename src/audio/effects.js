@@ -8,8 +8,9 @@ export function createEffects(ctx, channel) {
   function chime(time, keys, spacing, volume = .085) {
     keys.forEach((key, i) => {
       const at = time + i * spacing
-      note(at, hz(key), .62, volume, 'mallet')
-      note(at, hz(key) * 2.01, .27, volume * .22)
+      const pitch = hz(key)
+      note(at, pitch, .62, volume, 'mallet')
+      note(at, pitch * 2.01, .27, volume * .22)
     })
   }
 

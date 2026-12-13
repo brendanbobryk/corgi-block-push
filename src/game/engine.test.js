@@ -52,6 +52,19 @@ test('home is traversable before collecting the treat, but only wins after picku
   assert.equal(move(snack, 'left').status, 'won')
 })
 
+test('hints and taps preserve the preferred route when shortest paths tie', () => {
+  const board = map('H..', '.C.', '..T')
+  assert.deepEqual(walkTo(board, board.home), ['up', 'left'])
+  assert.deepEqual(solve(board), ['down', 'right', 'up', 'up', 'left', 'left'])
+})
+
+test('custom maps can push crates beyond the first 32 cells', () => {
+  const board = map('######', '######', '######', '######', '###TH#', '#.CB..')
+  const route = solve(board)
+  assert.deepEqual(route, ['right', 'up', 'right'])
+  assert.equal(route.reduce(move, board).status, 'won')
+})
+
 test('pushing a crate preserves its identity and the prior board', () => {
   const board = map('BTH', 'CB.', '...')
   const prior = structuredClone(board)

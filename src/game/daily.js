@@ -41,6 +41,13 @@ function generateRows(day) {
   return ['..##T', 'H.B..', '...B.', '...#X', 'C.##.']
 }
 
+// Reopening the level picker shouldn't generate and solve today's puzzle again.
+let cachedDaily
 export function dailyLevel(day = dayStamp()) {
-  return { id: `daily:${day}`, name: 'Daily', difficulty: 'Daily', rows: generateRows(day) }
+  const id = `daily:${day}`
+  if (cachedDaily?.id !== id) {
+    const rows = Object.freeze(generateRows(day))
+    cachedDaily = Object.freeze({ id, name: 'Daily', difficulty: 'Daily', rows })
+  }
+  return cachedDaily
 }

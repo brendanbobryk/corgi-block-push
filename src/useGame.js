@@ -1,0 +1,147 @@
+import { useEffect, useLayoutEffect, useReducer, useState } from 'react'
+import { audio } from './audio'
+import { puppy, classic } from './art'
+import { STEP_MS } from './components/useBoardMotion'
+import { initSession, savedRun, sessionReducer } from './game/session.js'
+import { loadOptions, store } from './game/storage.js'
+
+const directions = {
+  arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right',
+  arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down',
+}
+
+function useOptions() {
+  const [options, setOptions] = useState(loadOptions)
+
+  useEffect(() => {
+    audio.configure(options)
+    store('options', options)
+  }, [options])
+
+  useEffect(() => {
+    // The illustrated left and right poses share one mirrored sprite.
+    const poses = options.classic ? classic : puppy
+    for (const src of new Set(Object.values(poses))) new Image().src = src
+  }, [options.classic])
+
+  function toggle(key) {
+    const value = { ...options, [key]: !options[key] }
+    // Enabling audio must take effect during the trusted tap on mobile.
+    audio.configure(value)
+    audio.unlock()
+    audio.play('tap')
+    setOptions(value)
+  }
+
+  return [options, toggle]
+}
+
+function useSave(state) {
+  const { id, steps } = savedRun(state)
+  const { records, streak } = state.progress
+
+  // Save before paint on a loss. Hints, blocked moves and menus keep the same route.
+  useLayoutEffect(() => { store('session', { id, steps }) }, [id, steps])
+  useEffect(() => { store('records', records) }, [records])
+  useEffect(() => { store('streak', streak) }, [streak])
+}
+
+export function useGame() {
+  const [state, dispatch] = useReducer(sessionReducer, null, initSession)
+  const [options, toggle] = useOptions()
+  const [dialogs, setDialogs] = useState([])
+  const menu = dialogs.at(-1)
+  const { atTitle, level, round } = state
+  const { board, cue, tick, path } = round
+  const finished = board.status !== 'playing'
+  const paused = atTitle || finished || Boolean(menu)
+  useSave(state)
+
+  function open(name) {
+    audio.play('tap')
+    dispatch({ type: 'stop' })
+    setDialogs(stack => [...stack, name])
+  }
+
+  function close() {
+    audio.play('tap')
+    setDialogs(stack => stack.slice(0, -1))
+  }
+
+  function navigate(type, selected) {
+    audio.play(type === 'start' ? 'reset' : 'tap')
+    dispatch({ type, level: selected })
+    setDialogs([])
+  }
+
+  useEffect(() => { if (cue) audio.play(cue) }, [cue, tick])
+  useEffect(() => { audio.pause(paused) }, [paused])
+
+  useEffect(() => {
+    if (paused || !path.length) return
+    const timer = setTimeout(() => dispatch({ type: 'walk', tick }), STEP_MS + 4)
+    return () => clearTimeout(timer)
+  }, [paused, path, tick])
+
+  useEffect(() => {
+    if (!finished || menu) return
+    const timer = setTimeout(() => setDialogs(['result']), options.motion ? 510 : 50)
+    return () => clearTimeout(timer)
+  }, [finished, menu, options.motion])
+
+  // A restored page can skip mount. A tab switch only stops queued walking.
+  useEffect(() => {
+    function restore(event) {
+      if (!event.persisted) return
+      dispatch({ type: 'title' })
+      setDialogs([])
+    }
+    function onHide() {
+      if (document.hidden) dispatch({ type: 'stop' })
+    }
+    window.addEventListener('pageshow', restore)
+    document.addEventListener('visibilitychange', onHide)
+    return () => {
+      window.removeEventListener('pageshow', restore)
+      document.removeEventListener('visibilitychange', onHide)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    let last = 0
+    function keyboard(event) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      const key = event.key.toLowerCase()
+      if (atTitle) {
+        if (!menu && !event.repeat && event.target === document.body && key === 'enter') {
+          audio.unlock()
+          navigate('select', level)
+        }
+        return
+      }
+      const retry = board.status === 'lost' && key === 'r'
+      if ((menu || finished) && !retry) return
+      const direction = directions[key]
+      if (!direction && !['r', 'h', 'escape'].includes(key)) return
+      event.preventDefault()
+      if (event.repeat && (!direction || event.timeStamp - last < STEP_MS - 16)) return
+      last = event.timeStamp
+      audio.unlock()
+      if (key === 'r') navigate('start', level)
+      else if (key === 'escape') open('settings')
+      else if (key === 'h') dispatch({ type: 'hint' })
+      else dispatch({ type: 'move', direction })
+    }
+    window.addEventListener('keydown', keyboard)
+    return () => window.removeEventListener('keydown', keyboard)
+  }, [atTitle, menu, level, finished, board.status])
+
+  const actions = {
+    open, close, toggle,
+    start: selected => navigate('start', selected),
+    select: selected => navigate('select', selected),
+    home: () => navigate('title'),
+    clear: () => navigate('clear'),
+  }
+  return { state, dispatch, menu, actions, options, paused }
+}

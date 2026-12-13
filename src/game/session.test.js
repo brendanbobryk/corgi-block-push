@@ -98,3 +98,21 @@ test('home after a win offers the next puzzle, while a loss requires a fresh att
     assert.deepEqual(savedRun(cleared), { id: 'first', steps: [] })
   }
 })
+
+test('feedback and menu navigation keep the same saved steps until a move commits', () => {
+  const initial = reduce({ revision: 0 }, { type: 'clear' })
+  const active = reduce(initial, { type: 'move', direction: 'right' })
+  const { steps } = savedRun(active)
+  const feedback = [
+    { type: 'hint' }, { type: 'tap', index: active.round.board.dog },
+    { type: 'move', direction: 'up' }, { type: 'title' }, { type: 'select', level: active.level },
+  ]
+  const resumed = feedback.reduce((state, action) => {
+    const next = reduce(state, action)
+    assert.equal(savedRun(next).steps, steps)
+    return next
+  }, active)
+  const pushed = reduce(resumed, { type: 'move', direction: 'right' })
+  assert.deepEqual(savedRun(pushed).steps, ['right', 'right'])
+  assert.deepEqual(steps, ['right'])
+})

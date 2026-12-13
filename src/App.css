@@ -161,7 +161,7 @@ h1 img { width: 100%; aspect-ratio: 790 / 292; }
   animation: mark .3s ease-out;
 }
 .mission img { width: 1.2em; filter: drop-shadow(0 2px 1px #16371c); }
-nav { display: flex; gap: calc(58 * var(--unit)); }
+.play-area nav { display: flex; gap: calc(58 * var(--unit)); }
 .tool {
   display: grid;
   justify-items: center;
@@ -199,7 +199,7 @@ button.orb:active, .tool:active .orb, .level-name:active { transform: translateY
   .level-name { font-size: max(16px, 23 * var(--unit)); }
   .mission { max-width: 100%; }
   .mission span { padding-inline: .67em; }
-  nav { gap: 6vw; }
+  .play-area nav { gap: 6vw; }
 }
 @media (orientation: portrait) and (max-height: 590px) {
   main { --board: min(var(--width), var(--height) - 253px); }

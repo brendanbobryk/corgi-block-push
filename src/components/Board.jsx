@@ -1,25 +1,54 @@
-import { useLayoutEffect, useRef } from 'react'
+import { memo, useLayoutEffect, useRef } from 'react'
 import * as art from '../art'
 import { neighbor } from '../game/engine.js'
 import Icon from './Icon'
 import { position, useBoardMotion } from './useBoardMotion'
 import './Board.css'
 
-function Piece({ index, size, kind, src, alt, children }) {
+const Piece = memo(function Piece({ index, size, kind, src, children }) {
   return (
     <div className={'piece ' + kind} style={position(index, size)} data-cell={index}>
-      {src && <img draggable="false" src={src} alt={alt} />}
+      {src && <img draggable="false" src={src} alt="" />}
       {children}
     </div>
   )
+})
+
+// Only the corgi can share a square with another visible piece.
+function tileLabels({ size, home, treat, collected, walls, crates, hazards, dog }) {
+  const labels = Array(size ** 2).fill('grass')
+  labels[home] = 'home'
+  if (!collected) labels[treat] = 'treat'
+  for (const cell of walls) labels[cell] = 'hedge'
+  for (const cell of crates) labels[cell] = 'crate'
+  for (const cell of hazards) labels[cell] = 'poop'
+  labels[dog] = labels[dog] === 'grass' ? 'corgi' : 'corgi on ' + labels[dog]
+  return labels
 }
 
-function Sparks({ count = 7 }) {
-  return <span className="sparks" aria-hidden="true">
-    {Array.from({ length: count }, (_, i) =>
-      <i key={i} style={{ '--angle': (i * 360 / count) + 'deg' }} />)}
+const Tile = memo(function Tile({ index, size, label, current, paused, dispatch }) {
+  const row = Math.floor(index / size) + 1
+  const column = index % size + 1
+  return (
+    <button className="tile" data-at={index} aria-label={`Row ${row}, column ${column}, ${label}`}
+      tabIndex={current ? 0 : -1}
+      onClick={event => {
+        // Assistive tech and keyboard clicks don't pass through the pointer gesture.
+        if (!paused && event.detail === 0) dispatch({ type: 'tap', index })
+      }} />
+  )
+})
+
+const sparkCount = 7
+const pickupSparks = (
+  <span className="sparks" aria-hidden="true">
+    {Array.from({ length: sparkCount }, (_, i) =>
+      <i key={i} style={{ '--angle': (i * 360 / sparkCount) + 'deg' }} />)}
   </span>
-}
+)
+const pawprints = [0, 1, 2].map(slot => (
+  <span key={slot} className="piece trail"><Icon name="paw" /></span>
+))
 
 export default function Board({ round, dispatch, classic, crowned, paused, motion }) {
   const { board, cue, tick, hint, path } = round
@@ -68,17 +97,6 @@ export default function Board({ round, dispatch, classic, crowned, paused, motio
     }
   }
 
-  const description = Array.from({ length: size ** 2 }, (_, index) => {
-    const items = []
-    if (index === dog) items.push('corgi')
-    if (index === home) items.push('home')
-    if (index === treat && !collected) items.push('treat')
-    if (walls.includes(index)) items.push('hedge')
-    if (crates.includes(index)) items.push('crate')
-    if (hazards.includes(index)) items.push('poop')
-    return items.join(' on ') || 'grass'
-  })
-
   return (
     <div className="game-board" style={{ '--size': size }} role="group" aria-label="Puzzle board"
       onPointerDown={begin} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={cancel}
@@ -86,14 +104,9 @@ export default function Board({ round, dispatch, classic, crowned, paused, motio
       <img className="frame" src={art.frame} alt="" />
       <div className="field" ref={tiles}>
         <div className="tiles">
-          {description.map((label, index) => (
-            <button key={index} className="tile" data-at={index}
-              aria-label={'Row ' + (Math.floor(index / size) + 1) + ', column ' + (index % size + 1) + ', ' + label}
-              tabIndex={index === dog ? 0 : -1}
-              onClick={event => {
-                // Assistive tech and keyboard clicks don't pass through the pointer gesture.
-                if (!paused && event.detail === 0) dispatch({ type: 'tap', index })
-              }} />
+          {tileLabels(board).map((label, index) => (
+            <Tile key={index} index={index} size={size} label={label}
+              current={index === dog} paused={paused} dispatch={dispatch} />
           ))}
         </div>
         <div className="objects" aria-hidden="true" ref={layer}>
@@ -110,11 +123,9 @@ export default function Board({ round, dispatch, classic, crowned, paused, motio
             <i /><i /><i />
           </Piece>}
           {collected && motion && <Piece kind="pickup" index={treat} size={size} src={art.bone}>
-            <Sparks />
+            {pickupSparks}
           </Piece>}
-          {motion && [0, 1, 2].map(slot => (
-            <span key={slot} className="piece trail"><Icon name="paw" /></span>
-          ))}
+          {motion && pawprints}
           {path.length > 0 && <Piece kind="destination" index={destination} size={size} />}
           <Piece key="dog" kind={'puppy ' + direction + (classic ? ' classic' : '')} index={dog} size={size}>
             <span className="pose" data-cue={cue} data-beat={tick % 2}>

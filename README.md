@@ -1,72 +1,88 @@
 # Corgi Block Push
 
-Help a tricolor corgi find a biscuit and get home. Push wooden crates out of the way, avoid the poop, and see how few steps it takes. Tap the corgi to say hello.
+Help a tricolor corgi find a biscuit and get home in as few moves as possible. Push crates out of the way and avoid the poop. Tap the corgi to say hello.
 
 <p align="center">
-  <img src="corgi-block-push/src/art/right.webp" width="88" alt="Corgi">
+  <img src="src/art/right.webp" width="88" alt="Corgi">
   &nbsp;&nbsp;
-  <img src="corgi-block-push/src/art/crate.webp" width="70" alt="Crate">
+  <img src="src/art/crate.webp" width="70" alt="Crate">
   &nbsp;&nbsp;
-  <img src="corgi-block-push/src/art/bone.webp" width="64" alt="Biscuit">
+  <img src="src/art/bone.webp" width="64" alt="Biscuit">
   &nbsp;&nbsp;
-  <img src="corgi-block-push/src/art/house.webp" width="90" alt="Home">
+  <img src="src/art/house.webp" width="90" alt="Home">
 </p>
 
-## Start playing
+## Playing
 
-Each launch opens the backyard title screen. Choose **Play** for the first puzzle or **Continue** to return to your saved position. Pressing Enter from the title screen also starts play. You can jump straight to **Choose level**, **Tutorials**, the **Daily challenge** or the settings gear.
-
-Tap the house in the upper left during play to return to the title screen. This stops any queued walk and saves the last step you took. Switching apps briefly keeps you on the same screen.
-
-## How to play
+Choose **Play** or **Continue** on the title screen. Enter also starts play. Choose Level opens the 15 campaign puzzles, Daily Challenge uses your local date, and Tutorials includes three lessons and the playground.
 
 | Action | Touch or mouse | Keyboard |
 | --- | --- | --- |
-| Take one step | Swipe or drag anywhere on the board | Arrows or WASD |
-| Walk to a tile | Tap a clear destination | Follow the path one step at a time |
-| Push a crate | Tap an adjacent crate or swipe toward it | Move into it |
+| Move | Swipe one step or tap a clear destination | Arrows or WASD |
+| Push one crate | Tap an adjacent crate or swipe toward it | Move into it |
 | Start over | Restart | R |
 | See the next move | Hint | H |
 | Open settings | Gear button | Escape |
 
-You can push one crate at a time. The space behind it must be open. A crate can’t cover the treat, the doghouse or a hazard. Every move counts. If you make a mistake, use Restart to try the level again from the beginning. Hint checks whether a solution is still possible and recommends restarting if the path is blocked. Stepping in poop ends the attempt.
+The space behind a crate must be clear. A crate cannot cover the biscuit, doghouse or a hazard. A walk to a distant tile avoids hazards and never pushes a crate. A direct move into poop ends the attempt. Moves are final. If the puzzle becomes unsolvable, Hint recommends a restart.
 
-## Challenges
+Tap the house to return to the title screen or the level name to switch puzzles. Settings controls music, sound effects, animations and the original pixel skin. Sound starts with the first interaction. A reset of all progress requires confirmation.
 
-- **Campaign** has 15 puzzles, from Starter to Expert. Each has a star for reaching home in the minimum number of moves. Earn all 15 to unlock the royal crown.
-- **Daily challenge** uses your local date. Everyone on the same date gets the same puzzle. Completing it on consecutive days builds a streak.
-- **Tutorials** contains the three original tutorials and the open playground.
+Finish a campaign puzzle in the minimum number of moves to earn a star. All 15 stars unlock the crown. Solving the daily puzzle on consecutive days builds a streak.
 
-Tap the level name to open the level picker during play. Settings includes the original pixel corgi, independent music and sound controls, an animation toggle, and a confirmed progress reset. Sound starts with the first interaction.
+## Development
 
-## Run locally
-
-Use Node.js 20.19+ or 22.12+ and npm.
+Use Node.js 20.19+ or 22.12+ and npm. Run commands from the repository root.
 
 ```sh
-git clone https://github.com/brendanbobryk/corgi-block-push.git
-cd corgi-block-push/corgi-block-push
 npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. To test a phone on the same trusted network, run `npm run dev -- --host` and open the network address.
+For a phone on the same trusted network, run `npm run dev -- --host`. Run `npm run check` for lint, tests and a production build, then `npm run preview` to try it locally.
 
-## Verify and build
+Serve `dist/` over HTTPS at the root or a subpath. The production build caches the game for offline play after the first successful online load. Close open game tabs to activate a downloaded update. Supported devices can add the game to the home screen.
 
-```sh
-npm test
-npm run lint
-npm run build
-npm run preview
-```
+### Code map
 
-Serve the contents of `corgi-block-push/dist/` over HTTPS. Relative asset paths work at the site root and under a subdirectory. After the first successful online load, a service worker caches the production game for offline play. On supported devices, add the game to the home screen for standalone play. Close all open game tabs to activate a downloaded update.
+| Location | Responsibility |
+| --- | --- |
+| `src/App.jsx` and `src/useGame.js` | Screen composition, input, dialogs, timers, sound and save coordination |
+| `src/game/engine.js` | Board transitions, shortest solutions and safe walking paths |
+| `src/game/levels.js` and `daily.js` | Authored puzzles and date-seeded challenges |
+| `src/game/round.js` and `session.js` | Moves, routes, level changes and results |
+| `src/game/progress.js` and `storage.js` | Stars, crown, streaks and validated browser saves |
+| `src/components/` | Title screen, board, gestures, controls, menus and animation |
+| `src/audio/` | Web Audio instruments, score and interaction cues |
+| `src/art/` | Backyard illustrations, game pieces and classic sprites |
+| `vite.config.js` and `sw.js` | Content versioning and offline caching |
 
-Progress stays in the browser on the same origin. The new levels preserve the original layout IDs for saved bests. Original levels 1–10 are now campaign levels 4–13. The three tutorials and Level X moved to Tutorials. Changing puzzles starts a new attempt. Continue restores the current position and move count. After a loss, the next attempt starts at move zero.
+### Saves and movement
 
-## Development
+The browser stores progress on the same device and origin. Keep puzzle IDs stable to preserve best scores. Original campaign levels 1–10 are now levels 4–13. The original tutorials and Level X are under Tutorials.
 
-Read the [project guide](corgi-block-push/README.md) for the map format and module layout. See [future game additions](FUTURE_GAME_ADDITIONS.md) for Brendan’s design ideas.
+The session stores the puzzle ID and committed directions. Continue replays these moves to restore the board. Returning home stops queued steps. Choosing a different puzzle starts a new attempt. A win advances to the next puzzle when available. Restart and loss clear the route.
 
-Created by Brendan “Ringleader” Bobryk. [MIT license](LICENSE).
+The game applies a move before animating it. In `src/components/useBoardMotion.js`, `STEP_MS` sets stride duration. The corgi and crates catch up on rapid turns. Opening a menu cancels motion. The illustrated corgi uses four poses per direction in `src/art/trot.webp`. Rows face right (mirrored for left), down and up. Align the ground line across frames.
+
+### Adding puzzles
+
+Give each entry in `campaign` or `practice` a unique ID and a square array of equal-length rows. Include one corgi, one treat and one home. For a tutorial, supply its short label, icon and tip.
+
+| Character | Object |
+| --- | --- |
+| `.` | Grass |
+| `#` | Hedge |
+| `C` | Corgi |
+| `B` | Pushable crate |
+| `T` | Treat |
+| `H` | Home |
+| `X` | Poop |
+
+The edges block movement. Shipped boards are 5 × 5. Run `npm test` to check that every map has a winning route. Breadth-first search tracks the corgi, occupied crate cells and treat state. Its direction order breaks ties for hints and walking.
+
+## Credits
+
+Created by Brendan “Ringleader” Bobryk. [MIT license](LICENSE) · [Future game additions](FUTURE_GAME_ADDITIONS.md)
+
+The classic skin uses `src/art/retro-*.webp`, derived from the [original sprites](https://github.com/brendanbobryk/corgi-block-push/tree/79df4958673bb5ba961a4eea355e678b78cb10f4/corgi-block-push/src/assets). The illustrated game art uses AI-generated images prepared as compressed assets. Audio is synthesized locally. See [font licenses](public/fonts.txt) for Alegreya and DM Sans, and the production build’s `licenses.md` for dependency notices.

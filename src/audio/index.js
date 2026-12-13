@@ -54,8 +54,9 @@ function unlock() {
 
 export const audio = {
   unlock,
-  configure(options) {
-    settings = { ...settings, ...options }
+  configure({ music, effects }) {
+    if (settings.music === music && settings.effects === effects) return
+    settings = { music, effects }
     update()
   },
   pause(value) {

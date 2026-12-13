@@ -39,10 +39,10 @@ function Rating({ level, best }) {
 function LevelPicker({ open, close, state, select, royal }) {
   const { level, progress } = state
   const { records, streak } = progress
-  const [today, setToday] = useState(() => dailyLevel())
+  const [today, setToday] = useState(dailyLevel)
   useEffect(() => {
     function refresh() {
-      if (!document.hidden && today.id !== 'daily:' + dayStamp()) setToday(dailyLevel())
+      if (!document.hidden) setToday(dailyLevel())
     }
     document.addEventListener('visibilitychange', refresh)
     const interval = setInterval(refresh, 60_000)
@@ -50,21 +50,21 @@ function LevelPicker({ open, close, state, select, royal }) {
       document.removeEventListener('visibilitychange', refresh)
       clearInterval(interval)
     }
-  }, [today])
-  const completed = campaign.filter(item => records[item.id]).length
-  const perfect = campaign.filter(item => records[item.id] && records[item.id] === minimum(item)).length
+  }, [])
+  const completed = campaign.filter(item => records[item.id])
+  const perfect = completed.filter(item => records[item.id] === minimum(item)).length
   const yesterday = new Date()
   yesterday.setDate(yesterday.getDate() - 1)
   const count = streak && streak.day >= dayStamp(yesterday) ? streak.count : 0
 
   return (
     <Dialog title="Levels" close={close}>
-      <button className="daily-card" onClick={() => select(today.id === 'daily:' + dayStamp() ? today : dailyLevel())}>
+      <button className="daily-card" onClick={() => select(dailyLevel())}>
         <span>Daily challenge<small>{count ? count + '-day streak' : 'A new puzzle every day'}</small></span>
         <Rating level={today} best={records[today.id]} />
       </button>
       <div className="totals">
-        <span><Icon name="check" />{completed}/{campaign.length} cleared</span>
+        <span><Icon name="check" />{completed.length}/{campaign.length} cleared</span>
         <span><img src={art.star} alt="" />{perfect} perfect</span>
       </div>
       <div className="level-grid">
@@ -78,23 +78,22 @@ function LevelPicker({ open, close, state, select, royal }) {
             <Rating level={item} best={records[item.id]} />
           </button>)}
       </div>
-      <p className="royal"><Icon name="crown" />{royal ? 'Royal corgi unlocked!' : 'Earn all 15 stars to unlock a crown!'}</p>
+      <p className="royal"><Icon name="crown" />{royal ? 'Royal corgi unlocked!' : 'Earn all ' + campaign.length + ' stars to unlock a crown!'}</p>
       <button className="action secondary" onClick={() => open('practice')}>Tutorials</button>
       <button className="link" onClick={() => open('help')}>How to play</button>
     </Dialog>
   )
 }
 
+const lessonIcons = { bone: art.bone, poop: art.poop, crate: art.crate, corgi: art.puppy.down }
+
 function Tutorials({ state, select, open, close }) {
-  const pictures = [art.bone, art.poop, art.crate, art.puppy.down]
-  const tips = ['Pick up the treat and get home.', 'Find a safe path around the poop.',
-    'Make room to push the crates.', 'Explore at your own pace.']
   return (
     <Dialog title="Tutorials" close={close}>
-      {practice.map((item, i) => (
+      {practice.map(item => (
         <button key={item.id} className="action lesson" onClick={() => select(item)}>
-          <img src={pictures[i]} alt="" />
-          <span>{item.name}<small>{tips[i]}</small></span>
+          <img src={lessonIcons[item.icon]} alt="" />
+          <span>{item.name}<small>{item.tip}</small></span>
           <Rating level={item} best={state.progress.records[item.id]} />
         </button>
       ))}
@@ -157,10 +156,11 @@ function Celebration() {
 
 function Result({ state, options, start, open, home, royal }) {
   const { level, round: { board }, previousBest, progress } = state
+  const hitHazard = board.hazards.includes(board.dog)
   if (board.status === 'lost') return (
     <Dialog title="Attempt over">
-      <img className="reward" src={board.hazards.includes(board.dog) ? art.poop : art.puppy.down} alt="" />
-      <p>{board.hazards.includes(board.dog) ? 'Your corgi stepped in poop. ' : ''}Restart the puzzle to try again.</p>
+      <img className="reward" src={hitHazard ? art.poop : art.puppy.down} alt="" />
+      <p>{hitHazard ? 'Your corgi stepped in poop. ' : ''}Restart the puzzle to try again.</p>
       <button className="action primary" onClick={() => start(level)}>Restart level</button>
       <button className="link" onClick={home}>Title screen</button>
     </Dialog>
@@ -188,7 +188,7 @@ function Result({ state, options, start, open, home, royal }) {
         <div>Best<strong>{progress.records[level.id]}</strong></div>
         <div>Perfect<strong>{target}</strong></div>
       </div>
-      <p>{unlocked ? 'All 15 stars! You unlocked the crown.' : perfect ? 'You found the shortest route!' : 'Earn a star in ' + target + ' moves.'}</p>
+      <p>{unlocked ? 'All ' + campaign.length + ' stars! You unlocked the crown.' : perfect ? 'You found the shortest route!' : 'Earn a star in ' + target + ' moves.'}</p>
       <button className="action primary" onClick={() => next ? start(next) : open('levels')}>{label}</button>
       <div className="row">
         <button className="action secondary" onClick={() => start(level)}>Replay</button>
