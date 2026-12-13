@@ -38,8 +38,8 @@ export default function TitleScreen({ state, open, select }) {
           {resume ? <span>Continue<small>{position}</small></span> : 'Play'}
         </button>
         <button onClick={() => open('levels')}><Icon name="levels" />Choose level</button>
-        <button onClick={() => open('practice')}><Icon name="book" />Tutorials</button>
         <button onClick={() => select(dailyLevel())}><Icon name="calendar" />Daily challenge</button>
+        <button onClick={() => open('practice')}><Icon name="book" />Tutorials</button>
       </nav>
       <button className="orb title-settings" aria-label="Settings" onClick={() => open('settings')}>
         <Icon name="settings" />
