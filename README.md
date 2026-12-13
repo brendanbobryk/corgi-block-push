@@ -80,7 +80,7 @@ The game applies a move before animating it. In `src/components/useBoardMotion.j
 
 Use the **Space helmet** in `src/components/SpaceHelmet.jsx` and `src/art/retro-welcome-helmet.svg` as the style reference for new pixel accessories. Match its stepped edges, dark plum outlines, warm shadows and small, bright highlights. Draw the title version at the angle of the head on the 192 × 204 portrait grid. Check the fit against the eyes and ears in each board pose.
 
-Keep accessories within the animated costume so they move with the corgi. Reuse the same artwork in Wardrobe and Settings. Check the title, mirror, thumbnails and walking poses with and without a bandana.
+Keep accessories within the animated costume so they move with the corgi. Reuse the same artwork in Wardrobe and Settings. Check the title, mirror, thumbnails and walking poses with and without a bandana. Both styles use matching frames for each outfit. Keep the shoulders and edges of the white chest fixed when removing the scarf, with a single smooth coat under the chin.
 
 ### Adding puzzles
 
