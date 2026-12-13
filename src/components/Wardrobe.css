@@ -1,0 +1,153 @@
+.sheet:has(.fitting) .contents { gap: 2cqw; }
+.fitting {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.mirror {
+  display: grid;
+  place-items: center;
+  height: clamp(116px, min(44cqw, 25dvh), 194px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.2cqw solid #9f4f14;
+  background: var(--garden) center 99% / 126% auto;
+  box-shadow: inset 0 3px 8px #102713be, 0 2px 0 #ffe2a0, 0 -1px 0 #6a340e;
+}
+.mirror .puppy {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 80%;
+  aspect-ratio: 1;
+  margin-top: 9%;
+}
+.mirror .puppy::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  background: radial-gradient(#1e1d07ba, transparent 70%);
+}
+.fitting .style-toggle {
+  display: grid;
+  position: absolute;
+  right: -1%;
+  bottom: 0;
+  place-items: center;
+  color: #432808;
+  font: 700 max(15px, 4.5cqw)/1.1 var(--display);
+}
+.style-toggle .orb { --diameter: max(44px, 13cqw); }
+.style-toggle img { height: 69%; width: 69%; object-fit: contain; }
+.gear { width: 100%; color: #482406; }
+.gear h3 {
+  margin: 0 0 1.6cqw;
+  font: 700 max(18px, 5.55cqw)/1.05 var(--display);
+  text-shadow: 0 1px #ffe7a9;
+}
+.gear h3::before, .gear h3::after {
+  content: '';
+  display: inline-block;
+  width: 12%;
+  height: 2px;
+  margin: 0 3% .25em;
+  background: linear-gradient(90deg, transparent, #a25118);
+}
+.gear h3::after { transform: rotate(180deg); }
+.gear button { position: relative; display: grid; place-items: center; }
+.gear button:active, .style-toggle:active { transform: translateY(2px); }
+.swatches, .hats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.swatches { margin-bottom: 3.6cqw; }
+.swatches button {
+  border-radius: 50%;
+  width: max(42px, 13.1cqw);
+  aspect-ratio: 1;
+  background: #944519;
+  box-shadow: inset 0 2px 4px #4d1f08d6, 0 2px #ffecb3;
+}
+.dye {
+  display: block;
+  width: 87%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(65% 35% at 42% 16%, #fff6, transparent),
+    linear-gradient(150deg, transparent 35%, #61162740 59%, #ffedd31a 63%, transparent 72%),
+    var(--color);
+  box-shadow: inset 0 2px 1px #fff6, inset 0 -4px 3px #21001859;
+}
+.hats button {
+  width: 30%;
+  font: 700 max(16px, 4.5cqw)/1 var(--display);
+  gap: 1.35cqw;
+  border-radius: 19%;
+}
+.hat-icon {
+  position: relative;
+  width: 100%; height: max(43px, 13.8cqw);
+  display: grid;
+  place-items: center;
+  background: var(--cedar) center / cover;
+  border: 2px solid #994810;
+  box-shadow: inset 0 2px 1px #fff7c2, inset 0 -3px 2px #ef943b, 0 2px 1px #79310f99;
+  border-radius: 20% / 30%;
+}
+.hat-icon > * { position: absolute; width: 85%; height: 85%; object-fit: contain; }
+.hat-icon > .space-helmet { width: auto; }
+.hats [aria-pressed=true] .hat-icon, .swatches [aria-pressed=true] {
+  background: var(--pine);
+  box-shadow: 0 0 0 2px #ffed92, 0 0 0 4px #216139;
+  border-color: var(--pine);
+}
+.clasp {
+  position: absolute;
+  bottom: -2%; right: -5%;
+  display: grid;
+  place-items: center;
+  width: max(18px, 5.8cqw); aspect-ratio: 1;
+  background: #66340b;
+  color: #fff9cf;
+  border: 1px solid #ffe59b;
+  box-shadow: 0 1px 2px #66230966;
+  border-radius: 50%;
+}
+.hats .clasp { bottom: 29%; }
+.clasp .icon { width: 72%; height: 72%; }
+[aria-pressed=true] .clasp { background: #18612d; }
+.gear p { font-size: 14px; min-height: 1.32em; margin-top: 1.4cqw; }
+@media (max-height: 610px) {
+  .sheet:has(.fitting) .contents { gap: 6px; }
+  .swatches { margin-bottom: 9px; }
+}
+/* Side-by-side dressing room keeps the preview visible on a rotated phone. */
+@media (orientation: landscape) and (max-height: 600px) and (min-width: 515px) {
+  .popup:has(.sheet .fitting) { width: min(610px, var(--width) - 4px); }
+  .sheet:has(.fitting) { padding-bottom: 29px; }
+  .sheet:has(.fitting)::before { border-image-width: 76px 11.8cqw 69px; }
+  .sheet:has(.fitting) h2 { height: 68px; padding-bottom: 8px; font-size: 28px; }
+  .sheet:has(.fitting) .dismiss { top: 7px; }
+  .sheet:has(.fitting) .contents {
+    display: grid;
+    grid-template-columns: 39% 57%;
+    gap: 6px 4%;
+    padding-block: 4px 6px;
+  }
+  .fitting { justify-items: start; }
+  .fitting .style-toggle { font-size: 15px; }
+  .style-toggle .orb { --diameter: 43px; }
+  .mirror { height: min(21cqw, 35dvh); border-width: 4px; }
+  .gear { grid-area: 1 / 2 / 3 / 3; }
+  .gear h3 { font-size: 19px; margin-bottom: 7px; }
+  .swatches { margin-bottom: 9px; }
+  .swatches button { width: 7.8cqw; }
+  .hats button { font-size: 16px; gap: 6px; }
+  .hat-icon { height: 45px; }
+  .clasp { width: 20px; }
+  .gear p { font-size: 13px; margin-top: 5px; }
+  .gear h3::before, .gear h3::after { width: 9%; }
+  .fitting ~ .action { min-height: 45px; font-size: 20px; }
+}

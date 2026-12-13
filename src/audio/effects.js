@@ -82,6 +82,9 @@ export function createEffects(ctx, channel) {
       note(t, 540, .29, .067, 'noise', 2900, .079)
       chime(t, [60, 67, 72], .053, .057)
     },
+    badge(t) {
+      chime(t, [79, 83, 86], .073, .047)
+    },
     hint(t) {
       chime(t, [79, 88], .14, .058)
     },

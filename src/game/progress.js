@@ -2,12 +2,33 @@ import { campaign, practice } from './levels.js'
 import { streakAfter } from './daily.js'
 import { createBoard, solve } from './engine.js'
 
-export function recordWin({ records, streak }, level, moves) {
+// Daily achievements stop at 30 distinct puzzles. No growing history is needed.
+export const dailyTarget = 30
+
+export function emptyMilestones() {
+  return { wins: 0, treats: 0, barks: 0, yuck: 0, days: [] }
+}
+
+export function countEvent(progress, key) {
+  const { milestones = emptyMilestones() } = progress
+  return { ...progress, milestones: { ...milestones, [key]: milestones[key] + 1 } }
+}
+
+export function recordWin(progress, level, moves) {
   const { id, difficulty } = level
+  const { records, streak } = progress
   const record = Math.min(records[id] ?? Infinity, moves)
+  const day = difficulty === 'Daily' ? id.slice(6) : null
+  let { milestones = emptyMilestones() } = progress
+  if (difficulty !== 'Practice') {
+    const { wins, days } = milestones
+    const newDay = day && days.length < dailyTarget && !days.includes(day)
+    milestones = { ...milestones, wins: wins + 1, days: newDay ? [...days, day] : days }
+  }
   return {
+    milestones,
     records: { ...records, [id]: record },
-    streak: difficulty === 'Daily' ? streakAfter(streak, id.slice(6)) : streak,
+    streak: day ? streakAfter(streak, day) : streak,
   }
 }
 
@@ -24,6 +45,8 @@ export function minimum(level) {
   return minimums.get(level)
 }
 
-export function hasCrown(records) {
-  return campaign.every(level => records[level.id] && records[level.id] === minimum(level))
+export function campaignStats(records) {
+  const cleared = campaign.filter(level => records[level.id])
+  const stars = cleared.filter(level => records[level.id] === minimum(level)).length
+  return { completed: cleared.length, stars }
 }

@@ -1,0 +1,11 @@
+.bandana-shader { position: absolute; }
+
+main:has(> .bandana-shader) .mascot img {
+  filter: url(#scarf-welcome) drop-shadow(1px 4px 3px #28180242);
+}
+main:has(> .bandana-shader) .puppy:not(.classic) .pose > img,
+main:has(> .bandana-shader) .puppy .trot {
+  filter: var(--bandana-dye, url(#scarf-profile)) drop-shadow(0 2px 1px #21180e66);
+}
+.puppy.down .pose > img, .puppy[data-stride="down"] .trot { --bandana-dye: url(#scarf-front); }
+.puppy.up .pose > img, .puppy[data-stride="up"] .trot { --bandana-dye: url(#scarf-back); }

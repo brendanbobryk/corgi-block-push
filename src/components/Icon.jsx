@@ -1,4 +1,12 @@
 const artwork = {
+  wardrobe: <g stroke="currentColor" strokeWidth="3" strokeLinejoin="round">
+    <path d="M13 5 3 11l4 9 5-2v16h16V18l5 2 4-9-10-6a7 7 0 0 1-14 0Z" fill="none" />
+    <path d="M16 19q4-6 8 0l-4 5Z" strokeWidth="1.5" />
+  </g>,
+  lock: <>
+    <path d="M11 18v-6a9 9 0 0 1 18 0v6" stroke="currentColor" strokeWidth="5" fill="none" />
+    <path d="M5 18q0-3 3-3h24q3 0 3 3v16q0 3-3 3H8q-3 0-3-3Zm12 8a4 4 0 1 1 6 0l1 6h-8Z" fillRule="evenodd" />
+  </>,
   sun: <>
     <circle cx="20" cy="20" r="10" />
     {Array.from({ length: 8 }, (_, i) =>

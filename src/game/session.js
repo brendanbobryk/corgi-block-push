@@ -1,11 +1,13 @@
-import { nextLevel, recordWin } from './progress.js'
+import { countEvent, emptyMilestones, nextLevel, recordWin } from './progress.js'
 import { roundReducer, saveSteps, startRound } from './round.js'
 import { loadProgress, loadRun } from './storage.js'
 import { campaign } from './levels.js'
 
 export function initSession() {
   const { level, steps } = loadRun()
-  return { atTitle: true, level, round: startRound(level, steps), progress: loadProgress(), revision: 0 }
+  const round = startRound(level, steps)
+  const progress = loadProgress(level.difficulty !== 'Practice' && round.board.collected)
+  return { atTitle: true, level, round, progress, revision: 0 }
 }
 
 // Returning home and reopening the app must offer the same puzzle.
@@ -19,6 +21,9 @@ export function savedRun(state) {
 
 export function sessionReducer(state, action) {
   const { level, round, progress } = state
+  if (action.type === 'bark' && (state.atTitle || level.difficulty !== 'Practice')) {
+    return { ...state, progress: countEvent(progress, 'barks') }
+  }
   if (action.type === 'title') {
     if (state.atTitle) return state
     const next = continueLevel(state)
@@ -36,7 +41,7 @@ export function sessionReducer(state, action) {
     return {
       atTitle: clear && Boolean(state.atTitle),
       level: next, round: startRound(next), revision: state.revision + 1,
-      progress: clear ? { records: {}, streak: null } : progress,
+      progress: clear ? { records: {}, streak: null, milestones: emptyMilestones() } : progress,
     }
   }
   if (state.atTitle) return state
@@ -48,5 +53,13 @@ export function sessionReducer(state, action) {
       progress: recordWin(progress, level, next.board.moves),
     }
   }
-  return { ...state, round: next }
+  let updated = progress
+  if (level.difficulty !== 'Practice' && next.tick !== round.tick) {
+    if (next.cue === 'bark') updated = countEvent(progress, 'barks')
+    if (!round.board.collected && next.board.collected) updated = countEvent(progress, 'treats')
+    if (next.board.status === 'lost' && next.board.hazards.includes(next.board.dog)) {
+      updated = countEvent(progress, 'yuck')
+    }
+  }
+  return { ...state, round: next, progress: updated }
 }

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import Dialog from './Dialog'
+import Badges from './Badges'
+import Wardrobe from './Wardrobe'
 import Homecoming from './Homecoming'
 import { dailyLevel, dayStamp } from '../game/daily.js'
 import { campaign, practice } from '../game/levels.js'
-import { minimum } from '../game/progress.js'
+import { campaignStats, minimum } from '../game/progress.js'
 import * as art from '../art'
 import Icon from './Icon'
 import './Menus.css'
@@ -30,8 +32,7 @@ function LevelPicker({ open, close, state, select, royal }) {
       clearInterval(interval)
     }
   }, [])
-  const completed = campaign.filter(item => records[item.id])
-  const perfect = completed.filter(item => records[item.id] === minimum(item)).length
+  const { completed, stars } = campaignStats(records)
   const yesterday = new Date()
   yesterday.setDate(yesterday.getDate() - 1)
   const count = streak && streak.day >= dayStamp(yesterday) ? streak.count : 0
@@ -44,8 +45,8 @@ function LevelPicker({ open, close, state, select, royal }) {
         <Rating level={today} best={records[today.id]} />
       </button>
       <div className="totals">
-        <span><Icon name="check" />{completed.length}/{campaign.length} cleared</span>
-        <span><img src={art.star} alt="" />{perfect} perfect</span>
+        <span><Icon name="check" />{completed}/{campaign.length} cleared</span>
+        <span><img src={art.star} alt="" />{stars} perfect</span>
       </div>
       <div className="level-grid">
         {campaign.map((item, index) =>
@@ -84,17 +85,25 @@ function Tutorials({ state, select, open, close }) {
   )
 }
 
-function Settings({ options, toggle, open, close, royal }) {
+function Settings({ options, change, open, close, royal }) {
   const labels = { music: 'Music', effects: 'Sound effects', motion: 'Animations', classic: 'Pixel corgi' }
   if (royal) labels.crown = 'Royal crown'
+  const active = { ...options, crown: options.hat === 'crown' }
+  function toggle(key) {
+    change(key === 'crown' ? { hat: active.crown ? 'none' : 'crown' } : { [key]: !active[key] })
+  }
   return (
     <Dialog title="Settings" close={close}>
+      <div className="choices">
+        <button className="action" onClick={() => open('badges')}><Icon name="trophy" />Badges</button>
+        <button className="action" onClick={() => open('wardrobe')}><Icon name="wardrobe" />Wardrobe</button>
+      </div>
       <div className="switches">
         {Object.entries(labels).map(([key, label]) =>
-          <button role="switch" aria-checked={options[key]} key={key} onClick={() => toggle(key)}>
+          <button role="switch" aria-checked={active[key]} key={key} onClick={() => toggle(key)}>
             {key === 'classic' ? <img src={art.classic.down} alt="" /> : <Icon name={key} />}
             {label}
-            <span aria-hidden="true">{options[key] ? 'On' : 'Off'}</span>
+            <span aria-hidden="true">{active[key] ? 'On' : 'Off'}</span>
           </button>)}
       </div>
       <div className="choices">
@@ -127,7 +136,7 @@ function Result(props) {
   if (board.status === 'won') return <Homecoming {...props} />
   const hitHazard = board.hazards.includes(board.dog)
   return (
-    <Dialog title="Attempt over">
+    <Dialog title="Attempt over" notice={props.notice}>
       <img className="reward" src={hitHazard ? art.poop : art.puppy.down} alt="" />
       <p className="loss">{hitHazard ? 'Stepped in poop!' : 'Try a different path.'}</p>
       <div className="choices">
@@ -143,11 +152,13 @@ export default function Menus(props) {
   switch (menu) {
     case 'levels': return <LevelPicker {...props} />
     case 'practice': return <Tutorials {...props} />
+    case 'badges': return <Badges {...props} />
+    case 'wardrobe': return <Wardrobe {...props} />
     case 'settings': return <Settings {...props} />
     case 'help': return <Guide close={close} />
     case 'clear': return (
       <Dialog title="Reset progress?" close={close}>
-        <p>This permanently clears your records, stars, daily streak and current puzzle on this device.</p>
+        <p>This clears your records, stars, streak, badges, unlocked items and current puzzle on this device.</p>
         <button className="action primary" onClick={close}>Keep progress</button>
         <button className="action erase" onClick={clear}>Clear everything</button>
       </Dialog>

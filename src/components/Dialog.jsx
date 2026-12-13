@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import Icon from './Icon'
 
-export default function Dialog({ title, close, children, victory = false }) {
+export default function Dialog({ title, close, children, victory = false, notice }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
     const dialog = ref.current
@@ -19,6 +19,7 @@ export default function Dialog({ title, close, children, victory = false }) {
         {close && <button className="orb dismiss" onClick={close} aria-label="Close"><Icon name="close" /></button>}
         {victory ? children : <div className="contents">{children}</div>}
       </section>
+      {notice}
     </dialog>
   )
 }

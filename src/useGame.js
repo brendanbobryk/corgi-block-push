@@ -3,7 +3,7 @@ import { audio } from './audio'
 import { puppy, classic } from './art'
 import { STEP_MS } from './components/useBoardMotion'
 import { initSession, savedRun, sessionReducer } from './game/session.js'
-import { loadOptions, store } from './game/storage.js'
+import { defaults, loadOptions, store } from './game/storage.js'
 
 const directions = {
   arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right',
@@ -24,8 +24,8 @@ function useOptions() {
     for (const src of new Set(Object.values(poses))) new Image().src = src
   }, [options.classic])
 
-  function toggle(key) {
-    const value = { ...options, [key]: !options[key] }
+  function change(changes) {
+    const value = { ...options, ...changes }
     // Enabling audio must take effect during the trusted tap on mobile.
     audio.configure(value)
     audio.unlock()
@@ -33,22 +33,23 @@ function useOptions() {
     setOptions(value)
   }
 
-  return [options, toggle]
+  return [options, change]
 }
 
 function useSave(state) {
   const { id, steps } = savedRun(state)
-  const { records, streak } = state.progress
+  const { records, streak, milestones } = state.progress
 
   // Save before paint on a loss. Hints, blocked moves and menus keep the same route.
   useLayoutEffect(() => { store('session', { id, steps }) }, [id, steps])
   useEffect(() => { store('records', records) }, [records])
   useEffect(() => { store('streak', streak) }, [streak])
+  useEffect(() => { store('milestones', milestones) }, [milestones])
 }
 
 export function useGame() {
   const [state, dispatch] = useReducer(sessionReducer, null, initSession)
-  const [options, toggle] = useOptions()
+  const [options, change] = useOptions()
   const [dialogs, setDialogs] = useState([])
   const menu = dialogs.at(-1)
   const { atTitle, level, round } = state
@@ -69,7 +70,7 @@ export function useGame() {
   }
 
   function navigate(type, selected) {
-    audio.play(type === 'start' ? 'reset' : 'tap')
+    if (type !== 'clear') audio.play(type === 'start' ? 'reset' : 'tap')
     dispatch({ type, level: selected })
     setDialogs([])
   }
@@ -137,11 +138,18 @@ export function useGame() {
   }, [atTitle, menu, level, finished, board.status])
 
   const actions = {
-    open, close, toggle,
+    open, close, change,
+    bark: () => {
+      audio.play('bark')
+      dispatch({ type: 'bark' })
+    },
     start: selected => navigate('start', selected),
     select: selected => navigate('select', selected),
     home: () => navigate('title'),
-    clear: () => navigate('clear'),
+    clear: () => {
+      change({ hat: defaults.hat, bandana: defaults.bandana })
+      navigate('clear')
+    },
   }
   return { state, dispatch, menu, actions, options, paused }
 }

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { solve, createBoard } from './engine.js'
 import { campaign, practice } from './levels.js'
-import { minimum, hasCrown, nextLevel } from './progress.js'
+import { minimum, campaignStats, nextLevel } from './progress.js'
 import { savedRun, sessionReducer as reduce } from './session.js'
 
 test('a win records the score once and a replay preserves it until progress is cleared', () => {
@@ -14,7 +14,7 @@ test('a win records the score once and a replay preserves it until progress is c
   const replay = reduce(win, { type: 'start', level })
   assert.equal(replay.progress, win.progress)
   assert.equal(replay.round.board.moves, 0)
-  assert.deepEqual(reduce(replay, { type: 'clear' }).progress, { records: {}, streak: null })
+  assert.deepEqual(reduce(replay, { type: 'clear' }).progress, start.progress)
 })
 
 test('practice, campaign and daily puzzles have independent endings', () => {
@@ -54,13 +54,13 @@ test('only restarting the attempt resets a bad push, with best scores intact', (
 test('the crown needs a perfect solution on each campaign puzzle and no other records', () => {
   const records = {}
   for (const level of campaign) {
-    assert.equal(hasCrown(records), false)
+    assert.ok(campaignStats(records).stars < campaign.length)
     records[level.id] = solve(createBoard(level)).length
     assert.equal(minimum(level), records[level.id])
   }
-  assert.equal(hasCrown(records), true)
+  assert.equal(campaignStats(records).stars, campaign.length)
   records.first += 1
-  assert.equal(hasCrown(records), false)
+  assert.equal(campaignStats(records).stars, campaign.length - 1)
 })
 
 test('home stops auto-walk and selecting the same puzzle keeps committed moves', () => {

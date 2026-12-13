@@ -3,13 +3,14 @@ import GameTool from './GameTool'
 import Icon from './Icon'
 import { bone, house, title } from '../art'
 
-export function Header({ open, home }) {
+export function Header({ open, home, notice }) {
   return (
     <header>
       <GameTool icon="home" onClick={home} title="Title screen">Home</GameTool>
       <h1 aria-label="Corgi Block Push">
         <img src={title} alt="Corgi Block Push" />
       </h1>
+      {notice}
       <GameTool icon="settings" onClick={() => open('settings')}>Settings</GameTool>
     </header>
   )

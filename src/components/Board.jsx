@@ -2,6 +2,7 @@ import { memo, useLayoutEffect, useRef } from 'react'
 import * as art from '../art'
 import { neighbor } from '../game/engine.js'
 import Icon from './Icon'
+import Headwear from './Headwear'
 import { position, useBoardMotion } from './useBoardMotion'
 import './Board.css'
 
@@ -50,7 +51,7 @@ const pawprints = [0, 1, 2].map(slot => (
   <span key={slot} className="piece trail"><Icon name="paw" /></span>
 ))
 
-export default function Board({ round, dispatch, classic, crowned, paused, motion }) {
+export default function Board({ round, dispatch, classic, hat, paused, motion }) {
   const { board, cue, tick, hint, path } = round
   const { size, walls, home, treat, dog, collected, hazards, crates, facing, status } = board
   const gesture = useRef(null)
@@ -131,7 +132,7 @@ export default function Board({ round, dispatch, classic, crowned, paused, motio
             <span className="pose" data-cue={cue} data-beat={tick % 2}>
               <img src={pups[direction]} alt="" />
               {!classic && <span className="trot"><img src={art.trot} alt="" /></span>}
-              {crowned && <Icon name="crown" />}
+              <Headwear hat={hat} />
               {cue === 'bark' && <Icon key={tick} name="heart" />}
             </span>
           </Piece>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { audio } from '../audio'
 import { campaign } from '../game/levels.js'
 import { minimum, nextLevel } from '../game/progress.js'
 import { star } from '../art'
@@ -41,10 +40,10 @@ function Celebration() {
   return <canvas className="confetti" ref={canvas} aria-hidden="true" />
 }
 
-function Waddle({ motion }) {
+function Waddle({ motion, bark }) {
   const [take, setTake] = useState(0)
   function again() {
-    audio.play('bark')
+    bark()
     setTake(value => value + 1)
   }
 
@@ -55,7 +54,7 @@ function Waddle({ motion }) {
   )
 }
 
-export default function Homecoming({ state, options, start, open, home, royal }) {
+export default function Homecoming({ state, options, start, open, home, royal, bark, notice }) {
   const { level, round: { board }, previousBest, progress } = state
   const next = nextLevel(level)
   const target = minimum(level)
@@ -68,10 +67,10 @@ export default function Homecoming({ state, options, start, open, home, royal })
   const choose = () => open('levels')
 
   return (
-    <Dialog title={<SignTitle>{heading}</SignTitle>} victory>
+    <Dialog title={<SignTitle>{heading}</SignTitle>} victory notice={notice}>
       {options.motion && perfect && <Celebration />}
       <div className="crest" aria-hidden="true">
-        {unlocked || (royal && options.crown) ? <Icon name="crown" /> : perfect && <img src={star} alt="" />}
+        {unlocked || options.hat === 'crown' ? <Icon name="crown" /> : perfect && <img src={star} alt="" />}
       </div>
       <p className="outcome">
         {daily && <Icon name="sun" />}
@@ -88,7 +87,7 @@ export default function Homecoming({ state, options, start, open, home, royal })
         {next && <GameTool icon="levels" onClick={choose}>Levels</GameTool>}
         <GameTool icon="home" onClick={home} title="Title screen">Home</GameTool>
       </nav>
-      <Waddle motion={options.motion} />
+      <Waddle motion={options.motion} bark={bark} />
       <div className="sunlight" aria-hidden="true"><i /><i /><i /></div>
     </Dialog>
   )

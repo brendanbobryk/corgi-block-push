@@ -9,10 +9,20 @@
   gap: calc(16 * var(--u));
   padding: max(70px, 81 * var(--u)) 0 calc(31 * var(--u));
 }
-.title-screen .settings-tool {
+.title-tools {
   position: absolute;
-  top: calc(var(--top) + max(5px, 8 * var(--u)));
-  right: calc(var(--right) + max(14px, 19 * var(--u)));
+  top: calc(var(--top) + max(5px, 9 * var(--u)));
+  width: min(91%, 520px);
+  display: flex;
+  justify-content: space-between;
+}
+.title-tools .trophy { color: #ffda69; }
+.mascot .crown {
+  position: absolute;
+  width: 19%; height: auto;
+  left: 34%; top: -3%;
+  rotate: -13deg;
+  filter: drop-shadow(0 2px 2px #58200699);
 }
 .title-scene {
   display: flex;
@@ -137,8 +147,15 @@
   .title-screen {
     --u: min(var(--width) / 855, var(--height) / 522, 1.52px);
     flex-direction: row;
-    gap: calc(84 * var(--u));
-    padding: 0;
+    gap: calc(54 * var(--u));
+    padding: 0 10px 0 max(86px, 100 * var(--u));
+  }
+  .title-tools {
+    flex-direction: column;
+    left: calc(var(--left) + max(8px, 13 * var(--u)));
+    top: auto;
+    width: auto;
+    height: min(88%, 325px);
   }
   .title-scene h1 { width: calc(383 * var(--u)); }
   .mascot { height: calc(305 * var(--u)); }
@@ -152,6 +169,6 @@
 @media (orientation: landscape) and (max-height: 378px) {
   .title-screen {
     --u: min((var(--width) - 292px) / 470, var(--height) / 522);
-    padding-right: 70px;
+    gap: 12px;
   }
 }

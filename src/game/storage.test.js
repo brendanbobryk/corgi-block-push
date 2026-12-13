@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
 import { initSession, savedRun, sessionReducer as reduce } from './session.js'
-import { recordWin } from './progress.js'
+import { achievements } from './achievements.js'
+import { emptyMilestones, minimum, recordWin } from './progress.js'
 import { dayStamp } from './daily.js'
 import { campaign, practice } from './levels.js'
 import { defaults, loadOptions, loadProgress, loadRun, store } from './storage.js'
@@ -55,7 +56,7 @@ test('corrupt or unavailable storage falls back to playable defaults', () => {
   localStorage.setItem('bestMoves', '{')
   store('streak', { day: '', count: 1 })
   store('options', { motion: 'yes', music: false })
-  assert.deepEqual(loadProgress(), { records: {}, streak: null })
+  assert.deepEqual(loadProgress(), { records: {}, streak: null, milestones: emptyMilestones() })
   assert.deepEqual(loadOptions(), { ...defaults, motion: false, music: false })
   localStorage.getItem = localStorage.setItem = () => { throw new Error('Unavailable') }
   assert.equal(store('options', defaults), false)
@@ -77,4 +78,48 @@ test('launch waits for Play or Continue and preserves a saved push', () => {
   assert.equal(active.atTitle, false)
   assert.deepEqual(active.round.board.crates, [8, 18])
   assert.equal(active.round.board.moves, 2)
+})
+
+test('legacy bests, daily streak and a carried treat count once across reloads', () => {
+  store('records', { first: 7, 0: 4, 'daily:2026-03-09': 16, 'daily:2026-03-01': 18 })
+  store('streak', { day: '2026-03-09', count: 3 })
+  store('session', { id: 'first', steps: ['up', 'up', 'right'] })
+  const first = initSession()
+  assert.equal(first.round.board.collected, true)
+  const { milestones } = first.progress
+  assert.deepEqual(milestones.days.toSorted(), ['2026-03-01', '2026-03-07', '2026-03-08', '2026-03-09'])
+  assert.equal(milestones.wins, 5)
+  assert.equal(milestones.treats, 6)
+  store('milestones', milestones)
+  store('records', first.progress.records)
+  assert.deepEqual(initSession().progress, first.progress)
+})
+
+test('milestone storage rejects bogus counters, impossible days and duplicate dates', () => {
+  store('streak', { day: '2026-02-29', count: 10 })
+  store('milestones', {
+    wins: '100', treats: 1.5, barks: -2, yuck: false,
+    days: ['2026-02-29', null, 2026, '2028-02-29', '2028-02-29'],
+  })
+  const { milestones, streak } = loadProgress()
+  assert.equal(streak, null)
+  assert.deepEqual(milestones, { wins: 1, treats: 1, barks: 0, yuck: 0, days: ['2028-02-29'] })
+})
+
+test('existing stars and the crown immediately award their matching achievements', () => {
+  store('records', Object.fromEntries(campaign.map(level => [level.id, minimum(level)])))
+  const earned = achievements(loadProgress()).filter(b => b.earned).map(b => b.id)
+  assert.deepEqual(earned, ['home', 'snack', 'cuddle', 'friend', 'data', 'royal'])
+})
+
+test('new wardrobe choices survive reloads and respect legacy crown preferences', () => {
+  store('options', { classic: true, crown: false })
+  assert.equal(loadOptions().hat, 'none')
+  assert.equal(loadOptions().classic, true)
+  store('options', { crown: true, bandana: 'violet', hat: 'helmet' })
+  assert.equal(loadOptions().hat, 'helmet')
+  assert.equal(loadOptions().bandana, 'violet')
+  store('options', { hat: true, bandana: 'unknown' })
+  assert.equal(loadOptions().hat, defaults.hat)
+  assert.equal(loadOptions().bandana, defaults.bandana)
 })
