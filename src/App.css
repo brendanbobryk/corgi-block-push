@@ -125,7 +125,7 @@ h1 img { width: 100%; aspect-ratio: 790 / 292; }
   color: #14381e;
   font-size: max(19px, 24 * var(--unit));
   display: block;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   animation: mark .26s ease-out;
 }
 .stat .icon { width: calc(24 * var(--unit)); height: auto; color: #843f0c; }
@@ -139,7 +139,7 @@ h1 img { width: 100%; aspect-ratio: 790 / 292; }
   color: #fff3c9;
   font: 700 max(19px, 25 * var(--unit))/1 var(--display);
   text-shadow: 0 2px 1px #102d17;
-  padding-bottom: .12em;
+  padding-bottom: .22em;
   height: calc(100% + 10px);
   border-radius: 14% / 45%;
   background: var(--wood-green) center / 100% 100% no-repeat;

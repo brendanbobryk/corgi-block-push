@@ -12,12 +12,13 @@
 .title-tools {
   position: absolute;
   top: calc(var(--top) + max(5px, 9 * var(--u)));
-  width: min(91%, 520px);
-  display: flex;
-  justify-content: space-between;
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: center;
 }
 .title-tools .trophy { color: #ffda69; }
-.mascot .crown {
+.mascot > .crown {
   position: absolute;
   width: 19%; height: auto;
   left: 34%; top: -3%;
@@ -51,14 +52,30 @@
   inset: 84% 2% -4%;
   background: radial-gradient(closest-side, #222706ac 20%, #25340870 68%, transparent);
 }
-.mascot img {
+.mascot .welcome {
   position: relative;
   height: 100%;
   aspect-ratio: 6/5;
   filter: drop-shadow(1px 4px 3px #28180242);
 }
+.mascot .puppy {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 70%;
+  left: 2%;
+  bottom: -1%;
+  aspect-ratio: 1;
+}
+.mascot-crate, .mascot-treat {
+  position: absolute;
+  filter: drop-shadow(0 4px 3px #2e180375);
+}
+.mascot-crate { width: 41%; right: 6%; bottom: 9%; }
+.mascot-treat { width: 25%; right: 12%; bottom: 0; rotate: 16deg; }
 .mascot .heart {
   position: absolute;
+  z-index: 4;
   top: 23%;
   right: 17%;
   width: 12%;
@@ -81,7 +98,8 @@
   justify-content: center;
   width: 94%;
   height: max(45px, 53 * var(--u));
-  padding: 0 0 .12em 1.26em;
+  gap: .4em;
+  padding-bottom: .25em;
   color: #fff3c9;
   border-radius: 14% / 45%;
   background: var(--wood-green) center / 100% 100% no-repeat;
@@ -93,14 +111,12 @@
 .title-actions .icon {
   width: 1em;
   height: 1em;
-  position: absolute;
-  left: 11%;
+  flex: none;
   color: #ffdf91;
   filter: drop-shadow(0 2px 1px #143210);
 }
 .title-actions .launch {
   margin-bottom: max(4px, 6 * var(--u));
-  padding-left: 0;
   gap: .38em;
   width: 100%;
   height: max(59px, 75 * var(--u));
@@ -112,7 +128,6 @@
   isolation: isolate;
 }
 .launch .play {
-  position: static;
   width: .85em;
   height: .85em;
   color: #653008;
@@ -145,14 +160,15 @@
 .title-actions button:active { transform: translateY(3px) scale(.98); --light: .95; }
 @media (orientation: landscape) {
   .title-screen {
-    --u: min(var(--width) / 855, var(--height) / 522, 1.52px);
+    --u: min((var(--width) - 350px) / 437, var(--width) / 855, var(--height) / 522, 1.52px);
     flex-direction: row;
     gap: calc(54 * var(--u));
-    padding: 0 10px 0 max(86px, 100 * var(--u));
+    padding: 0 12px 0 max(115px, 135 * var(--u));
   }
   .title-tools {
-    flex-direction: column;
-    left: calc(var(--left) + max(8px, 13 * var(--u)));
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    left: calc(var(--left) + max(7px, 11 * var(--u)));
     top: auto;
     width: auto;
     height: min(88%, 325px);
@@ -168,7 +184,7 @@
 }
 @media (orientation: landscape) and (max-height: 378px) {
   .title-screen {
-    --u: min((var(--width) - 292px) / 470, var(--height) / 522);
+    --u: min((var(--width) - 362px) / 383, var(--height) / 522);
     gap: 12px;
   }
 }

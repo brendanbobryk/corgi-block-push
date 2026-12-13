@@ -49,12 +49,9 @@
 }
 .sheet h2 {
   height: 24.5cqw;
-  padding-bottom: 3cqw;
   flex: none;
-  display: grid;
-  place-items: center;
-  font: 700 8.3cqw/1 var(--display);
 }
+.sheet h2 svg { width: 100%; height: 100%; }
 .sheet .dismiss {
   --diameter: max(44px, 12cqw);
   position: absolute;
@@ -83,7 +80,7 @@
   gap: .38em;
   align-items: center;
   justify-content: center;
-  padding: .32em .72em .46em;
+  padding: .27em .72em .51em;
   color: #fff5c5;
   background: var(--wood-green) center / 100% 100% no-repeat;
   border-radius: 15% / 48%;
@@ -123,6 +120,7 @@
   font-size: clamp(16px, 5cqw, 21px);
   white-space: nowrap;
 }
+.choices .achievements-link { flex-basis: 138%; }
 .choices .erase { flex-basis: 116%; }
 .choices .primary { flex-basis: 145%; }
 @media (hover: hover) {
@@ -131,7 +129,14 @@
 .action:active, .daily-card:active, .level-grid button:active { --light: .92; transform: translateY(3px); }
 
 /* Puzzle selection */
-.daily-card { padding: .53em .85em .62em; gap: .5em; }
+.daily-card, .lesson {
+  display: grid;
+  grid-template-columns: 10cqw 1fr 10cqw;
+  justify-items: center;
+  gap: 1cqw;
+  padding-inline: 4cqw;
+}
+.daily-card { padding-block: .43em .72em; }
 .daily-card .sun { width: 1.25em; height: 1.25em; color: #fff287; filter: drop-shadow(0 2px 1px #bf5c00); }
 .daily-card small {
   display: block;
@@ -154,8 +159,10 @@
 .level-grid button {
   position: relative;
   height: clamp(44px, 13.6cqw, 60px);
+  padding-bottom: .2em;
   background: var(--cedar) center / cover;
   font: 700 clamp(22px, 7cqw, 30px)/1 var(--display);
+  font-variant-numeric: lining-nums tabular-nums;
   color: #5e2f0c;
   text-shadow: 0 1px #ffec99;
   border: 1px solid #ae6121;
@@ -182,9 +189,8 @@
 }
 span.rating { border-radius: 50%; padding: 3px; color: #144016; background: #a6da8c; }
 .level-grid .rating { width: 19px; height: 19px; position: absolute; top: -4px; right: -3px; }
-.lesson { gap: 3cqw; justify-content: flex-start; padding: .38em .9em .55em; text-align: left; }
+.lesson { font-size: clamp(17px, 5cqw, 23px); padding-block: .33em .6em; }
 .lesson > img:first-child { width: 10cqw; height: 11cqw; object-fit: contain; }
-.lesson .rating { margin-left: auto; flex-shrink: 0; }
 
 /* Settings and field guide */
 .switches, .guide { width: 100%; }
@@ -247,13 +253,13 @@ span.rating { border-radius: 50%; padding: 3px; color: #144016; background: #a6d
   .popup { --space: 9px; }
   .guide p { padding: 5px 0; }
   .switches button { min-height: 46px; }
-  .daily-card { padding-block: .35em .5em; }
+  .daily-card { padding-block: .29em .55em; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .popup:not(.victory) { width: min(390px, var(--width) - 8px); }
   .sheet { padding-bottom: 26px; }
   .sheet::before { border-image-width: 76px 11.8cqw 60px; }
-  .sheet h2 { height: 68px; padding-bottom: 8px; font-size: 27px; }
+  .sheet h2 { height: 68px; }
   .sheet .dismiss { top: 7px; }
   .reward { height: 52px; }
 }

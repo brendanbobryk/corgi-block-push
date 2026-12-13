@@ -34,16 +34,14 @@
 .puppy[data-trotting][data-stride="right"] .space-helmet { left: 45%; }
 .space-helmet .far-pod { display: var(--far-pod, block); }
 
-.mascot:has(.space-helmet) { scale: .9; transform-origin: center bottom; }
-.mascot .space-helmet { width: 52%; left: 22.5%; top: -11.25%; transform: rotate(-5deg); }
+.mascot:has(> .space-helmet) { scale: .9; transform-origin: center bottom; }
+.mascot > .space-helmet { width: 52%; left: 22.5%; top: -11.25%; transform: rotate(-5deg); }
 
-.space-helmet .pixel-dome, .classic .space-helmet .dome { display: none; }
-.classic .space-helmet .pixel-dome { display: block; }
 .puppy.classic .pose .space-helmet {
-  width: 90%; height: 90%;
+  width: 90%; height: 85%;
   left: 5%; top: -8%;
   transform: none;
 }
-.puppy.classic.up .pose .space-helmet { height: 73%; }
+.puppy.classic.up .pose .space-helmet { height: 68%; }
 .puppy.classic.left .pose .space-helmet { left: -5%; }
 .puppy.classic.right .pose .space-helmet { left: 9%; width: 95%; }

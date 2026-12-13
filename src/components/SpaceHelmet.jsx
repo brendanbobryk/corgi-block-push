@@ -1,8 +1,19 @@
 import { memo, useId } from 'react'
 import './SpaceHelmet.css'
 
-export default memo(function SpaceHelmet() {
+export default memo(function SpaceHelmet({ pixel = false }) {
   const id = useId()
+  if (pixel) return (
+    <svg className="space-helmet" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
+      <g className="pixel-dome" shapeRendering="crispEdges" stroke="#10182e" strokeWidth="4">
+        <path d="M21 4H99V10H107V18H112V94H102V103H90V111H30V103H18V94H8V18H13V10H21Z"
+          fill="#67e1ff" fillOpacity=".14" />
+        <path d="M22 10H98M14 16H22M14 22V46M106 34V56" fill="none" stroke="#ceffff" />
+        <path d="M2 50H16V76H2ZM104 50H118V76H104Z" fill="#ffcb34" />
+        <path d="M20 96H35V103H85V96H100V110H85V116H35V110H20Z" fill="#acdef8" />
+      </g>
+    </svg>
+  )
   const metal = `url(#${id}-metal)`
   return (
     <svg className="space-helmet" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
@@ -37,13 +48,6 @@ export default memo(function SpaceHelmet() {
         <path d="M26 101Q60 116 94 101L92 108Q60 122 28 108Z" fill={metal} />
         <rect x="53" y="106" width="14" height="10" rx="2" fill="#ffa32d" />
         <path d="M55 108h10v3H55Z" fill="#fff493" stroke="none" />
-      </g>
-      <g className="pixel-dome" shapeRendering="crispEdges" stroke="#10182e" strokeWidth="4">
-        <path d="M21 4H99V10H107V18H112V94H102V103H90V111H30V103H18V94H8V18H13V10H21Z"
-          fill="#67e1ff" fillOpacity=".14" />
-        <path d="M22 10H98M14 16H22M14 22V46M106 34V56" fill="none" stroke="#ceffff" />
-        <path d="M2 50H16V76H2ZM104 50H118V76H104Z" fill="#ffcb34" />
-        <path d="M20 96H35V103H85V96H100V110H85V116H35V110H20Z" fill="#acdef8" />
       </g>
     </svg>
   )

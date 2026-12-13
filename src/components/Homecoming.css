@@ -44,7 +44,7 @@
   color: #3c350a;
   text-shadow: 0 1px #ffe69c;
 }
-.summary strong { display: block; color: #113b19; font-size: 6.8cqw; }
+.summary strong { display: block; color: #113b19; font-size: 6.8cqw; font-variant-numeric: lining-nums tabular-nums; }
 .confetti { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 .result-actions {
   display: flex;

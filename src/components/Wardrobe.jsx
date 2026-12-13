@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { classic, puppy } from '../art'
 import { available, bandanas, hats } from '../game/wardrobe.js'
 import Dialog from './Dialog'
+import Corgi from './Corgi'
 import Headwear from './Headwear'
 import Icon from './Icon'
 import './Wardrobe.css'
@@ -9,7 +10,7 @@ import './Wardrobe.css'
 const hints = {
   home: 'Finish a level or daily puzzle for pink.',
   snack: 'Collect 10 treats for violet.',
-  data: 'A secret badge unlocks the helmet.',
+  data: 'A secret achievement unlocks the helmet.',
   royal: 'Earn all 15 stars for the crown.',
 }
 
@@ -33,7 +34,7 @@ export default function Wardrobe({ badges, options, change, close }) {
 
   function choose(item, locked) {
     setHint(locked ? hints[item.badge] : '')
-    if (!locked) change(item.color ? { bandana: item.id, classic: false } : { hat: item.id })
+    if (!locked) change(item.color ? { bandana: item.id } : { hat: item.id })
   }
 
   return (
@@ -41,10 +42,7 @@ export default function Wardrobe({ badges, options, change, close }) {
       <div className="fitting">
         <div className="mirror" aria-hidden="true">
           <div className={'puppy down' + (pixel ? ' classic' : '')}>
-            <span className="pose">
-              <img src={pixel ? classic.down : puppy.down} alt="" />
-              <Headwear hat={hat} />
-            </span>
+            <Corgi look={options} />
           </div>
         </div>
         <button className="style-toggle" aria-label="Pixel corgi" aria-pressed={pixel}
@@ -54,10 +52,10 @@ export default function Wardrobe({ badges, options, change, close }) {
         </button>
       </div>
       <div className="gear">
-        <h3>{pixel ? 'Try a bandana' : color.name + ' bandana'}</h3>
+        <h3>{color.name} bandana</h3>
         <div className="swatches" role="group" aria-label="Bandana">
           {bandanas.map(item => (
-            <Choice key={item.id} item={item} selected={!pixel && item.id === bandana} badges={badges} onPick={choose}>
+            <Choice key={item.id} item={item} selected={item.id === bandana} badges={badges} onPick={choose}>
               <span className="dye" style={{ '--color': item.color }} />
             </Choice>
           ))}
@@ -67,13 +65,17 @@ export default function Wardrobe({ badges, options, change, close }) {
           {hats.map(item => (
             <Choice key={item.id} item={item} selected={item.id === hat} badges={badges} onPick={choose}>
               <span className="hat-icon">
-                {item.id === 'none' ? <img src={puppy.down} alt="" /> : <Headwear hat={item.id} />}
+                {item.id === 'none'
+                  ? <span className={'puppy down' + (pixel ? ' classic' : '')}>
+                      <Corgi look={{ ...options, hat: 'none' }} />
+                    </span>
+                  : <Headwear hat={item.id} pixel={pixel} />}
               </span>
               {item.id === 'helmet' ? 'Helmet' : item.name}
             </Choice>
           ))}
         </div>
-        <p role="status">{hint || (pixel ? 'Pick a color for the illustrated corgi.' : '')}</p>
+        <p role="status">{hint}</p>
       </div>
       <button className="action primary" onClick={close}>Done</button>
     </Dialog>

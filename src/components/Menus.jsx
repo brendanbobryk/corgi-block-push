@@ -95,7 +95,7 @@ function Settings({ options, change, open, close, royal }) {
   return (
     <Dialog title="Settings" close={close}>
       <div className="choices">
-        <button className="action" onClick={() => open('badges')}><Icon name="trophy" />Badges</button>
+        <button className="action achievements-link" onClick={() => open('badges')}><Icon name="trophy" />Achievements</button>
         <button className="action" onClick={() => open('wardrobe')}><Icon name="wardrobe" />Wardrobe</button>
       </div>
       <div className="switches">
@@ -158,7 +158,7 @@ export default function Menus(props) {
     case 'help': return <Guide close={close} />
     case 'clear': return (
       <Dialog title="Reset progress?" close={close}>
-        <p>This clears your records, stars, streak, badges, unlocked items and current puzzle on this device.</p>
+        <p>This clears your records, stars, streak, achievements, unlocked items and current puzzle on this device.</p>
         <button className="action primary" onClick={close}>Keep progress</button>
         <button className="action erase" onClick={clear}>Clear everything</button>
       </Dialog>

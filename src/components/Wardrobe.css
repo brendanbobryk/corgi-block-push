@@ -98,6 +98,9 @@
 }
 .hat-icon > * { position: absolute; width: 85%; height: 85%; object-fit: contain; }
 .hat-icon > .space-helmet { width: auto; }
+.hat-icon .puppy { display: grid; place-items: center; width: auto; aspect-ratio: 1; }
+.hat-icon .pose { bottom: 2.5%; }
+.hat-icon .costume { animation: none; }
 .hats [aria-pressed=true] .hat-icon, .swatches [aria-pressed=true] {
   background: var(--pine);
   box-shadow: 0 0 0 2px #ffed92, 0 0 0 4px #216139;
@@ -123,12 +126,12 @@
   .sheet:has(.fitting) .contents { gap: 6px; }
   .swatches { margin-bottom: 9px; }
 }
-/* Side-by-side dressing room keeps the preview visible on a rotated phone. */
-@media (orientation: landscape) and (max-height: 600px) and (min-width: 515px) {
+/* Keep the preview visible when there is room for two columns. */
+@media (max-height: 705px) and (min-width: 515px) {
   .popup:has(.sheet .fitting) { width: min(610px, var(--width) - 4px); }
   .sheet:has(.fitting) { padding-bottom: 29px; }
   .sheet:has(.fitting)::before { border-image-width: 76px 11.8cqw 69px; }
-  .sheet:has(.fitting) h2 { height: 68px; padding-bottom: 8px; font-size: 28px; }
+  .sheet:has(.fitting) h2 { height: 68px; }
   .sheet:has(.fitting) .dismiss { top: 7px; }
   .sheet:has(.fitting) .contents {
     display: grid;

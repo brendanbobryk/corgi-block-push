@@ -116,9 +116,12 @@ test('new wardrobe choices survive reloads and respect legacy crown preferences'
   store('options', { classic: true, crown: false })
   assert.equal(loadOptions().hat, 'none')
   assert.equal(loadOptions().classic, true)
-  store('options', { crown: true, bandana: 'violet', hat: 'helmet' })
-  assert.equal(loadOptions().hat, 'helmet')
-  assert.equal(loadOptions().bandana, 'violet')
+  for (const classic of [true, false]) {
+    store('options', { crown: true, classic, bandana: 'violet', hat: 'helmet' })
+    assert.equal(loadOptions().classic, classic)
+    assert.equal(loadOptions().hat, 'helmet')
+    assert.equal(loadOptions().bandana, 'violet')
+  }
   store('options', { hat: true, bandana: 'unknown' })
   assert.equal(loadOptions().hat, defaults.hat)
   assert.equal(loadOptions().bandana, defaults.bandana)

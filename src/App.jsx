@@ -19,7 +19,7 @@ export default function App() {
   const { atTitle, level, round, progress: { records }, revision } = state
   const { open, home, select, start, bark } = actions
   const { badges, current } = useBadges(state.progress)
-  const { bandana, hat } = outfit(options, badges)
+  const look = { ...outfit(options, badges), classic: options.classic }
   const royal = badges.some(badge => badge.id === 'royal' && badge.earned)
   const notice = current && <BadgeNotice badge={current} />
   const banner = !menu && round.board.status === 'playing' && notice
@@ -33,23 +33,23 @@ export default function App() {
   return (
     <main className={options.motion ? '' : 'still'} onPointerDownCapture={audio.unlock}
       onPointerUpCapture={audio.unlock} onClickCapture={audio.unlock}>
-      <Bandana color={bandana} />
+      <Bandana color={look.bandana} />
       <div className="backyard" aria-hidden="true"><i /><i /><i /><i /></div>
       {atTitle ? (
-        <TitleScreen state={state} open={open} select={select} hat={hat} bark={bark} notice={banner} />
+        <TitleScreen state={state} open={open} select={select} look={look} bark={bark} notice={banner} />
       ) : (
         <div className="play-area" inert={paused}>
           <Header open={open} home={home} notice={banner} />
           <Score level={level} best={records[level.id]} moves={round.board.moves} open={open} />
           <Board key={revision} round={round} dispatch={dispatch} paused={paused}
-            motion={options.motion && !menu} classic={options.classic} hat={hat} />
+            motion={options.motion && !menu} look={look} />
           <Mission round={round} open={open} beginner={level === campaign[0] && !records[level.id]} />
           <Controls reset={() => start(level)} hint={() => dispatch({ type: 'hint' })} />
           <Status round={round} />
         </div>
       )}
       {menu && (
-        <Menus menu={menu} state={state} options={{ ...options, bandana, hat }}
+        <Menus menu={menu} state={state} options={{ ...options, ...look }}
           badges={badges} royal={royal} notice={notice} {...actions} />
       )}
     </main>

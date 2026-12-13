@@ -30,15 +30,15 @@ Tap the house to return to the title screen or the level name to switch puzzles.
 
 Finish a campaign puzzle in the minimum number of moves to earn a star. All 15 stars unlock the crown. Solving the daily puzzle on consecutive days builds a streak. Tap the corgi in the doorway after a win to see his waddle again. Turning off Animations keeps the raised-paw pose still.
 
-## Badges and wardrobe
+## Achievements and wardrobe
 
-Open **Badges** or **Wardrobe** on the title screen or in Settings during a puzzle. Earned badges appear first, followed by visible goals and then secret badges. An unlock plays a short chime when sound effects are on.
+Open **Achievements** or **Wardrobe** on the title screen or in Settings during a puzzle. Earned achievements appear first, followed by visible goals and then secret achievements. An unlock plays a short chime when sound effects are on.
 
-- **Adoption Day** and **Potty Trained** are the only badges earned in the three lessons. The playground is free practice.
-- Regular levels and daily puzzles count toward wins, treats and mishaps. Replaying a daily puzzle counts only once toward the 7-day and 30-day badges. These days need not be consecutive.
-- Tap a color or hat to wear it right away. Tap a lock for a hint. Three bandana colors are available at the start. Picking a bandana switches to the illustrated corgi. Both the illustrated and pixel corgis can wear headgear.
+- **Adoption Day** and **Potty Trained** are the only achievements earned in the three lessons. The playground is free practice.
+- Regular levels and daily puzzles count toward wins, treats and mishaps. Replaying a daily puzzle counts only once toward the 7-day and 30-day achievements. These days need not be consecutive.
+- Tap a color or hat to wear it right away. Tap a lock for a hint. Three bandana colors are available at the start. Both corgi styles keep your bandana color and headwear when you switch between them.
 
-Badge progress and outfit choices stay on this device. Existing saves receive credit for campaign records, tutorial records, known daily wins and a treat already collected on a resumed route. Previous play counts that were never recorded cannot be reconstructed. Resetting progress clears earned badges and rewards.
+Achievement progress and outfit choices stay on this device. Existing saves receive credit for campaign records, tutorial records, known daily wins and a treat already collected on a resumed route. Previous play counts that were never recorded cannot be reconstructed. Resetting progress clears earned achievements and rewards.
 
 ## Development
 
@@ -62,7 +62,7 @@ Serve `dist/` over HTTPS at the root or a subpath. The production build caches t
 | `src/game/levels.js` and `daily.js` | Authored puzzles and date-seeded challenges |
 | `src/game/round.js` and `session.js` | Moves, routes, level changes and results |
 | `src/game/progress.js` and `storage.js` | Records, counters, streaks and validated browser saves |
-| `src/game/achievements.js` and `wardrobe.js` | Badge goals, display order, outfit choices and reward eligibility |
+| `src/game/achievements.js` and `wardrobe.js` | Achievement goals, display order, outfit choices and reward eligibility |
 | `src/components/` | Title screen, board, gestures, controls, menus and animation |
 | `src/audio/` | Web Audio instruments, score and interaction cues |
 | `src/art/` | Backyard illustrations, game pieces and classic sprites |

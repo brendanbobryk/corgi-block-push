@@ -38,7 +38,7 @@ export function BadgeNotice({ badge }) {
   return (
     <div className="badge-notice" key={badge.id} role="status">
       <Medal badge={badge} />
-      <span><small>{item ? item + ' unlocked!' : 'Badge earned!'}</small>{badge.name}</span>
+      <span><small>{item ? item + ' unlocked!' : 'Achievement earned!'}</small>{badge.name}</span>
     </div>
   )
 }
@@ -52,7 +52,7 @@ export default function Badges({ badges, close }) {
         <span>{count} / {badges.length} earned</span>
         <span className="badge-track" aria-hidden="true">{count > 0 && <i style={{ width: count / badges.length * 100 + '%' }} />}</span>
       </div>
-      <ol className="badge-list" aria-label="Badges" tabIndex={0}>
+      <ol className="badge-list" aria-label="Achievements" tabIndex={0}>
         {badges.map(badge => {
           const { id, name, hidden, earned, description, current, target } = badge
           const secret = hidden && !earned
@@ -61,7 +61,7 @@ export default function Badges({ badges, close }) {
             <li key={id}>
               <Medal badge={badge} />
               <div>
-                <strong>{secret ? 'Secret badge' : name}</strong>
+                <strong>{secret ? 'Secret achievement' : name}</strong>
                 {!secret && <span>{description}</span>}
                 {item && <small>{earned ? 'Unlocked' : 'Reward'} · {item}</small>}
                 <span className="sr-only">{earned ? 'Earned' : 'Locked'}</span>

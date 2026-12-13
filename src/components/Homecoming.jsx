@@ -8,21 +8,6 @@ import GameTool from './GameTool'
 import Icon from './Icon'
 import './Homecoming.css'
 
-// Keep the baseline in the same coordinate system as the curved wooden sign.
-function SignTitle({ children }) {
-  return (
-    <>
-      <span className="sr-only">{children}</span>
-      <svg viewBox="0 0 990 350" aria-hidden="true">
-        <defs><path id="sign-arc" d="M215 292 Q495 222 775 292" /></defs>
-        <text fontSize="80" fill="currentColor" textAnchor="middle">
-          <textPath href="#sign-arc" startOffset="50%">{children}</textPath>
-        </text>
-      </svg>
-    </>
-  )
-}
-
 function Celebration() {
   const canvas = useRef(null)
   useEffect(() => {
@@ -67,7 +52,7 @@ export default function Homecoming({ state, options, start, open, home, royal, b
   const choose = () => open('levels')
 
   return (
-    <Dialog title={<SignTitle>{heading}</SignTitle>} victory notice={notice}>
+    <Dialog title={heading} victory notice={notice}>
       {options.motion && perfect && <Celebration />}
       <div className="crest" aria-hidden="true">
         {unlocked || options.hat === 'crown' ? <Icon name="crown" /> : perfect && <img src={star} alt="" />}
