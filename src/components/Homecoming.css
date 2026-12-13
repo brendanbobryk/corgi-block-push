@@ -7,7 +7,7 @@
   background: url('../art/homecoming.webp') center / contain no-repeat;
   animation: reveal .32s ease-out;
 }
-.homecoming h2, .outcome, .summary, .crest, .result-actions {
+.outcome, .summary, .crest, .result-actions {
   position: absolute;
   left: 50%;
   translate: -50% -50%;
@@ -15,8 +15,9 @@
   line-height: 1;
 }
 .homecoming h2 {
-  top: 18.8%;
-  font-size: 8.6cqw;
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
 }
 .crest {
   top: 10.1%;
@@ -56,7 +57,7 @@
   --tool: max(40px, 12.5cqw);
   gap: 1px;
   min-width: max(44px, 13.5cqw);
-  font-size: max(14px, 4.35cqw);
+  font-size: max(15px, 4.65cqw);
 }
 .result-actions .restart-tool { order: -1; }
 .result-actions .action {

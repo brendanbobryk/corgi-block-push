@@ -168,10 +168,15 @@ h1 img { width: 100%; aspect-ratio: 790 / 292; }
   justify-items: center;
   gap: max(7px, 9 * var(--unit));
   font: 700 max(17px, 19 * var(--unit))/1 var(--display);
-  text-shadow: 0 2px 1px #052b16, 0 0 5px #021c11, 0 0 12px #062f1c;
   min-width: calc(var(--tool) * 1.19);
   border-radius: 14px;
   letter-spacing: .01em;
+}
+.tool-label {
+  color: #fffbe7;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .15em #102e16;
+  text-shadow: 0 .09em .06em #092410, 0 0 .32em #051b0c, 0 0 .55em #0c3012;
 }
 .tool .orb { --diameter: var(--tool); }
 header .tool, .title-screen .tool {
@@ -180,7 +185,6 @@ header .tool, .title-screen .tool {
   flex: none;
   min-width: calc(var(--tool) * 1.32);
   font-size: clamp(15px, var(--unit) * 17, 22px);
-  text-shadow: 0 2px 1px #102907, 0 0 4px #112609, 0 0 7px #132504;
 }
 .tool .hint { width: 60%; height: 60%; color: var(--honey); }
 @media (hover: hover) {

@@ -49,3 +49,22 @@ test('tapping the corgi during the victory arf plays only one bark', () => {
   play('bark')
   assert.equal(calls.length, 2)
 })
+
+test('walking reuses short, quiet footsteps with no clicks or consecutive repeats', () => {
+  for (const rate of [44100, 48000]) {
+    const { ctx, calls, play } = harness(rate)
+    for (let i = 0; i < 16; i++) {
+      ctx.currentTime = i * .15
+      play('step')
+      const { buffer, level } = calls[i]
+      assert.notEqual(buffer, calls[i - 1]?.buffer)
+      const samples = buffer.getChannelData(0)
+      assert.ok(samples.length <= rate * .15)
+      assert.ok(Math.abs(samples[0]) < .0001 && Math.abs(samples.at(-1)) < .0001)
+      let peak = 0
+      for (const x of samples) peak = Math.max(peak, Math.abs(x * level))
+      assert.ok(peak > .01 && peak < .05)
+    }
+    assert.ok(new Set(calls.map(call => call.buffer)).size < calls.length)
+  }
+})

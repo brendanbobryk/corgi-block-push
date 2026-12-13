@@ -5,7 +5,7 @@ export default function GameTool({ icon, children, onClick, title }) {
   return (
     <button className={'tool ' + icon + '-tool'} onClick={onClick} title={title}>
       <span className="orb"><Icon name={icon} /></span>
-      {children}
+      <span className="tool-label">{children}</span>
     </button>
   )
 }

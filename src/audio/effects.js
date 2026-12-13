@@ -1,4 +1,5 @@
 import { createArf } from './arf.js'
+import { createGrassStep } from './grass.js'
 import { hz } from './synth.js'
 
 const vary = amount => 1 + (Math.random() * 2 - 1) * amount
@@ -6,10 +7,11 @@ const vary = amount => 1 + (Math.random() * 2 - 1) * amount
 export function createEffects(ctx, channel) {
   const { note, sample } = channel
   const voices = [createArf(ctx, 476, .225), createArf(ctx, 522, .203), createArf(ctx, 450, .24)]
+  const steps = Array.from({ length: 6 }, () => createGrassStep(ctx))
+  const lastPlayed = new Map()
   let lastVoice = -1
   let lastBark = -1
-  let paw = 1
-  const lastPlayed = new Map()
+  let paw = 0
 
   function bark(time) {
     // A tap on the wiggling pup can coincide with the scheduled victory bark.
@@ -38,11 +40,9 @@ export function createEffects(ctx, channel) {
   }
 
   function step(t) {
-    paw = -paw
-    const weight = vary(.14)
-    note(t, 196 + paw * 14, .13, .043 * weight, 'bass', 135)
-    note(t, 1310 * vary(.18), .165, .037 * weight, 'noise', 620, .012)
-    note(t + .039 * weight, 2540, .113, .022, 'noise', 1260, .012)
+    // Alternate paws without repeating the same pair down a long path.
+    paw = (paw + (Math.random() < .5 ? 1 : 3)) % steps.length
+    sample(t, steps[paw], .039 * vary(.09), vary(.075))
   }
 
   const sounds = {
