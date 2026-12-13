@@ -96,4 +96,4 @@ The edges block movement. Shipped boards are 5 × 5. Run `npm test` to check tha
 
 Created by Brendan “Ringleader” Bobryk. [MIT license](LICENSE) · [Future game additions](FUTURE_GAME_ADDITIONS.md)
 
-The classic skin uses `src/art/retro-*.webp`, derived from the [original sprites](https://github.com/brendanbobryk/corgi-block-push/tree/79df4958673bb5ba961a4eea355e678b78cb10f4/corgi-block-push/src/assets). The illustrated game art uses AI-generated images prepared as compressed assets. Audio is synthesized locally. See [font licenses](public/fonts.txt) for Alegreya and DM Sans, and the production build’s `licenses.md` for dependency notices.
+The pixel skin uses a dedicated title portrait and three gameplay poses based on the [original sprites](https://github.com/brendanbobryk/corgi-block-push/tree/79df4958673bb5ba961a4eea355e678b78cb10f4/corgi-block-push/src/assets). The pixel and illustrated artwork uses AI-generated images prepared as compressed assets. Audio is synthesized locally. See [font licenses](public/fonts.txt) for Alegreya and DM Sans, and the production build’s `licenses.md` for dependency notices.

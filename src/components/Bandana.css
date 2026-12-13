@@ -3,7 +3,7 @@
 main:has(> .bandana-shader) .mascot .welcome {
   filter: url(#scarf-welcome) drop-shadow(1px 4px 3px #28180242);
 }
-main:has(> .bandana-shader) .puppy:not(.classic) .costume > img,
+main:has(> .bandana-shader) .puppy .costume > img,
 main:has(> .bandana-shader) .puppy .trot {
   filter: var(--bandana-dye, url(#scarf-profile)) drop-shadow(0 2px 1px #21180e66);
 }

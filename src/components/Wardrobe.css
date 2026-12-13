@@ -40,6 +40,7 @@
 }
 .style-toggle .orb { --diameter: max(44px, 13cqw); }
 .style-toggle img { height: 69%; width: 69%; object-fit: contain; }
+.style-toggle[aria-pressed="false"] img { image-rendering: pixelated; }
 .gear { width: 100%; color: #482406; }
 .gear h3 {
   margin: 0 0 1.6cqw;

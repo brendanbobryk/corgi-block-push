@@ -146,7 +146,7 @@
   width: 100%; height: 100%;
   filter: drop-shadow(0 2px 1px #21180e66);
 }
-.puppy.left:not(.classic) .costume > img { transform: scaleX(-1); }
+.puppy.left .costume > img { transform: scaleX(-1); }
 .puppy.classic img { image-rendering: pixelated; }
 /* The atlas has four footfalls per row: profile, front and back. Its extra
    horizontal space accommodates an outstretched paw at the same body height. */
@@ -199,6 +199,9 @@
 .pose .crown { position: absolute; width: 40%; height: 40%; left: 30%; top: -20%; filter: drop-shadow(0 1px 2px #5c250859); }
 .left:not([data-stride]) .pose .crown, [data-stride="left"] .pose .crown { left: 9%; rotate: -10deg; }
 .right:not([data-stride]) .pose .crown, [data-stride="right"] .pose .crown { left: 51%; rotate: 10deg; }
+.classic .pose .crown { width: 29%; height: 30%; left: 34%; top: -10%; }
+.classic.left .pose .crown { left: 15%; top: -7%; rotate: -9deg; }
+.classic.right .pose .crown { left: 56%; top: -7%; rotate: 9deg; }
 @keyframes settle { from { opacity: 0; translate: 0 2%; } }
 @keyframes idle { 50% { translate: 0 -1.5%; } }
 @keyframes glow { 50% { opacity: .7; } }

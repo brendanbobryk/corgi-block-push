@@ -19,7 +19,7 @@ function useOptions() {
   }, [options])
 
   useEffect(() => {
-    // The illustrated left and right poses share one mirrored sprite.
+    // Each skin mirrors its side pose to face left.
     const poses = options.classic ? classic : puppy
     for (const src of new Set(Object.values(poses))) new Image().src = src
   }, [options.classic])

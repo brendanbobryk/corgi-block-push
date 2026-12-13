@@ -33,7 +33,7 @@ export default function App() {
   return (
     <main className={options.motion ? '' : 'still'} onPointerDownCapture={audio.unlock}
       onPointerUpCapture={audio.unlock} onClickCapture={audio.unlock}>
-      <Bandana color={look.bandana} />
+      <Bandana color={look.bandana} pixel={look.classic} />
       <div className="backyard" aria-hidden="true"><i /><i /><i /><i /></div>
       {atTitle ? (
         <TitleScreen state={state} open={open} select={select} look={look} bark={bark} notice={banner} />

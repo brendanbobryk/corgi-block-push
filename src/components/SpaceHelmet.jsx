@@ -4,13 +4,28 @@ import './SpaceHelmet.css'
 export default memo(function SpaceHelmet({ pixel = false }) {
   const id = useId()
   if (pixel) return (
-    <svg className="space-helmet" viewBox="0 0 120 120" preserveAspectRatio="none" aria-hidden="true">
-      <g className="pixel-dome" shapeRendering="crispEdges" stroke="#10182e" strokeWidth="4">
-        <path d="M21 4H99V10H107V18H112V94H102V103H90V111H30V103H18V94H8V18H13V10H21Z"
-          fill="#67e1ff" fillOpacity=".14" />
-        <path d="M22 10H98M14 16H22M14 22V46M106 34V56" fill="none" stroke="#ceffff" />
-        <path d="M2 50H16V76H2ZM104 50H118V76H104Z" fill="#ffcb34" />
-        <path d="M20 96H35V103H85V96H100V110H85V116H35V110H20Z" fill="#acdef8" />
+    <svg className="space-helmet" viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true">
+      <g className="pixel-dome" shapeRendering="crispEdges" fill="#15203b">
+        <path d="M18 1H46V2H51V4H55V7H58V12H60V18H61V41H59V46H56V50H52V54H47V57H17V54H12V50H8V46H5V41H3V18H4V12H6V7H9V4H13V2H18Z"
+          fill="#65dfff" fillOpacity=".12" stroke="#15203b" strokeWidth="2" />
+        <path fill="#8bddf3" d="M18 2H46V3H51V5H55V8H57V13H59V19H60V36H58V20H57V14H55V9H52V7H49V5H43V4H21V5H15V7H12V10H9V14H7V20H6V34H4V18H5V12H7V8H10V5H13V3H18Z" />
+        <path fill="#fffce7" d="M19 2H37V4H19ZM13 4H19V6H13ZM8 8H11V12H8ZM6 13H8V19H6ZM54 14H56V19H54ZM55 20H57V23H55Z" />
+        <path fill="#ccfaff" fillOpacity=".46" d="M16 7H27V8H23V10H18V12H15V15H12V11H14V9H16Z" />
+        {[0, 1].map(side => (
+          <g key={side} transform={side ? 'translate(64) scale(-1 1)' : undefined}>
+            <path d="M2 27H8V29H10V42H8V44H2V42H0V29H2Z" />
+            <path fill="#df8227" d="M3 29H7V31H8V41H6V42H3V40H2V30H3Z" />
+            <path fill="#ffca39" d="M3 29H6V31H7V38H6V40H2V30H3Z" />
+            <path fill="#fff6ae" d="M3 30H5V34H3Z" />
+          </g>
+        ))}
+        <path d="M10 50H17V53H23V55H41V53H47V50H54V57H49V60H42V62H22V60H15V57H10Z" />
+        <path fill="#487b9e" d="M12 52H16V55H22V57H42V55H48V52H52V55H48V58H41V60H23V58H16V55H12Z" />
+        <path fill="#bef2ff" d="M12 52H16V55H22V57H42V55H48V52H52V54H48V57H41V59H23V57H16V54H12Z" />
+        <path fill="#fff" d="M12 52H15V54H12ZM17 55H22V57H17ZM23 57H28V59H23Z" />
+        <path d="M28 55H36V63H28Z" />
+        <path fill="#ffc335" d="M30 57H34V61H30Z" />
+        <path fill="#fff7af" d="M30 57H33V59H30Z" />
       </g>
     </svg>
   )

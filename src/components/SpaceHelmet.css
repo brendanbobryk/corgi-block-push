@@ -37,11 +37,19 @@
 .mascot:has(> .space-helmet) { scale: .9; transform-origin: center bottom; }
 .mascot > .space-helmet { width: 52%; left: 22.5%; top: -11.25%; transform: rotate(-5deg); }
 
+.mascot.classic > .space-helmet {
+  width: 64%; height: 57.5%;
+  left: 20%; top: -3%;
+  transform: rotate(-10deg);
+}
 .puppy.classic .pose .space-helmet {
-  width: 90%; height: 85%;
-  left: 5%; top: -8%;
+  width: 72%; height: 77%;
+  left: 12.5%; top: -5%;
   transform: none;
 }
-.puppy.classic.up .pose .space-helmet { height: 68%; }
-.puppy.classic.left .pose .space-helmet { left: -5%; }
-.puppy.classic.right .pose .space-helmet { left: 9%; width: 95%; }
+.puppy.classic.up .pose .space-helmet { width: 64%; height: 58%; left: 16.5%; }
+.puppy.classic:is(.left, .right) .pose .space-helmet {
+  width: 64%; height: 69%;
+  left: 34%;
+}
+.puppy.classic.left .pose .space-helmet { left: 2%; transform: scaleX(-1); }

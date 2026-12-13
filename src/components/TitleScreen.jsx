@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import Corgi from './Corgi'
 import Headwear from './Headwear'
-import { title, crate, bone } from '../art'
+import { title } from '../art'
+import pixelWelcome from '../art/retro-welcome.webp'
 import welcome from '../art/welcome.webp'
 import { campaign } from '../game/levels.js'
 import { dailyLevel } from '../game/daily.js'
@@ -16,19 +16,10 @@ function Mascot({ look, bark }) {
     setGreetings(previous => previous + 1)
   }
   return (
-    <button className="mascot" aria-label="Say hello to the corgi" onClick={greet}>
-      {look.classic ? (
-        <>
-          <img className="mascot-crate" src={crate} alt="" />
-          <span className="puppy classic down"><Corgi look={look} /></span>
-          <img className="mascot-treat" src={bone} alt="" />
-        </>
-      ) : (
-        <>
-          <img className="welcome" src={welcome} alt="" fetchPriority="high" />
-          <Headwear hat={look.hat} />
-        </>
-      )}
+    <button className={look.classic ? 'mascot classic' : 'mascot'}
+      aria-label="Say hello to the corgi" onClick={greet}>
+      <img className="welcome" src={look.classic ? pixelWelcome : welcome} alt="" fetchPriority="high" />
+      <Headwear hat={look.hat} pixel={look.classic} />
       {greetings > 0 && <Icon key={greetings} name="heart" />}
     </button>
   )

@@ -3,11 +3,10 @@ import right from './right.webp'
 import up from './up.webp'
 import retroDown from './retro-down.webp'
 import retroUp from './retro-up.webp'
-import retroLeft from './retro-left.webp'
 import retroRight from './retro-right.webp'
 
 export const puppy = { down, right, up, left: right }
-export const classic = { down: retroDown, right: retroRight, left: retroLeft, up: retroUp }
+export const classic = { down: retroDown, right: retroRight, left: retroRight, up: retroUp }
 
 export { default as trot } from './trot.webp'
 export { default as title } from './title.webp'
