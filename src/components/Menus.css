@@ -206,8 +206,17 @@ span.rating { border-radius: 50%; padding: 3px; color: #144016; background: #a6d
   border-top: 1px solid #ad601e6e;
   box-shadow: inset 0 1px #fff5b288;
 }
-.switches img, .switches .icon { width: 7cqw; height: 7cqw; color: #224b28; }
-.switches img { image-rendering: pixelated; }
+.switches .icon { width: 7cqw; height: 7cqw; color: #224b28; }
+/* Frame the face above the scarf in the top 82 rows of the 92px sprite. */
+.switches .pixel-face {
+  width: 9cqw;
+  margin-inline: -1cqw;
+  aspect-ratio: 92 / 82;
+  object-fit: cover;
+  object-position: top;
+  image-rendering: pixelated;
+  clip-path: polygon(0 0, 100% 0, 100% 69%, 83% 83%, 62% 98%, 50% 100%, 38% 98%, 17% 83%, 0 69%);
+}
 .switches span {
   display: flex;
   align-items: center;

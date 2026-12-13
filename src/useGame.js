@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useReducer, useState } from 'react'
 import { audio } from './audio'
-import { puppy, classic } from './art'
+import { corgiArt } from './art'
 import { STEP_MS } from './components/useBoardMotion'
 import { initSession, savedRun, sessionReducer } from './game/session.js'
 import { defaults, loadOptions, store } from './game/storage.js'
@@ -18,11 +18,11 @@ function useOptions() {
     store('options', options)
   }, [options])
 
+  // Preload the three unique directions. Turning left mirrors the right pose.
+  const art = corgiArt(options.classic, options.bandana)
   useEffect(() => {
-    // Each skin mirrors its side pose to face left.
-    const poses = options.classic ? classic : puppy
-    for (const src of new Set(Object.values(poses))) new Image().src = src
-  }, [options.classic])
+    for (const src of [art.down, art.right, art.up]) new Image().src = src
+  }, [art])
 
   function change(changes) {
     const value = { ...options, ...changes }

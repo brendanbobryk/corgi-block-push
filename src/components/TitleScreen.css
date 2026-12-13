@@ -61,7 +61,13 @@
 /* The pixel portrait includes the crate, treat and grass in one frame. */
 .mascot.classic, .mascot.classic .welcome { aspect-ratio: 16/17; }
 .mascot.classic .welcome { image-rendering: pixelated; }
-.mascot.classic > .crown { width: 22%; left: 39.5%; top: 1%; rotate: -11deg; }
+.mascot.classic > .crown {
+  width: calc(100% * 52 / 192);
+  left: calc(100% * 73 / 192);
+  top: calc(-100% * 2 / 204);
+  rotate: none;
+  image-rendering: pixelated;
+}
 .mascot.classic .heart { right: 7%; }
 .mascot .heart {
   position: absolute;

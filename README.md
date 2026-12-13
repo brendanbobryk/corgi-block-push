@@ -26,7 +26,7 @@ Choose **Play** or **Continue** on the title screen. Enter also starts play. Cho
 
 The space behind a crate must be clear. A crate cannot cover the biscuit, doghouse or a hazard. A walk to a distant tile avoids hazards and never pushes a crate. A direct move into poop ends the attempt. Moves are final. If the puzzle becomes unsolvable, Hint recommends a restart.
 
-Tap the house to return to the title screen or the level name to switch puzzles. Settings controls music, sound effects, animations and the original pixel skin. Sound starts with the first interaction. A reset of all progress requires confirmation.
+Tap the house to return to the title screen or the level name to switch puzzles. Settings controls music, sound effects, animations and the pixel skin. Sound starts with the first interaction. A reset of all progress requires confirmation.
 
 Finish a campaign puzzle in the minimum number of moves to earn a star. All 15 stars unlock the crown. Solving the daily puzzle on consecutive days builds a streak. Tap the corgi in the doorway after a win to see his waddle again. Turning off Animations keeps the raised-paw pose still.
 
@@ -36,7 +36,7 @@ Open **Achievements** or **Wardrobe** on the title screen or in Settings during 
 
 - **Adoption Day** and **Potty Trained** are the only achievements earned in the three lessons. The playground is free practice.
 - Regular levels and daily puzzles count toward wins, treats and mishaps. Replaying a daily puzzle counts only once toward the 7-day and 30-day achievements. These days need not be consecutive.
-- Tap a color or hat to wear it right away. Tap a lock for a hint. Three bandana colors are available at the start. Both corgi styles keep your bandana color and headwear when you switch between them.
+- Tap a color or hat to wear it right away. Pick **None** in either row to remove just that accessory. You start with a red bandana and two other colors. Tap a lock for a hint. Switching corgi styles keeps your outfit.
 
 Achievement progress and outfit choices stay on this device. Existing saves receive credit for campaign records, tutorial records, known daily wins and a treat already collected on a resumed route. Previous play counts that were never recorded cannot be reconstructed. Resetting progress clears earned achievements and rewards.
 
@@ -75,6 +75,12 @@ The browser stores progress on the same device and origin. Keep puzzle IDs stabl
 The session stores the puzzle ID and committed directions. Continue replays these moves to restore the board. Returning home stops queued steps. Choosing a different puzzle starts a new attempt. A win advances to the next puzzle when available. Restart and loss clear the route.
 
 The game applies a move before animating it. In `src/components/useBoardMotion.js`, `STEP_MS` sets stride duration. The corgi and crates catch up on rapid turns. Opening a menu cancels motion. The illustrated corgi uses four poses per direction in `src/art/trot.webp`. Rows face right (mirrored for left), down and up. Align the ground line across frames.
+
+### Pixel accessories
+
+Use the **Space helmet** in `src/components/SpaceHelmet.jsx` and `src/art/retro-welcome-helmet.svg` as the style reference for new pixel accessories. Match its stepped edges, dark plum outlines, warm shadows and small, bright highlights. Draw the title version at the angle of the head on the 192 × 204 portrait grid. Check the fit against the eyes and ears in each board pose.
+
+Keep accessories within the animated costume so they move with the corgi. Reuse the same artwork in Wardrobe and Settings. Check the title, mirror, thumbnails and walking poses with and without a bandana.
 
 ### Adding puzzles
 

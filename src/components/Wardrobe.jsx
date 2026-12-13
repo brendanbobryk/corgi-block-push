@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { classic, puppy } from '../art'
+import { corgiArt } from '../art'
 import { available, bandanas, hats } from '../game/wardrobe.js'
 import Dialog from './Dialog'
 import Corgi from './Corgi'
@@ -14,12 +14,16 @@ const hints = {
   royal: 'Earn all 15 stars for the crown.',
 }
 
-function Choice({ item, selected, badges, onPick, children }) {
+function bandanaLabel(item) {
+  return item.id === 'none' ? 'No bandana' : item.name + ' bandana'
+}
+
+function Choice({ item, slot, selected, badges, onPick, children }) {
   const locked = !available(item, badges)
-  const label = item.name + (item.color ? ' bandana' : '')
+  const label = slot === 'bandana' ? bandanaLabel(item) : item.name
   return (
     <button aria-label={label + (locked ? ', locked' : '')} aria-pressed={selected}
-      onClick={() => onPick(item, locked)}>
+      onClick={() => onPick(slot, item, locked)}>
       {children}
       {locked && <span className="clasp"><Icon name="lock" /></span>}
       {selected && <span className="clasp"><Icon name="check" /></span>}
@@ -30,11 +34,11 @@ function Choice({ item, selected, badges, onPick, children }) {
 export default function Wardrobe({ badges, options, change, close }) {
   const [hint, setHint] = useState('')
   const { hat, bandana, classic: pixel } = options
-  const color = bandanas.find(item => item.id === bandana)
+  const scarf = bandanas.find(item => item.id === bandana)
 
-  function choose(item, locked) {
+  function choose(slot, item, locked) {
     setHint(locked ? hints[item.badge] : '')
-    if (!locked) change(item.color ? { bandana: item.id } : { hat: item.id })
+    if (!locked) change({ [slot]: item.id })
   }
 
   return (
@@ -47,23 +51,23 @@ export default function Wardrobe({ badges, options, change, close }) {
         </div>
         <button className="style-toggle" aria-label="Pixel corgi" aria-pressed={pixel}
           onClick={() => { setHint(''); change({ classic: !pixel }) }}>
-          <span className="orb"><img src={pixel ? puppy.down : classic.down} alt="" /></span>
+          <span className="orb"><img src={corgiArt(!pixel, bandana).down} alt="" /></span>
           {pixel ? 'Art' : 'Pixel'}
         </button>
       </div>
       <div className="gear">
-        <h3>{color.name} bandana</h3>
+        <h3>{bandanaLabel(scarf)}</h3>
         <div className="swatches" role="group" aria-label="Bandana">
           {bandanas.map(item => (
-            <Choice key={item.id} item={item} selected={item.id === bandana} badges={badges} onPick={choose}>
-              <span className="dye" style={{ '--color': item.color }} />
+            <Choice key={item.id} item={item} slot="bandana" selected={item.id === bandana} badges={badges} onPick={choose}>
+              <span className="dye" style={{ '--color': item.color }}>{!item.color && item.name}</span>
             </Choice>
           ))}
         </div>
         <h3>Headwear</h3>
         <div className="hats" role="group" aria-label="Headwear">
           {hats.map(item => (
-            <Choice key={item.id} item={item} selected={item.id === hat} badges={badges} onPick={choose}>
+            <Choice key={item.id} item={item} slot="hat" selected={item.id === hat} badges={badges} onPick={choose}>
               <span className="hat-icon">
                 {item.id === 'none'
                   ? <span className={'puppy down' + (pixel ? ' classic' : '')}>

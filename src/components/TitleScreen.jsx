@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import Headwear from './Headwear'
-import { title } from '../art'
-import pixelWelcome from '../art/retro-welcome.webp'
-import welcome from '../art/welcome.webp'
+import { corgiArt, title } from '../art'
 import { campaign } from '../game/levels.js'
 import { dailyLevel } from '../game/daily.js'
 import GameTool from './GameTool'
@@ -18,7 +16,7 @@ function Mascot({ look, bark }) {
   return (
     <button className={look.classic ? 'mascot classic' : 'mascot'}
       aria-label="Say hello to the corgi" onClick={greet}>
-      <img className="welcome" src={look.classic ? pixelWelcome : welcome} alt="" fetchPriority="high" />
+      <img className="welcome" src={corgiArt(look.classic, look.bandana).welcome} alt="" fetchPriority="high" />
       <Headwear hat={look.hat} pixel={look.classic} portrait />
       {greetings > 0 && <Icon key={greetings} name="heart" />}
     </button>

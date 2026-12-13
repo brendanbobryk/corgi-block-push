@@ -199,9 +199,9 @@
 .pose .crown { position: absolute; width: 40%; height: 40%; left: 30%; top: -20%; filter: drop-shadow(0 1px 2px #5c250859); }
 .left:not([data-stride]) .pose .crown, [data-stride="left"] .pose .crown { left: 9%; rotate: -10deg; }
 .right:not([data-stride]) .pose .crown, [data-stride="right"] .pose .crown { left: 51%; rotate: 10deg; }
-.classic .pose .crown { width: 29%; height: 30%; left: 34%; top: -10%; }
-.classic.left .pose .crown { left: 15%; top: -7%; rotate: -9deg; }
-.classic.right .pose .crown { left: 56%; top: -7%; rotate: 9deg; }
+.classic .pose .crown { width: 31%; height: 29%; left: 34.5%; top: -9%; rotate: none; }
+.classic.left .pose .crown { left: 14%; top: -7%; rotate: -9deg; }
+.classic.right .pose .crown { left: 55%; top: -7%; rotate: 9deg; }
 @keyframes settle { from { opacity: 0; translate: 0 2%; } }
 @keyframes idle { 50% { translate: 0 -1.5%; } }
 @keyframes glow { 50% { opacity: .7; } }

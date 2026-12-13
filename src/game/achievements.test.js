@@ -85,6 +85,15 @@ test('daily achievements use distinct dates, independent of streaks and stars', 
   assert.equal(earned(state).includes('data'), false)
 })
 
+test('removing the bandana keeps earned headwear and does not bypass locks', () => {
+  const bare = { bandana: 'none', hat: 'none' }
+  const crowned = { bandana: 'none', hat: 'crown' }
+  assert.deepEqual(outfit(bare, []), bare)
+  assert.deepEqual(outfit(crowned, []), bare)
+  assert.deepEqual(outfit(crowned, [{ id: 'royal', earned: true }]), crowned)
+  assert.deepEqual(outfit({}, []), { bandana: 'red', hat: 'none' })
+})
+
 test('wardrobe rewards require their badges even when a saved preference requests them', () => {
   const start = fresh()
   const earned = win(start, campaign[0])

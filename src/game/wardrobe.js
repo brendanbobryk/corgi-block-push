@@ -1,4 +1,5 @@
 export const bandanas = [
+  { id: 'none', name: 'None' },
   { id: 'red', name: 'Red', color: '#df3924' },
   { id: 'blue', name: 'Blue', color: '#2d70e8' },
   { id: 'teal', name: 'Teal', color: '#19aaa4' },
@@ -18,9 +19,9 @@ export function available(item, badges) {
 
 // A preference alone never equips a reward, including after a progress reset.
 export function outfit(options, badges) {
-  function resolve(items, id) {
+  function resolve(items, id, fallback) {
     const match = items.find(item => item.id === id && available(item, badges))
-    return (match ?? items[0]).id
+    return match?.id ?? fallback
   }
-  return { bandana: resolve(bandanas, options.bandana), hat: resolve(hats, options.hat) }
+  return { bandana: resolve(bandanas, options.bandana, 'red'), hat: resolve(hats, options.hat, 'none') }
 }

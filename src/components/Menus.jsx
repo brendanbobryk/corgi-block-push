@@ -3,6 +3,7 @@ import Dialog from './Dialog'
 import Badges from './Badges'
 import Wardrobe from './Wardrobe'
 import Homecoming from './Homecoming'
+import Headwear from './Headwear'
 import { dailyLevel, dayStamp } from '../game/daily.js'
 import { campaign, practice } from '../game/levels.js'
 import { campaignStats, minimum } from '../game/progress.js'
@@ -85,6 +86,12 @@ function Tutorials({ state, select, open, close }) {
   )
 }
 
+function SettingIcon({ name, pixel }) {
+  if (name === 'classic') return <img className="pixel-face" src={art.classic.down} alt="" />
+  if (name === 'crown') return <Headwear hat="crown" pixel={pixel} />
+  return <Icon name={name} />
+}
+
 function Settings({ options, change, open, close, royal }) {
   const labels = { music: 'Music', effects: 'Sound effects', motion: 'Animations', classic: 'Pixel corgi' }
   if (royal) labels.crown = 'Royal crown'
@@ -101,7 +108,7 @@ function Settings({ options, change, open, close, royal }) {
       <div className="switches">
         {Object.entries(labels).map(([key, label]) =>
           <button role="switch" aria-checked={active[key]} key={key} onClick={() => toggle(key)}>
-            {key === 'classic' ? <img src={art.classic.down} alt="" /> : <Icon name={key} />}
+            <SettingIcon name={key} pixel={options.classic} />
             {label}
             <span aria-hidden="true">{active[key] ? 'On' : 'Off'}</span>
           </button>)}

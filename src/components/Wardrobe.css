@@ -66,19 +66,29 @@
 .swatches { margin-bottom: 3.6cqw; }
 .swatches button {
   border-radius: 50%;
-  width: max(42px, 13.1cqw);
+  width: 14.4%;
+  container-type: inline-size;
   aspect-ratio: 1;
   background: #944519;
   box-shadow: inset 0 2px 4px #4d1f08d6, 0 2px #ffecb3;
 }
+/* Extend the hit area between swatches on narrow screens. */
+.swatches button::before {
+  content: '';
+  position: absolute;
+  inset: min(0px, 50% - 22px) -7%;
+}
 .dye {
-  display: block;
+  display: grid;
+  place-items: center;
+  color: #482406;
+  font: 700 33cqw/1 var(--display);
   width: 87%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(65% 35% at 42% 16%, #fff6, transparent),
     linear-gradient(150deg, transparent 35%, #61162740 59%, #ffedd31a 63%, transparent 72%),
-    var(--color);
+    var(--color, #ffedb0);
   box-shadow: inset 0 2px 1px #fff6, inset 0 -4px 3px #21001859;
 }
 .hats button {
@@ -121,6 +131,7 @@
   box-shadow: 0 1px 2px #66230966;
   border-radius: 50%;
 }
+.swatches .clasp { width: 45%; bottom: -8%; }
 .hats .clasp { bottom: 29%; }
 .clasp .icon { width: 72%; height: 72%; }
 [aria-pressed=true] .clasp { background: #18612d; }
@@ -149,7 +160,6 @@
   .gear { grid-area: 1 / 2 / 3 / 3; }
   .gear h3 { font-size: 19px; margin-bottom: 7px; }
   .swatches { margin-bottom: 9px; }
-  .swatches button { width: 7.8cqw; }
   .hats button { font-size: 16px; gap: 6px; }
   .hat-icon { height: 45px; }
   .clasp { width: 20px; }
