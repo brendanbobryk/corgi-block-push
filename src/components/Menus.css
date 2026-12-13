@@ -12,6 +12,8 @@
   text-align: center;
   inset: var(--top) var(--right) var(--bottom) var(--left);
 }
+/* Focus starts on the transparent dialog. Only its controls need a focus ring. */
+.popup:focus { outline: none; }
 .popup::backdrop {
   background: #092f28aa;
   backdrop-filter: blur(4px);
