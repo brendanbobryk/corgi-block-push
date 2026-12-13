@@ -1,4 +1,4 @@
-import { countEvent, emptyMilestones, nextLevel, recordWin } from './progress.js'
+import { countEvent, emptyMilestones, nextLevel, recordIdle, recordWin } from './progress.js'
 import { roundReducer, saveSteps, startRound } from './round.js'
 import { loadProgress, loadRun } from './storage.js'
 import { campaign } from './levels.js'
@@ -21,6 +21,12 @@ export function savedRun(state) {
 
 export function sessionReducer(state, action) {
   const { level, round, progress } = state
+  if (action.type === 'idle') {
+    const resting = round.board.status === 'playing' && !round.path.length
+    if (!state.atTitle && (!resting || level.difficulty === 'Practice')) return state
+    const updated = recordIdle(progress, action.seconds)
+    return updated === progress ? state : { ...state, progress: updated }
+  }
   if (action.type === 'bark' && (state.atTitle || level.difficulty !== 'Practice')) {
     return { ...state, progress: countEvent(progress, 'barks') }
   }

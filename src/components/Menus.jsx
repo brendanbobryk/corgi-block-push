@@ -72,14 +72,14 @@ function LevelPicker({ open, close, state, select }) {
   )
 }
 
-const lessonIcons = { bone: art.bone, poop: art.poop, crate: art.crate, corgi: art.puppy.down }
+const lessonIcons = { bone: art.bone, poop: art.poop, crate: art.crate }
 
-function Tutorials({ state, select, open, close }) {
+function Tutorials({ options, state, select, open, close }) {
   return (
     <Dialog title="Tutorials" close={close}>
       {practice.map(item => (
         <button key={item.id} title={item.tip} className="action lesson" onClick={() => select(item)}>
-          <img className="lesson-icon" src={lessonIcons[item.icon]} alt="" />
+          <img className="lesson-icon" src={lessonIcons[item.icon] ?? art.corgiArt(options).down} alt="" />
           <span>{item.name}</span>
           <Rating level={item} best={state.progress.records[item.id]} />
         </button>
@@ -89,9 +89,9 @@ function Tutorials({ state, select, open, close }) {
   )
 }
 
-function SettingIcon({ name, pixel }) {
-  if (name === 'classic') return <img className="pixel-face" src={art.classic.down} alt="" />
-  if (name === 'crown') return <Headwear hat="crown" pixel={pixel} />
+function SettingIcon({ name, options }) {
+  if (name === 'classic') return <img className="pixel-face" src={art.corgiArt({ ...options, classic: true }).down} alt="" />
+  if (name === 'crown') return <Headwear hat="crown" pixel={options.classic} />
   return <Icon name={name} />
 }
 
@@ -111,7 +111,7 @@ function Settings({ options, change, open, close, royal }) {
       <div className="switches">
         {Object.entries(labels).map(([key, label]) =>
           <button role="switch" aria-checked={active[key]} key={key} onClick={() => toggle(key)}>
-            <SettingIcon name={key} pixel={options.classic} />
+            <SettingIcon name={key} options={options} />
             {label}
             <span aria-hidden="true">{active[key] ? 'On' : 'Off'}</span>
           </button>)}
@@ -125,11 +125,11 @@ function Settings({ options, change, open, close, royal }) {
   )
 }
 
-function Guide({ close }) {
+function Guide({ close, options }) {
   return (
     <Dialog title="How to play" close={close}>
       <div className="guide">
-        <p><img src={art.puppy.down} alt="" />Swipe one step or tap a clear tile to walk there.</p>
+        <p><img src={art.corgiArt(options).down} alt="" />Swipe one step or tap a clear tile to walk there.</p>
         <p><img src={art.crate} alt="" />Push crates one tile at a time. You can’t pull them back.</p>
         <p><img src={art.poop} alt="" />Stepped in poop? Restart the level.</p>
         <p><img src={art.bone} alt="" />Grab the treat, then head home.</p>
@@ -147,7 +147,7 @@ function Result(props) {
   const hitHazard = board.hazards.includes(board.dog)
   return (
     <Dialog title="Attempt over" notice={props.notice}>
-      <img className="reward" src={hitHazard ? art.poop : art.puppy.down} alt="" />
+      <img className="reward" src={hitHazard ? art.poop : art.corgiArt(props.options).down} alt="" />
       <p className="loss">{hitHazard ? 'Stepped in poop!' : 'Try a different path.'}</p>
       <div className="choices">
         <button className="action primary" onClick={() => start(level)}>Restart level</button>
@@ -165,7 +165,7 @@ export default function Menus(props) {
     case 'badges': return <Badges {...props} />
     case 'wardrobe': return <Wardrobe {...props} />
     case 'settings': return <Settings {...props} />
-    case 'help': return <Guide close={close} />
+    case 'help': return <Guide options={props.options} close={close} />
     case 'clear': return (
       <Dialog title="Reset progress?" close={close}>
         <p>This clears your records, stars, streak, achievements, unlocked items and current puzzle on this device.</p>

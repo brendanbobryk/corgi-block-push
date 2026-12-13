@@ -1,6 +1,7 @@
 import { preload } from 'react-dom'
 import houseScene from './art/homecoming.webp'
-import gait from './art/waddle.webp'
+import { corgiArt } from './art'
+import { useCorgiIdle } from './useCorgiIdle'
 import { audio } from './audio'
 import Board from './components/Board'
 import { Controls, Header, Mission, Score, Status } from './components/Hud'
@@ -19,7 +20,8 @@ export default function App() {
   const { atTitle, level, round, progress: { records }, revision } = state
   const { open, home, select, start, bark } = actions
   const { badges, current } = useBadges(state.progress)
-  const look = { ...outfit(options, badges), classic: options.classic }
+  const look = { ...options, ...outfit(options, badges) }
+  const emote = useCorgiIdle({ state, menu, dispatch, motion: options.motion })
   const royal = badges.some(badge => badge.id === 'royal' && badge.earned)
   const notice = current && <BadgeNotice badge={current} />
   const banner = !menu && round.board.status === 'playing' && notice
@@ -27,21 +29,21 @@ export default function App() {
   // Let the illustration and walk cycle load during play, before the first win.
   if (!atTitle) {
     preload(houseScene, { as: 'image', fetchPriority: 'low' })
-    preload(gait, { as: 'image', fetchPriority: 'low' })
+    preload(corgiArt(look).waddle, { as: 'image', fetchPriority: 'low' })
   }
 
   return (
     <main className={options.motion ? '' : 'still'} onPointerDownCapture={audio.unlock}
       onPointerUpCapture={audio.unlock} onClickCapture={audio.unlock}>
-      <Bandana color={look.bandana} pixel={look.classic} />
+      <Bandana color={look.bandana} pixel={look.classic} age={look.age} />
       <div className="backyard" aria-hidden="true"><i /><i /><i /><i /></div>
       {atTitle ? (
-        <TitleScreen state={state} open={open} select={select} look={look} bark={bark} notice={banner} />
+        <TitleScreen emote={emote} state={state} open={open} select={select} look={look} bark={bark} notice={banner} />
       ) : (
         <div className="play-area" inert={paused}>
           <Header open={open} home={home} notice={banner} />
           <Score level={level} best={records[level.id]} moves={round.board.moves} open={open} />
-          <Board key={revision} round={round} dispatch={dispatch} paused={paused}
+          <Board emote={emote} key={revision} round={round} dispatch={dispatch} paused={paused}
             motion={options.motion && !menu} look={look} />
           <Mission round={round} open={open} beginner={level === campaign[0] && !records[level.id]} />
           <Controls reset={() => start(level)} hint={() => dispatch({ type: 'hint' })} />
@@ -49,7 +51,7 @@ export default function App() {
         </div>
       )}
       {menu && (
-        <Menus menu={menu} state={state} options={{ ...options, ...look }}
+        <Menus menu={menu} state={state} options={look}
           badges={badges} royal={royal} notice={notice} {...actions} />
       )}
     </main>

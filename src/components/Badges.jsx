@@ -6,12 +6,13 @@ import SpaceHelmet from './SpaceHelmet'
 import './Badges.css'
 
 const pictures = {
-  adoption: art.puppy.down, home: art.house, yuck: art.poop,
-  snack: art.bone, friend: art.star, bork: art.puppy.right,
+  adoption: art.defaultDog.down, home: art.house, yuck: art.poop,
+  snack: art.bone, friend: art.star, bork: art.defaultDog.right,
 }
 const symbols = { potty: 'paw', cuddle: 'heart', habit: 'sun', dedicated: 'calendar', royal: 'crown' }
 
 function Prize({ id }) {
+  if (id === 'nap' || id === 'loaf') return <span className={'medal-rest ' + id} />
   if (pictures[id]) return <img src={pictures[id]} alt="" />
   if (id === 'data') return <SpaceHelmet />
   return <Icon name={symbols[id]} />

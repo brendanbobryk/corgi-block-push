@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import Headwear from './Headwear'
-import { corgiArt, title } from '../art'
+import Corgi from './Corgi'
+import { corgiArt, title, crate, bone } from '../art'
 import { campaign } from '../game/levels.js'
 import { dailyLevel } from '../game/daily.js'
 import GameTool from './GameTool'
 import Icon from './Icon'
 import './TitleScreen.css'
 
-function Mascot({ look, bark }) {
+function Mascot({ look, bark, emote }) {
   const [greetings, setGreetings] = useState(0)
   function greet() {
     bark()
@@ -15,15 +16,25 @@ function Mascot({ look, bark }) {
   }
   return (
     <button className={look.classic ? 'mascot classic' : 'mascot'}
+      data-gender={look.gender} data-age={look.age} data-resting={!!emote}
       aria-label="Say hello to the corgi" onClick={greet}>
-      <img className="welcome" src={corgiArt(look.classic, look.bandana).welcome} alt="" fetchPriority="high" />
+      <img className="welcome" src={corgiArt(look).welcome} alt="" fetchPriority="high" />
       <Headwear hat={look.hat} pixel={look.classic} portrait />
+      {emote && (
+        <span className="play-break" aria-hidden="true">
+          <img className="spare-crate" src={crate} alt="" />
+          <span className={'puppy down' + (look.classic ? ' classic' : '')}>
+            <Corgi look={look} emote={emote === 'stand' ? null : emote} />
+          </span>
+          <img className="spare-bone" src={bone} alt="" />
+        </span>
+      )}
       {greetings > 0 && <Icon key={greetings} name="heart" />}
     </button>
   )
 }
 
-export default function TitleScreen({ state, open, select, bark, look, notice }) {
+export default function TitleScreen({ state, open, select, bark, look, notice, emote }) {
   const { level, round, progress } = state
   const moves = round.board.moves
   const resume = moves > 0 || level !== campaign[0] || progress.records[level.id]
@@ -32,7 +43,7 @@ export default function TitleScreen({ state, open, select, bark, look, notice })
     <section className="title-screen" aria-label="Title screen">
       <div className="title-scene">
         <h1><img src={title} alt="Corgi Block Push" /></h1>
-        <Mascot look={look} bark={bark} />
+        <Mascot emote={emote} look={look} bark={bark} />
         {notice}
       </div>
       <nav className="title-actions" aria-label="Main menu">

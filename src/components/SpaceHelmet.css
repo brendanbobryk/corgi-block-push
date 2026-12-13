@@ -56,3 +56,10 @@
   left: 34%;
 }
 .puppy.classic.left .pose .space-helmet { left: 2%; transform: scaleX(-1); }
+/* The puppy muzzle sits lower in the frame. Keep the rim below the mouth. */
+.puppy.down .pose[data-age="puppy"] .costume > .space-helmet {
+  height: 86%;
+}
+.puppy.classic.down .pose[data-age="puppy"] .costume > .space-helmet {
+  height: 83%;
+}

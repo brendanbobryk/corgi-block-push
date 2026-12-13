@@ -1,37 +1,41 @@
-import down from './down.webp'
-import right from './right.webp'
-import up from './up.webp'
-import welcome from './welcome.webp'
-import trot from './trot.webp'
-import bareDown from './bare-down.webp'
-import bareRight from './bare-right.webp'
-import bareUp from './bare-up.webp'
-import bareWelcome from './bare-welcome.webp'
-import bareTrot from './bare-trot.webp'
-import retroDown from './retro-down.webp'
-import retroRight from './retro-right.webp'
-import retroUp from './retro-up.webp'
-import retroWelcome from './retro-welcome.webp'
-import pixelBareDown from './retro-bare-down.webp'
-import pixelBareRight from './retro-bare-right.webp'
-import pixelBareUp from './retro-bare-up.webp'
-import pixelBareWelcome from './retro-bare-welcome.webp'
+// Vite resolves these to hashed URLs. Only the selected sprites load into memory.
+const sheets = import.meta.glob('./**/*{down,right,up,trot,welcome,emotes,waddle}.webp', { eager: true, import: 'default' })
 
-function poses(down, right, up, welcome, trot) {
-  return { down, right, left: right, up, welcome, trot }
+function poses(folder, style, scarf) {
+  const body = './' + folder + style
+  const dressed = body + scarf
+  const right = sheets[dressed + 'right.webp']
+  return {
+    right, left: right,
+    down: sheets[dressed + 'down.webp'],
+    up: sheets[dressed + 'up.webp'],
+    welcome: sheets[dressed + 'welcome.webp'],
+    trot: sheets[dressed + 'trot.webp'],
+    emotes: sheets[body + 'emotes.webp'],
+    waddle: sheets['./' + (folder.includes('orange') ? 'orange/' : '') + style + 'waddle.webp'],
+  }
 }
 
-export const puppy = poses(down, right, up, welcome, trot)
-export const classic = poses(retroDown, retroRight, retroUp, retroWelcome)
-const bare = poses(bareDown, bareRight, bareUp, bareWelcome, bareTrot)
-const pixelBare = poses(pixelBareDown, pixelBareRight, pixelBareUp, pixelBareWelcome)
+function style(folder, pixel) {
+  return { dressed: poses(folder, pixel, ''), bare: poses(folder, pixel, 'bare-') }
+}
+
+function coat(folder) {
+  return { art: style(folder, ''), pixel: style(folder, 'retro-') }
+}
+
+const looks = {
+  adult: { tricolor: coat(''), orange: coat('orange/') },
+  puppy: { tricolor: coat('pup/'), orange: coat('pup-orange/') },
+}
 
 // All dyed looks share the red base. Removing the scarf reveals the neck fur.
-export function corgiArt(pixel, bandana) {
-  if (bandana === 'none') return pixel ? pixelBare : bare
-  return pixel ? classic : puppy
+export function corgiArt({ age, coat, classic, bandana }) {
+  const variants = looks[age][coat][classic ? 'pixel' : 'art']
+  return bandana === 'none' ? variants.bare : variants.dressed
 }
 
+export const defaultDog = looks.adult.tricolor.art.dressed
 export { default as title } from './title.webp'
 export { default as star } from './star.webp'
 export { default as house } from './house.webp'

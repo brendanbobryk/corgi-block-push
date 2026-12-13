@@ -16,7 +16,7 @@ function win(state, level) {
 
 test('the three lessons award only their own badges and the playground counts for neither', () => {
   const initial = fresh()
-  assert.equal(achievements(initial.progress).length, 12)
+  assert.equal(achievements(initial.progress).length, 14)
   const playing = win(initial, practice[3])
   assert.deepEqual(earned(playing), [])
   const lesson = win(playing, practice[0])
@@ -35,13 +35,13 @@ test('win, treat and star awards count replays but not stale inputs or automatic
   assert.deepEqual(earned(first), ['home', 'data'])
   const badges = achievements(first.progress)
   assert.deepEqual(badges.slice(0, 2).map(item => item.earned), [true, true])
-  assert.deepEqual(badges.filter(b => !b.hidden && !b.earned), badges.slice(2, -2))
-  assert.deepEqual(badges.slice(-2).map(item => item.id), ['bork', 'royal'])
+  assert.deepEqual(badges.filter(b => !b.hidden && !b.earned), badges.slice(2, -3))
+  assert.deepEqual(badges.slice(-3).map(item => item.id), ['bork', 'loaf', 'royal'])
   assert.equal(reduce(first, { type: 'move', direction: 'right' }), first)
   let state = first
   for (let i = 1; i < 10; i++) state = win(state, campaign[0])
   assert.deepEqual(earned(state), ['home', 'snack', 'cuddle', 'data'])
-  assert.deepEqual(state.progress.milestones, { wins: 10, treats: 10, barks: 0, yuck: 0, days: [] })
+  assert.deepEqual(state.progress.milestones, { ...initial.progress.milestones, wins: 10, treats: 10 })
   for (const level of campaign.slice(1)) state = win(state, level)
   assert.deepEqual(earned(state), ['home', 'snack', 'cuddle', 'friend', 'data', 'royal'])
   assert.deepEqual(reduce(state, { type: 'clear' }).progress, initial.progress)
@@ -68,6 +68,36 @@ test('title, board and victory taps count toward Professional Borker', () => {
   assert.equal(won.progress.milestones.barks, 99)
   assert.deepEqual(earned(won), ['home', 'data'])
   assert.deepEqual(earned(reduce(won, { type: 'bark' })), ['home', 'bork', 'data'])
+})
+
+test('separate naps never add up to a five-minute rest or change a puzzle', () => {
+  const idle = (state, seconds) => reduce(state, { type: 'idle', seconds })
+  const initial = fresh()
+  const title = reduce(initial, { type: 'title' })
+  assert.equal(idle(title, 29), title)
+  const asleep = idle(title, 30)
+  assert.deepEqual(earned(asleep), ['nap'])
+  assert.equal(asleep.round, title.round)
+  const playing = start(asleep, campaign[0])
+  for (let i = 0; i < 10; i++) assert.equal(idle(playing, 30), playing)
+  assert.equal(idle(playing, 299), playing)
+  const loaf = idle(playing, 300)
+  assert.deepEqual(earned(loaf), ['nap', 'loaf'])
+  assert.equal(loaf.round, playing.round)
+  assert.equal(idle(loaf, 30), loaf)
+  assert.deepEqual(reduce(loaf, { type: 'clear' }).progress, initial.progress)
+})
+
+test('idle milestones ignore practice, walks and results but count on daily puzzles', () => {
+  const initial = fresh()
+  const walking = reduce(initial, { type: 'tap', index: 6 })
+  assert.ok(walking.round.path.length)
+  const idle = { type: 'idle', seconds: 300 }
+  for (const state of [start(initial, practice[0]), start(initial, practice[3]), walking, win(initial, campaign[0])]) {
+    assert.equal(reduce(state, idle), state)
+  }
+  const daily = start(initial, { difficulty: 'Daily', rows: ['CTH', '...', '...'] })
+  assert.deepEqual(earned(reduce(daily, idle)), ['nap', 'loaf'])
 })
 
 test('daily achievements use distinct dates, independent of streaks and stars', () => {

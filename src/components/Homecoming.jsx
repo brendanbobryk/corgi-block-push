@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import { campaign } from '../game/levels.js'
 import { minimum, nextLevel } from '../game/progress.js'
-import { star } from '../art'
+import { star, corgiArt } from '../art'
 import Dialog from './Dialog'
 import GameTool from './GameTool'
 import Icon from './Icon'
@@ -25,7 +25,7 @@ function Celebration() {
   return <canvas className="confetti" ref={canvas} aria-hidden="true" />
 }
 
-function Waddle({ motion, bark }) {
+function Waddle({ options, bark }) {
   const [take, setTake] = useState(0)
   function again() {
     bark()
@@ -33,7 +33,9 @@ function Waddle({ motion, bark }) {
   }
 
   return (
-    <button className="doorway" onClick={again} disabled={!motion} aria-label="Wiggle again">
+    <button className="doorway" onClick={again} disabled={!options.motion} aria-label="Wiggle again"
+      data-age={options.age} data-gender={options.gender} data-pixel={options.classic}
+      style={{ '--walk': 'url(' + corgiArt(options).waddle + ')' }}>
       <span key={take} className="waddle"><span className="stride" /></span>
     </button>
   )
@@ -72,7 +74,7 @@ export default function Homecoming({ state, options, start, open, home, royal, b
         {next && <GameTool icon="levels" onClick={choose}>Levels</GameTool>}
         <GameTool icon="home" onClick={home} title="Title screen">Home</GameTool>
       </nav>
-      <Waddle motion={options.motion} bark={bark} />
+      <Waddle options={options} bark={bark} />
       <div className="sunlight" aria-hidden="true"><i /><i /><i /></div>
     </Dialog>
   )

@@ -6,19 +6,22 @@ const vary = amount => 1 + (Math.random() * 2 - 1) * amount
 
 export function createEffects(ctx, channel) {
   const { note, sample } = channel
-  const voices = [createArf(ctx, 476, .225), createArf(ctx, 522, .203), createArf(ctx, 450, .24)]
+  // Keep variations close enough in pitch that switching dogs is audible.
+  const voices = [createArf(ctx, 476, .225), createArf(ctx, 487, .203), createArf(ctx, 465, .24)]
   const steps = Array.from({ length: 6 }, () => createGrassStep(ctx))
   const lastPlayed = new Map()
   let lastVoice = -1
   let lastBark = -1
   let paw = 0
 
-  function bark(time) {
+  function bark(time, { gender, age } = {}) {
     // A tap on the wiggling pup can coincide with the scheduled victory bark.
     if (time - lastBark < .29) return
     lastBark = time
     lastVoice = (lastVoice + (Math.random() < .5 ? 1 : 2)) % voices.length
-    sample(time, voices[lastVoice], .23, vary(.035))
+    // Rate shifts the resonances with the voice, giving puppies a shorter arf.
+    const semitones = (gender === 'female' ? 1 : -1) + (age === 'puppy' ? 3.5 : 0)
+    sample(time, voices[lastVoice], .23, 2 ** (semitones / 12) * vary(.018))
   }
 
   function chime(time, keys, spacing, volume) {
@@ -65,12 +68,12 @@ export function createEffects(ctx, channel) {
       note(t + .031, 1450, .093, .08, 'noise', 820, .003)
       chime(t + .047, [76, 79, 84], .075, .068)
     },
-    win(t) {
+    win(t, settings) {
       chime(t, [72, 76, 79, 84, 81, 84], .099, .083)
       for (const [i, key] of [48, 60, 64, 67].entries()) {
         note(t + .48 + i * .019, hz(key), 1.3, .056, 'pluck')
       }
-      bark(t + .865)
+      bark(t + .865, settings)
     },
     lose(t) {
       note(t, 650, .24, .14, 'noise', 200)
@@ -91,11 +94,11 @@ export function createEffects(ctx, channel) {
   }
 
   // Ignore repeated inputs while a longer call is still sounding.
-  return name => {
+  return (name, settings) => {
     const now = ctx.currentTime
     const cooldown = name === 'blocked' ? .14 : .045
     if (now - (lastPlayed.get(name) ?? -1) < cooldown) return
     lastPlayed.set(name, now)
-    sounds[name]?.(now + .004)
+    sounds[name]?.(now + .004, settings)
   }
 }

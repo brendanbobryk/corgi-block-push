@@ -27,8 +27,27 @@ const classic = {
   back: [.275, .465, .50, .22],
 }
 
-export default memo(function Bandana({ color, pixel }) {
-  const poses = pixel ? classic : illustrated
+// Short puppy torsos put the chin and the scarf lower within the same frame.
+const young = {
+  front: [.28, .50, .49, .40, .426, .619, .156],
+  profile: [.36, .37, .49, .48, .71, .581, .29],
+  back: [.24, .37, .52, .34],
+  welcome: [.335, .34, .43, .253, .46, .432, .14],
+}
+const youngPixel = {
+  front: [.28, .56, .54, .34, .434, .673, .13],
+  profile: [.36, .49, .48, .36, .706, .628, .19],
+  back: [.275, .49, .50, .27],
+  welcome: [.32, .36, .58, .26, .53, .474, .15],
+}
+
+const regions = {
+  adult: { art: illustrated, pixel: classic },
+  puppy: { art: young, pixel: youngPixel },
+}
+
+export default memo(function Bandana({ color, pixel, age }) {
+  const poses = regions[age][pixel ? 'pixel' : 'art']
   const dye = dyes[color]
   if (!Array.isArray(dye)) return null
   // R − 2G + B separates red cloth from orange fur. Exclude the tongue.

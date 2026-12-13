@@ -164,3 +164,13 @@ header > .badge-notice .medal { display: none; }
   header > .badge-notice { width: 51%; font-size: 15px; padding: 4px 4px 8px; }
   header > .badge-notice small { font-size: 12px; }
 }
+.medal-rest {
+  width: 98%; aspect-ratio: 1;
+  background: url('../art/emotes.webp') 100% 100% / 400% 300% no-repeat;
+  translate: 0 -11%;
+}
+.medal-rest.nap {
+  background-position: 100% 50%;
+  translate: none;
+  width: 84%;
+}

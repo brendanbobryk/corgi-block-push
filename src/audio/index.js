@@ -14,7 +14,7 @@ function update() {
   synth.effects.mute(!active || !settings.effects)
   if (document.hidden || !settings.effects) pendingCue = null
   if (active && pendingCue) {
-    if (performance.now() < pendingCue.expires) playEffect(pendingCue.name)
+    if (performance.now() < pendingCue.expires) playEffect(pendingCue.name, settings)
     pendingCue = null
   }
 }
@@ -54,10 +54,10 @@ function unlock() {
 
 export const audio = {
   unlock,
-  configure({ music, effects }) {
-    if (settings.music === music && settings.effects === effects) return
-    settings = { music, effects }
-    update()
+  configure({ music, effects, gender, age }) {
+    const mixerChanged = settings.music !== music || settings.effects !== effects
+    settings = { music, effects, gender, age }
+    if (mixerChanged) update()
   },
   pause(value) {
     paused = value
@@ -66,7 +66,7 @@ export const audio = {
   play(name) {
     if (!context || !settings.effects || document.hidden) return
     // A phone may resume just after the first tap. Keep only a fresh cue.
-    if (context.state === 'running') playEffect(name)
+    if (context.state === 'running') playEffect(name, settings)
     else pendingCue = { name, expires: performance.now() + 150 }
   },
 }

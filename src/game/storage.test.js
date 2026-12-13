@@ -98,12 +98,24 @@ test('legacy bests, daily streak and a carried treat count once across reloads',
 test('milestone storage rejects bogus counters, impossible days and duplicate dates', () => {
   store('streak', { day: '2026-02-29', count: 10 })
   store('milestones', {
-    wins: '100', treats: 1.5, barks: -2, yuck: false,
+    wins: '100', treats: 1.5, barks: -2, yuck: false, longestIdle: '300',
     days: ['2026-02-29', null, 2026, '2028-02-29', '2028-02-29'],
   })
   const { milestones, streak } = loadProgress()
   assert.equal(streak, null)
-  assert.deepEqual(milestones, { wins: 1, treats: 1, barks: 0, yuck: 0, days: ['2028-02-29'] })
+  assert.deepEqual(milestones, { ...emptyMilestones(), wins: 1, treats: 1, days: ['2028-02-29'] })
+})
+
+test('only completed idle milestones persist across reloads', () => {
+  for (const longestIdle of [30, 300]) {
+    store('milestones', { barks: 2, longestIdle })
+    const { progress } = initSession()
+    assert.deepEqual(progress.milestones, { ...emptyMilestones(), barks: 2, longestIdle })
+    const earned = achievements(progress).filter(b => b.earned).map(b => b.id)
+    assert.deepEqual(earned, longestIdle === 30 ? ['nap'] : ['nap', 'loaf'])
+  }
+  store('milestones', { barks: 2, longestIdle: 3000 })
+  assert.deepEqual(loadProgress().milestones, { ...emptyMilestones(), barks: 2 })
 })
 
 test('existing stars and the crown immediately award their matching achievements', () => {
@@ -128,4 +140,26 @@ test('new wardrobe choices survive reloads and respect legacy crown preferences'
   store('options', { hat: true, bandana: 'unknown' })
   assert.equal(loadOptions().hat, defaults.hat)
   assert.equal(loadOptions().bandana, defaults.bandana)
+})
+
+test('legacy saves and invalid corgi choices keep the adult male tricolor and current outfit', () => {
+  const old = { classic: true, hat: 'helmet', bandana: 'teal', music: false }
+  for (const saved of [old, { ...old, age: 'senior', gender: false, coat: ['orange'] }]) {
+    store('options', saved)
+    assert.deepEqual(loadOptions(), { ...old, motion: false, effects: true, gender: 'male', age: 'adult', coat: 'tricolor' })
+  }
+})
+
+test('all sixteen corgi looks round-trip independently of outfits and sound preferences', () => {
+  for (const classic of [true, false]) {
+    for (const age of ['adult', 'puppy']) {
+      for (const gender of ['male', 'female']) {
+        for (const coat of ['tricolor', 'orange']) {
+          const options = { ...defaults, classic, age, gender, coat, effects: false, bandana: 'none', hat: 'helmet' }
+          store('options', options)
+          assert.deepEqual(loadOptions(), options)
+        }
+      }
+    }
+  }
 })

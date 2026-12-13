@@ -1,3 +1,18 @@
+export const genders = [
+  { id: 'male', name: 'Male' },
+  { id: 'female', name: 'Female' },
+]
+
+export const ages = [
+  { id: 'adult', name: 'Adult' },
+  { id: 'puppy', name: 'Puppy' },
+]
+
+export const coats = [
+  { id: 'tricolor', name: 'Tricolor' },
+  { id: 'orange', name: 'Orange & white' },
+]
+
 export const bandanas = [
   { id: 'none', name: 'None' },
   { id: 'red', name: 'Red', color: '#df3924' },

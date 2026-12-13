@@ -224,3 +224,4 @@
   to { opacity: 0; transform: translate(var(--scatter), -265%) rotate(70deg); }
 }
 @keyframes shake { 20%, 70% { translate: -6% 0; } 45%, 90% { translate: 6% 0; } }
+.puppy.down:not(.classic) .pose[data-age="puppy"] .costume > .crown { top: -17%; }

@@ -4,9 +4,22 @@ import { createBoard, solve } from './engine.js'
 
 // Daily achievements stop at 30 distinct puzzles. No growing history is needed.
 export const dailyTarget = 30
+export const idleSeconds = { nap: 30, loaf: 300 }
 
 export function emptyMilestones() {
-  return { wins: 0, treats: 0, barks: 0, yuck: 0, days: [] }
+  return { wins: 0, treats: 0, barks: 0, yuck: 0, longestIdle: 0, days: [] }
+}
+
+// Persist only completed milestones. A new break always starts from zero.
+export function idleMilestone(seconds) {
+  return Object.values(idleSeconds).includes(seconds) ? seconds : 0
+}
+
+export function recordIdle(progress, seconds) {
+  const { milestones } = progress
+  const longestIdle = idleMilestone(seconds)
+  if (longestIdle <= milestones.longestIdle) return progress
+  return { ...progress, milestones: { ...milestones, longestIdle } }
 }
 
 export function countEvent(progress, key) {

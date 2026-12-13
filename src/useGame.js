@@ -18,10 +18,10 @@ function useOptions() {
     store('options', options)
   }, [options])
 
-  // Preload the three unique directions. Turning left mirrors the right pose.
-  const art = corgiArt(options.classic, options.bandana)
+  // Warm just this look’s three directions and idle sheet before the first step.
+  const art = corgiArt(options)
   useEffect(() => {
-    for (const src of [art.down, art.right, art.up]) new Image().src = src
+    for (const src of [art.down, art.right, art.up, art.emotes]) new Image().src = src
   }, [art])
 
   function change(changes) {
@@ -141,7 +141,7 @@ export function useGame() {
     open, close, change,
     bark: () => {
       audio.play('bark')
-      dispatch({ type: 'bark' })
+      if (menu !== 'wardrobe') dispatch({ type: 'bark' })
     },
     start: selected => navigate('start', selected),
     select: selected => navigate('select', selected),

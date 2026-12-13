@@ -184,3 +184,37 @@
     gap: 12px;
   }
 }
+
+/* Leave the portrait in the layout. Once the dog hops down, it stays beside
+   the crate between tricks until the next interaction. */
+.mascot {
+  --build: 1;
+  transform-origin: center bottom;
+  scale: var(--build) 1;
+}
+.mascot[data-gender="female"] { --build: .94; }
+.mascot[data-age="puppy"] { scale: calc(.92 * var(--build)) .86; }
+.mascot[data-resting="true"] { scale: 1; }
+.mascot[data-resting="true"] > :is(.welcome, .space-helmet, .crown) { visibility: hidden; }
+.play-break {
+  position: absolute;
+  inset: 0;
+  animation: garden-in .18s ease-out;
+}
+.play-break .puppy {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 88%;
+  aspect-ratio: 1;
+  left: 2%; bottom: 0;
+}
+.play-break > img { position: absolute; filter: drop-shadow(1px 4px 3px #28180260); }
+.spare-crate { width: 39%; bottom: 9%; right: 3%; }
+.spare-bone { width: 24%; bottom: 0; right: 6%; }
+.classic .play-break .puppy { height: 79%; left: -4%; }
+.play-break:has(.space-helmet) .puppy { scale: .91; transform-origin: center bottom; }
+.play-break .puppy:not(.classic) .costume > .crown {
+  width: 32%; height: 32%;
+  left: 34%; top: -12%;
+}

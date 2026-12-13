@@ -51,7 +51,7 @@ const pawprints = [0, 1, 2].map(slot => (
   <span key={slot} className="piece trail"><Icon name="paw" /></span>
 ))
 
-export default function Board({ round, dispatch, look, paused, motion }) {
+export default function Board({ round, dispatch, look, paused, motion, emote }) {
   const { board, hint, path } = round
   const { size, walls, home, treat, dog, collected, hazards, crates, facing, status } = board
   const gesture = useRef(null)
@@ -128,7 +128,7 @@ export default function Board({ round, dispatch, look, paused, motion }) {
           {motion && pawprints}
           {path.length > 0 && <Piece kind="destination" index={destination} size={size} />}
           <Piece key="dog" kind={'puppy ' + direction + (look.classic ? ' classic' : '')} index={dog} size={size}>
-            <Corgi direction={direction} look={look} round={round} />
+            <Corgi emote={emote} direction={direction} look={look} round={round} />
           </Piece>
           {hint != null && <Piece kind="hint-mark" index={hint} size={size}>
             <span style={{ transform: 'rotate(' + hintAngle + 'deg)' }}><Icon name="arrow" /></span>

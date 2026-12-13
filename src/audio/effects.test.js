@@ -13,7 +13,7 @@ function harness(sampleRate) {
   const calls = []
   const play = createEffects(ctx, {
     note() {},
-    sample(at, buffer, level) { calls.push({ at, buffer, level }) },
+    sample(at, buffer, level, rate) { calls.push({ at, buffer, level, rate }) },
   })
   return { ctx, calls, play }
 }
@@ -33,6 +33,25 @@ test('arfs vary across taps and stay within the effects channel headroom', () =>
       assert.ok(Math.abs(samples.at(-1)) < .0001)
     }
   }
+})
+
+test('both tapped and victory arfs follow changes to the corgi without rebuilding voices', () => {
+  const { ctx, calls, play } = harness(48000)
+  for (const cue of ['bark', 'win']) {
+    const voice = (gender, age) => {
+      ctx.currentTime += 2
+      play(cue, { gender, age })
+      return calls.at(-1).rate
+    }
+    const male = voice('male', 'adult')
+    const female = voice('female', 'adult')
+    const malePup = voice('male', 'puppy')
+    const femalePup = voice('female', 'puppy')
+    assert.ok(male < 1 && female > 1)
+    assert.ok(male < malePup && female < femalePup && malePup < femalePup)
+  }
+  assert.equal(calls.length, 8)
+  assert.ok(new Set(calls.map(call => call.buffer)).size <= 3)
 })
 
 test('tapping the corgi during the victory arf plays only one bark', () => {

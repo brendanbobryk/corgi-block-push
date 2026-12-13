@@ -1,6 +1,6 @@
 # Corgi Block Push
 
-Help a tricolor corgi find a biscuit and get home in as few moves as possible. Push crates out of the way and avoid the poop. Tap the corgi to say hello.
+Help your corgi find a biscuit and get home in as few moves as possible. Push crates out of the way and avoid the poop. Tap the corgi to say hello.
 
 <p align="center">
   <img src="src/art/right.webp" width="88" alt="Corgi">
@@ -28,7 +28,7 @@ The space behind a crate must be clear. A crate cannot cover the biscuit, doghou
 
 Tap the house to return to the title screen or the level name to switch puzzles. Settings controls music, sound effects, animations and the pixel skin. Sound starts with the first interaction. A reset of all progress requires confirmation.
 
-Finish a campaign puzzle in the minimum number of moves to earn a star. All 15 stars unlock the crown. Solving the daily puzzle on consecutive days builds a streak. Tap the corgi in the doorway after a win to see his waddle again. Turning off Animations keeps the raised-paw pose still.
+Finish a campaign puzzle in the minimum number of moves to earn a star. All 15 stars unlock the crown. Solving the daily puzzle on consecutive days builds a streak. Tap the corgi in the doorway after a win to replay the waddle. Turning off Animations keeps the raised-paw pose still.
 
 ## Achievements and wardrobe
 
@@ -36,9 +36,12 @@ Open **Achievements** or **Wardrobe** on the title screen or in Settings during 
 
 - **Adoption Day** and **Potty Trained** are the only achievements earned in the three lessons. The playground is free practice.
 - Regular levels and daily puzzles count toward wins, treats and mishaps. Replaying a daily puzzle counts only once toward the 7-day and 30-day achievements. These days need not be consecutive.
-- Tap a color or hat to wear it right away. Pick **None** in either row to remove just that accessory. You start with a red bandana and two other colors. Tap a lock for a hint. Switching corgi styles keeps your outfit.
+- In **My Corgi**, choose male or female, puppy or adult, and a tricolor or orange-and-white coat. Switch between illustrated and pixel art at any time. Tap **Bark** to hear the selected voice.
+- Try the six emotes for free. Head tilts, tail twitches, ear scratches and stretches rotate during idle time. A yawn leads into a curled-up nap. Move or tap to wake your corgi.
+- **Nappies** unlocks after 30 seconds on the title screen or a regular or daily puzzle. A longer, uninterrupted nap earns a secret achievement. Opening a menu, changing tabs or interacting with the game resets the timer. Wardrobe previews never advance achievements.
+- In **Outfits**, tap a color or hat to wear it right away. Pick **None** in either row to remove just that accessory. You start with a red bandana and two other colors. Tap a lock for a hint. Switching corgi styles keeps your outfit.
 
-Achievement progress and outfit choices stay on this device. Existing saves receive credit for campaign records, tutorial records, known daily wins and a treat already collected on a resumed route. Previous play counts that were never recorded cannot be reconstructed. Resetting progress clears earned achievements and rewards.
+Your corgi, achievement progress and outfit choices stay on this device. Existing saves receive credit for campaign records, tutorial records, known daily wins and a treat already collected on a resumed route. Previous play counts that were never recorded cannot be reconstructed. Resetting progress clears earned achievements and rewards.
 
 ## Development
 
@@ -63,6 +66,7 @@ Serve `dist/` over HTTPS at the root or a subpath. The production build caches t
 | `src/game/round.js` and `session.js` | Moves, routes, level changes and results |
 | `src/game/progress.js` and `storage.js` | Records, counters, streaks and validated browser saves |
 | `src/game/achievements.js` and `wardrobe.js` | Achievement goals, display order, outfit choices and reward eligibility |
+| `src/game/emotes.js` and `src/useCorgiIdle.js` | Emote timing, input and visibility resets, uninterrupted idle awards |
 | `src/components/` | Title screen, board, gestures, controls, menus and animation |
 | `src/audio/` | Web Audio instruments, score and interaction cues |
 | `src/art/` | Backyard illustrations, game pieces and classic sprites |
@@ -75,6 +79,12 @@ The browser stores progress on the same device and origin. Keep puzzle IDs stabl
 The session stores the puzzle ID and committed directions. Continue replays these moves to restore the board. Returning home stops queued steps. Choosing a different puzzle starts a new attempt. A win advances to the next puzzle when available. Restart and loss clear the route.
 
 The game applies a move before animating it. In `src/components/useBoardMotion.js`, `STEP_MS` sets stride duration. The corgi and crates catch up on rapid turns. Opening a menu cancels motion. The illustrated corgi uses four poses per direction in `src/art/trot.webp`. Rows face right (mirrored for left), down and up. Align the ground line across frames.
+
+### Corgi sprites
+
+The original adult tricolor sprites live in `src/art/`. The `orange/`, `pup/` and `pup-orange/` folders follow the same naming scheme. Each uses the same ground line and grid. The two coat colors each have illustrated and pixel walk cycles for the doghouse. The Web Audio bark shifts pitch by age and gender.
+
+Each emote sheet has four columns and three rows. Adjacent frames form a pair. Keep headwear and scarf anchors in `src/components/Emote.jsx` aligned with both frames. The same component plays in the mirror, on the title screen and on the board. Idle time is local to one visible session. Only the 30-second and five-minute milestones are saved.
 
 ### Pixel accessories
 

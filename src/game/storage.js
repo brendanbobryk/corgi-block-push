@@ -1,9 +1,13 @@
-import { bandanas, hats } from './wardrobe.js'
+import { ages, bandanas, coats, genders, hats } from './wardrobe.js'
 import { campaign, levels } from './levels.js'
 import { dailyLevel, dayStamp } from './daily.js'
-import { dailyTarget, emptyMilestones } from './progress.js'
+import { dailyTarget, emptyMilestones, idleMilestone } from './progress.js'
 
-export const defaults = { music: true, effects: true, motion: true, classic: false, hat: 'crown', bandana: 'red' }
+export const defaults = {
+  music: true, effects: true, motion: true, classic: false,
+  gender: 'male', age: 'adult', coat: 'tricolor', hat: 'crown', bandana: 'red',
+}
+const choices = { gender: genders, age: ages, coat: coats, bandana: bandanas, hat: hats }
 const keys = {
   records: 'bestMoves', options: 'cbp.options', session: 'cbp.run',
   streak: 'cbp.streak', milestones: 'cbp.milestones',
@@ -33,9 +37,10 @@ export function loadOptions() {
   for (const key of Object.keys(options)) {
     if (typeof options[key] === 'boolean' && typeof saved?.[key] === 'boolean') options[key] = saved[key]
   }
-  if (bandanas.some(item => item.id === saved?.bandana)) options.bandana = saved.bandana
-  if (hats.some(item => item.id === saved?.hat)) options.hat = saved.hat
-  else if (saved?.crown === false) options.hat = 'none'
+  if (saved?.crown === false) options.hat = 'none'
+  for (const [key, items] of Object.entries(choices)) {
+    if (items.some(item => item.id === saved?.[key])) options[key] = saved[key]
+  }
   return options
 }
 
@@ -59,6 +64,7 @@ function validDay(day) {
 function loadMilestones(records, streak, carryingTreat) {
   const saved = read(keys.milestones)
   const result = emptyMilestones()
+  result.longestIdle = idleMilestone(saved?.longestIdle)
   for (const key of ['wins', 'treats', 'barks', 'yuck']) {
     if (positive(saved?.[key])) result[key] = saved[key]
   }
