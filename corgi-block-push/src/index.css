@@ -2,14 +2,14 @@
 @import '@fontsource/alegreya/latin-700.css';
 
 :root {
-  --ink: #fff3d9;
-  --brass: #ecc481;
-  --pine: #132d2c;
+  --ink: #fff9e8;
+  --honey: #ffda83;
+  --pine: #13463a;
   --display: 'Alegreya', Georgia, serif;
   font-family: 'DM Sans', sans-serif;
   font-weight: 600;
   color: var(--ink);
-  background: #102b30;
+  background: #84c8f1;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;

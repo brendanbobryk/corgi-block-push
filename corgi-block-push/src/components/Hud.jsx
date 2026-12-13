@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
-import { bone, house } from '../art'
+import { bone, house, title } from '../art'
 
 export function Header({ open }) {
   return (
@@ -9,8 +9,7 @@ export function Header({ open }) {
         <Icon name="levels" />
       </button>
       <h1 aria-label="Corgi Block Push">
-        <span className="wordmark">Corgi</span>
-        <span className="subtitle">Block Push</span>
+        <img src={title} alt="Corgi Block Push" />
       </h1>
       <button className="orb" aria-label="Settings" title="Settings and help" onClick={() => open('settings')}>
         <Icon name="settings" />

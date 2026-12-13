@@ -11,9 +11,9 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 4px 1px #140c08d6) drop-shadow(0 9px 14px #111b19aa);
+  filter: drop-shadow(0 3px 0 #603719) drop-shadow(0 8px 8px #272c0ba1);
 }
-.field { position: absolute; inset: 6.16%; }
+.field { position: absolute; inset: 8.36% 9.12% 8.53% 9.03%; }
 .tiles, .objects { position: absolute; inset: 0; }
 .tiles {
   display: grid;
@@ -21,7 +21,7 @@
   grid-template-rows: repeat(var(--size), 1fr);
   border-radius: 2%;
   overflow: hidden;
-  background: #366f5c2b;
+  background: #32765c28;
 }
 .tiles::after {
   content: '';
@@ -31,10 +31,10 @@
   pointer-events: none;
 }
 .tile {
-  background: #e2dda22b;
-  box-shadow: inset -1px -1px #4d55213b, inset 1px 1px #ffffd826;
+  background: #fff9bd52;
+  box-shadow: inset -1px -1px #52662d4d, inset 1px 1px #ffffd840;
 }
-.tile:nth-child(even) { background: #32543a30; }
+.tile:nth-child(even) { background: #2e613132; }
 @media (hover: hover) {
   .game-board:not(:active) .tile:hover { background: #fff5bd5c; }
 }
@@ -63,8 +63,8 @@
   border-radius: 50%;
   filter: blur(2px);
 }
-.rock > img { width: 102%; height: 100%; bottom: 3%; }
-.rock:nth-of-type(even) > img { transform: scaleX(-1); }
+.hedge > img { width: 98%; height: 99%; bottom: 3%; }
+.hedge:nth-of-type(even) > img { transform: scaleX(-1); }
 .house > img { bottom: 5%; width: 103%; height: 102%; }
 .house.ready::after, .treat::after {
   content: '';
@@ -86,10 +86,10 @@
 .hazard > img { width: 87%; height: 86%; bottom: 8%; }
 .hazard::before { background: #861e1096; width: 87%; height: 55%; bottom: 8%; filter: blur(5px); }
 .crate, .puppy { transition: transform .14s cubic-bezier(.24,.74,.29,1); }
-.crate > img { width: 85%; height: 89%; bottom: 6%; }
+.crate > img { width: 83%; height: 87%; bottom: 6%; }
 .crate::before { border-radius: 10%; bottom: 2%; }
 .treat > img {
-  width: 76%; height: 76%;
+  width: 72%; height: 72%;
   filter: drop-shadow(0 3px 1px #532407aa) drop-shadow(0 0 5px #ffed98);
   animation: bob 2.2s ease-in-out infinite;
 }
@@ -137,9 +137,9 @@
 .hint-mark { animation: bob 1.2s ease-in-out infinite; }
 .hint-mark span {
   width: 63%; height: 63%;
-  background: #163539ed;
+  background: #0e564cf5;
   border-radius: 50%;
-  border: 2px solid var(--brass);
+  border: 2px solid var(--honey);
   color: #fff3d3;
   padding: 7%;
   box-shadow: 0 2px 5px #21140c99;

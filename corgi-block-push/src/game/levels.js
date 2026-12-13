@@ -1,5 +1,5 @@
 // Numeric IDs preserve the original bestMoves keys. Keep IDs stable when reordering.
-// . grass, # rock, C corgi, B crate, T treat, H home, X hazard
+// . grass, # hedge, C corgi, B crate, T treat, H home, X hazard
 export const campaign = [
   { id: 'first', name: 'Level 1', difficulty: 'Starter',
     rows: ['..#.H', '.T.B.', '.#.#.', 'C.B..', '..#..'] },

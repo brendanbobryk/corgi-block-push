@@ -24,7 +24,7 @@ Add an entry to `campaign` or `practice` in `src/game/levels.js`. Use a unique s
 | Character | Object |
 | --- | --- |
 | `.` | Grass |
-| `#` | Rock |
+| `#` | Hedge |
 | `C` | Corgi |
 | `B` | Pushable crate |
 | `T` | Treat |
@@ -35,4 +35,4 @@ Use a square array of equal-length strings with one corgi, one treat and one hom
 
 ## Assets and credits
 
-Brendan Bobryk created the original game. The classic skin uses the original directional sprites in `src/assets/`. The mountain landscapes, tricolor corgi, wooden frame and game pieces use AI-generated artwork prepared as compressed game assets. Music and effects are synthesized locally. Alegreya and DM Sans are bundled through Fontsource. See [font licenses](public/fonts.txt) and the production build’s `licenses.md` for dependency notices.
+Brendan Bobryk created the original game. The classic skin uses the original directional sprites in `src/assets/`. The backyard scenes, lettered title, tricolor corgi, cedar frame and game pieces use AI-generated artwork prepared as compressed game assets. Music and effects are synthesized locally. Alegreya and DM Sans are bundled through Fontsource. See [font licenses](public/fonts.txt) and the production build’s `licenses.md` for dependency notices.

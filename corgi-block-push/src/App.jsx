@@ -121,7 +121,7 @@ export default function App() {
   return (
     <main className={options.motion ? '' : 'still'} onPointerDownCapture={audio.unlock}
       onPointerUpCapture={audio.unlock} onClickCapture={audio.unlock}>
-      <div className="meadow" aria-hidden="true"><i /><i /><i /><i /></div>
+      <div className="backyard" aria-hidden="true"><i /><i /><i /><i /></div>
       <div className="play-area" inert={paused}>
         <Header open={open} />
         <Score level={level} best={progress.records[level.id]} moves={board.moves} open={open} />

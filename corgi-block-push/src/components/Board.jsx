@@ -74,7 +74,7 @@ export default function Board({ round, dispatch, classic, crowned, paused }) {
     if (index === dog) items.push('corgi')
     if (index === home) items.push('home')
     if (index === treat && !collected) items.push('treat')
-    if (walls.includes(index)) items.push('rocks')
+    if (walls.includes(index)) items.push('hedge')
     if (crates.includes(index)) items.push('crate')
     if (hazards.includes(index)) items.push('poop')
     return items.join(' on ') || 'grass'
@@ -99,7 +99,7 @@ export default function Board({ round, dispatch, classic, crowned, paused }) {
         </div>
         <div className="objects" aria-hidden="true">
           {walls.map(index =>
-            <Piece key={'rock' + index} kind="rock" index={index} size={size} src={art.rocks} />)}
+            <Piece key={'hedge' + index} kind="hedge" index={index} size={size} src={art.hedge} />)}
           <Piece kind={'house' + (collected ? ' ready' : '')} index={home} size={size} src={art.house}>
             {collected && status === 'playing' && <span className="beacon"><Icon name="arrow" /></span>}
           </Piece>
