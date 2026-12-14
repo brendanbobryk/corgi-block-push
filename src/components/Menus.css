@@ -1,0 +1,310 @@
+.popup {
+  --space: clamp(9px, 1.75dvh, 16px);
+  background: none;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  width: min(465px, var(--width) - 6px);
+  overflow: visible;
+  text-align: center;
+  inset: var(--top) var(--right) var(--bottom) var(--left);
+  container-type: inline-size;
+}
+/* Focus starts on the transparent dialog. Only its controls need a focus ring. */
+.popup:focus { outline: none; }
+.popup::backdrop {
+  background: #07271cd1;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.popup button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px #153e25;
+}
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--height) - 14px);
+  color: #3e3214;
+  padding-bottom: 10cqw;
+  filter: drop-shadow(0 9px 13px #02170fad);
+  animation: reveal .26s ease-out;
+}
+/* The end caps stay proportionate as the center of the notice board stretches. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  border-image: url('../art/noticeboard.webp') 310 132 300 fill / 27.6cqw 11.8cqw 26.7cqw stretch;
+}
+.sheet h2, .homecoming h2 {
+  color: #fff4c2;
+  text-shadow: 0 1px #825112, 0 2px 1px #351904, 0 3px 4px #032916b8;
+}
+.sheet h2 {
+  height: 24.5cqw;
+  flex: none;
+}
+.sheet h2 svg { width: 100%; height: 100%; }
+.sheet .dismiss {
+  --diameter: max(44px, 12cqw);
+  position: absolute;
+  top: 4.6cqw;
+  right: 3.4cqw;
+}
+.sheet .dismiss { background-image: url('../art/red-dial.webp'); }
+.contents {
+  padding: 1cqw 12.2cqw 1.6cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #69310680 transparent;
+}
+.contents > * { flex: none; }
+.contents p { text-wrap: pretty; line-height: 1.32; }
+.contents small { font-size: 13px; color: #61411c; }
+.action, .daily-card {
+  width: 100%;
+  min-height: max(48px, 13cqw);
+  display: flex;
+  gap: .38em;
+  align-items: center;
+  justify-content: center;
+  padding: .27em .72em .51em;
+  color: #fff5c5;
+  background: var(--wood-green) center / 100% 100% no-repeat;
+  border-radius: 15% / 48%;
+  filter: drop-shadow(0 4px 2px #62290966) brightness(var(--light, 1));
+  text-shadow: 0 2px 1px #102913;
+  font: 700 clamp(19px, 5.7cqw, 25px)/1 var(--display);
+  transition: transform .13s, filter .13s;
+}
+.action.primary, .daily-card {
+  color: #492302;
+  background-image: var(--wood-gold);
+  text-shadow: 0 1px 1px #fff0a8;
+}
+.action.erase {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  text-shadow: 0 1px 2px #621401;
+}
+.action.erase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--wood-green) center / 100% 100% no-repeat;
+  filter: hue-rotate(-120deg) saturate(1.35) brightness(1.13);
+  z-index: -1;
+}
+.action .icon { width: 1em; height: 1em; color: var(--honey); }
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  width: 100%;
+}
+.choices .action, .action.help {
+  padding-inline: .32em;
+  font-size: clamp(16px, 5cqw, 21px);
+  white-space: nowrap;
+}
+.choices .achievements-link { flex-basis: 138%; }
+.choices .erase { flex-basis: 116%; }
+.choices .primary { flex-basis: 145%; }
+@media (hover: hover) {
+  .action:hover, .daily-card:hover, .level-grid button:hover { --light: 1.1; transform: translateY(-2px); }
+}
+.action:active, .daily-card:active, .level-grid button:active { --light: .92; transform: translateY(3px); }
+
+/* Puzzle selection */
+.daily-card, .lesson {
+  display: grid;
+  grid-template-columns: 10cqw 1fr 10cqw;
+  justify-items: center;
+  gap: 1cqw;
+  padding-inline: 4cqw;
+}
+.daily-card { padding-block: .43em .72em; }
+.daily-card .sun { width: 1.25em; height: 1.25em; color: #fff287; filter: drop-shadow(0 2px 1px #bf5c00); }
+.daily-card small {
+  display: block;
+  margin-top: 3px;
+  font: 600 13px/1.15 'DM Sans', sans-serif;
+  color: #643305;
+}
+.totals, .totals span { display: flex; align-items: center; gap: .28em; }
+.totals { width: 100%; justify-content: space-evenly; font-size: 14px; }
+.totals .icon { width: 19px; height: 19px; color: #246331; }
+.totals img { width: 23px; height: 23px; flex-shrink: 0; }
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(6px, 1.9cqw, 11px);
+  width: 100%;
+  margin: 4px 0;
+}
+.level-grid button {
+  position: relative;
+  height: clamp(44px, 13.6cqw, 60px);
+  padding-bottom: .2em;
+  background: var(--cedar) center / cover;
+  font: 700 clamp(22px, 7cqw, 30px)/1 var(--display);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #5e2f0c;
+  text-shadow: 0 1px #ffec99;
+  border: 1px solid #ae6121;
+  border-radius: 24%;
+  box-shadow: inset 0 2px 0 #fff5bd, inset 0 -4px 3px #ea9436, 0 3px 0 #9c531f, 0 4px 4px #92380c75;
+  filter: brightness(var(--light, 1));
+  transition: transform .13s;
+}
+.level-grid .cleared {
+  background: var(--wood-round) center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 50%;
+  color: #fff4ce;
+  box-shadow: 0 3px 4px #68390975;
+  text-shadow: 0 1px 2px #12322f;
+}
+.level-grid [aria-current] { outline: 2.5px solid #104928; outline-offset: 2px; }
+.rating {
+  display: grid;
+  place-items: center;
+  width: 25px; height: 25px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 1px #512b118c);
+}
+span.rating { border-radius: 50%; padding: 3px; color: #144016; background: #a6da8c; }
+.level-grid .rating { width: 19px; height: 19px; position: absolute; top: -4px; right: -3px; }
+.lesson {
+  --lesson-height: clamp(50px, 15cqw, 68px);
+  min-height: var(--lesson-height);
+  padding: 0 6cqw .25em;
+  font-size: clamp(17px, 5cqw, 23px);
+}
+/* Clear the curved end caps and keep the label centered even before a star is earned. */
+.lesson-icon {
+  width: calc(var(--lesson-height) * .56);
+  height: calc(var(--lesson-height) * .58);
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #102913a6);
+}
+.lesson .rating { width: 1.2em; height: 1.2em; }
+.lesson .rating .icon { width: 100%; height: 100%; color: inherit; }
+
+/* Settings and field guide */
+.switches, .guide { width: 100%; }
+.switches button {
+  width: 100%;
+  min-height: clamp(51px, 7dvh, 66px);
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  font: 700 max(18px, 5.25cqw)/1 var(--display);
+}
+.switches button + button, .guide p + p {
+  border-top: 1px solid #ad601e6e;
+  box-shadow: inset 0 1px #fff5b288;
+}
+.switches .icon { width: 7cqw; height: 7cqw; color: #224b28; }
+/* Frame the face above the scarf in the top 82 rows of the 92px sprite. */
+.switches .pixel-face {
+  width: 9cqw;
+  margin-inline: -1cqw;
+  aspect-ratio: 92 / 82;
+  object-fit: cover;
+  object-position: top;
+  image-rendering: pixelated;
+  clip-path: polygon(0 0, 100% 0, 100% 69%, 83% 83%, 62% 98%, 50% 100%, 38% 98%, 17% 83%, 0 69%);
+}
+.switches span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff7de;
+  background: #75431f;
+  box-shadow: inset 0 2px 4px #301403aa, 0 1px #fff2c7;
+  border-radius: 22px;
+  font: 600 14px 'DM Sans', sans-serif;
+  width: 74px;
+  padding: 4px 10px 4px 4px;
+  margin-left: auto;
+}
+.switches span::before {
+  content: '';
+  width: 25px; height: 25px;
+  background: radial-gradient(at 36% 15%,#fff4bc 5%,#ffbd3a 65%,#db7913 82%);
+  box-shadow: 0 1px 2px #0009;
+  border-radius: 50%;
+}
+.switches [aria-checked=true] span {
+  padding: 4px 4px 4px 10px;
+  flex-direction: row-reverse;
+  background: #1b5c2c;
+}
+.guide p {
+  display: flex;
+  gap: 3cqw;
+  align-items: center;
+  text-align: left;
+  font-size: clamp(14px, 4.15cqw, 17px);
+  padding: 8px 0;
+}
+.guide img { flex: none; width: 10cqw; height: 11cqw; object-fit: contain; }
+.keys { font-size: 14px; }
+.reward { width: 25cqw; height: 26cqw; object-fit: contain; filter: drop-shadow(0 3px 4px #5d31085c); }
+.loss { font: 700 max(20px, 6cqw)/1 var(--display); }
+@keyframes reveal {
+  from { opacity: .2; transform: translateY(12px) scale(.93); }
+  74% { transform: translateY(-2px) scale(1.01); }
+}
+@media (max-height: 650px) {
+  .popup { --space: 9px; }
+  .guide p { padding: 5px 0; }
+  .switches button { min-height: 46px; }
+  .daily-card { padding-block: .29em .55em; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .popup:not(.victory) { width: min(390px, var(--width) - 8px); }
+  .sheet { padding-bottom: 26px; }
+  .sheet::before { border-image-width: 76px 11.8cqw 60px; }
+  .sheet h2 { height: 68px; }
+  .sheet .dismiss { top: 7px; }
+  .reward { height: 52px; }
+  /* A short screen can fit all four lessons and Help in three rows. */
+  .popup:has(.lesson) { width: min(636px, var(--width) - 8px); }
+  .sheet:has(.lesson)::before {
+    border-image-slice: 310 226 300 fill;
+    border-image-width: 76px 64px 78px;
+  }
+  .sheet:has(.lesson) .dismiss { --diameter: 46px; right: 9px; }
+  .action.help { min-height: 50px; font-size: 19px; }
+  @container (min-width: 514px) {
+    .contents:has(.lesson) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 4px 10cqw 7px;
+      gap: 10px;
+    }
+    .lesson {
+      --lesson-height: 52px;
+      grid-template-columns: 32px 1fr 32px;
+      padding-inline: 2.5cqw;
+      gap: 3px;
+      font-size: 3cqw;
+    }
+    .action.help { grid-column: 1 / -1; justify-self: center; width: 50%; }
+  }
+}

@@ -1,0 +1,39 @@
+.head-tilt, .tilt-pivot {
+  position: absolute;
+  inset: 0;
+}
+.head-tilt {
+  --pivot: 51% 38%;
+  --cell: calc(100% * 284 / 265);
+  filter: drop-shadow(0 2px 1px #21180e66);
+}
+[data-age="puppy"] .head-tilt { --pivot: 50% 44%; }
+.classic .head-tilt {
+  --pivot: 50% 46%;
+  --cell: calc(100% * 132 / 126);
+  image-rendering: pixelated;
+}
+.classic [data-age="puppy"] .head-tilt { --pivot: 50% 50%; }
+.tilt-body, .tilt-face {
+  position: absolute;
+  top: 50%; left: 50%;
+  translate: -50% -50%;
+  height: var(--cell);
+  aspect-ratio: 1;
+  background-size: 400% 300%;
+  background-repeat: no-repeat;
+}
+.tilt-face { background-position: calc(100% / 3) 0; }
+
+/* Lift the muzzle a touch, listen, then ease back before the pose ends. */
+.tilt-pivot {
+  transform-origin: var(--pivot);
+  animation: curious-tilt var(--duration) cubic-bezier(.37,0,.32,1) both;
+}
+@keyframes curious-tilt {
+  0%, 95%, 100% { transform: none; }
+  12% { transform: translateY(-1.1%) rotate(-1.5deg); }
+  34% { transform: translateY(-.5%) rotate(11deg); }
+  48%, 68% { transform: rotate(9deg); }
+}
+.still .tilt-pivot { animation: none; transform: rotate(9deg); }

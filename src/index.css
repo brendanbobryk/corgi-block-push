@@ -1,0 +1,56 @@
+/* Only ship the two WOFF2 faces used by the game and its offline cache. */
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/alegreya/files/alegreya-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  --cedar: url("./art/cedar.webp");
+  --wood-green: url("./art/pine.webp");
+  --wood-gold: url("./art/honey.webp");
+  --wood-round: url("./art/pine-dial.webp");
+  --ink: #fff9e8;
+  --honey: #ffda83;
+  --pine: #13463a;
+  --display: 'Alegreya', Georgia, serif;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  background: #84c8f1;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+button {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible { outline: 3px solid #ffdd82; outline-offset: 4px; }
+img, svg { display: block; pointer-events: none; -webkit-user-drag: none; }
+h1, h2, p { margin: 0; }
+h1, h2, strong { font: 700 1em var(--display); }
+.icon { width: 100%; height: 100%; }
+.sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.still *, .still *::before, .still *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: .001ms !important;
+}

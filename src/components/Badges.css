@@ -1,0 +1,176 @@
+.sheet:has(.badge-list) .contents { gap: 2.6cqw; overflow: hidden; }
+.badge-total {
+  display: flex;
+  align-items: center;
+  gap: .43em;
+  width: 100%;
+  font: 700 max(17px, 4.9cqw)/1 var(--display);
+  color: #4d2b0b;
+}
+.badge-total .trophy { width: 1.2em; height: 1.2em; }
+.badge-track {
+  flex: 1;
+  background: #93501b;
+  height: .78em;
+  border-radius: 1em;
+  box-shadow: inset 0 2px 4px #4d1f08c4, 0 1px 0 #ffe3aa;
+  overflow: hidden;
+}
+.badge-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#84d762, #389332 49%, #267432 52%, #41a43f);
+  border: 1px solid #275422;
+}
+.contents .badge-list {
+  flex: 0 1 auto;
+  padding: 0 1.8cqw 0 0;
+  margin: 0;
+  width: 100%;
+  list-style: none;
+  text-align: left;
+  max-height: min(59dvh, 129cqw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #8d501e88 #68320c16;
+  scrollbar-width: thin;
+  border-block: 1px solid #bd722d88;
+}
+.badge-list:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+.badge-list li {
+  display: flex;
+  align-items: center;
+  gap: 3.2cqw;
+  min-height: 19cqw;
+  padding: 2.9cqw .7cqw;
+  font-size: clamp(14px, 3.9cqw, 16px);
+  line-height: 1.2;
+  color: #603607;
+  border-top: 1px solid #fff0ae88;
+}
+.badge-list li + li { box-shadow: 0 -1px #ac5c236b; }
+.badge-list strong {
+  display: block;
+  color: #164820;
+  font-size: clamp(17px, 4.94cqw, 22px);
+  line-height: 1.04;
+  margin-bottom: .16em;
+}
+.badge-list small { display: block; color: #185127; margin-top: 3px; }
+.badge-list b { margin-left: auto; font: 700 max(15px, 4.3cqw)/1 var(--display); }
+.medal {
+  position: relative;
+  flex-shrink: 0;
+  width: 13.6cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffe394;
+  background: radial-gradient(circle at 50% 130%, #559136, #154c22 72%) padding-box,
+    linear-gradient(#ffe683, #b96b07 70%, #ffcd53) border-box;
+  border: .91cqw solid transparent;
+  box-shadow: 0 2px 0 1px #8e470e, inset 0 2px 4px #37140499, 0 3px 5px #79380e88;
+}
+.medal.locked {
+  background: radial-gradient(#bb682e, #8e4c23) padding-box, linear-gradient(#ffe198, #c47931) border-box;
+}
+.medal.mystery {
+  background: radial-gradient(#8f5973, #4c2a50) padding-box, linear-gradient(#fff5ab, #c57f2c) border-box;
+  font: 700 8cqw/1 var(--display);
+  text-shadow: 0 2px #36142a;
+}
+.medal > img, .medal > svg {
+  width: 80%; height: 80%;
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 1px #36180291);
+}
+.medal.locked > :first-child { filter: sepia(.45) saturate(.8) drop-shadow(0 1px 1px #3618028c); }
+.medal i {
+  position: absolute;
+  width: 46%; height: 46%;
+  right: -13%; bottom: -13%;
+  display: grid;
+  place-items: center;
+  color: #fff6cd;
+  background: #207937;
+  border-radius: 50%;
+  border: 1px solid #ffeb93;
+  box-shadow: 0 1px 2px #613415;
+}
+.medal.locked i { background: #603309; }
+.medal i .icon { width: 75%; height: 75%; }
+.badge-notice {
+  position: fixed;
+  z-index: 8;
+  top: calc(var(--top) + 8px);
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 5px 16px 11px;
+  width: min(88%, 321px);
+  background: var(--wood-gold) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 4px #22140e87);
+  font: 700 21px/1.04 var(--display);
+  color: #4b260a;
+  text-align: center;
+  animation: prize-in .3s ease-out;
+}
+.badge-notice small { display: block; color: #26501f; font: 600 14px/1.3 'DM Sans', sans-serif; }
+.badge-notice .medal { width: 45px; border-width: 3px; }
+@keyframes prize-in {
+  from { opacity: 0; transform: translateY(-25%) scale(.9); }
+  67% { transform: translateY(2px) scale(1.03); }
+}
+@media (max-height: 560px) {
+  .badge-notice { top: calc(var(--top) + 2px); padding: 3px 18px 6px; font-size: 17px; }
+  .badge-notice small { font-size: 12px; line-height: 1.1; }
+  .badge-notice .medal { width: 31px; }
+}
+
+/* While playing, use the logo's space so the notification never covers a control. */
+.title-scene, header { position: relative; }
+.title-scene > .badge-notice, header > .badge-notice {
+  position: absolute;
+  top: 14%;
+  translate: -50% -45%;
+  width: min(100%, 300px);
+}
+header > .badge-notice {
+  top: 50%;
+  translate: -50% -50%;
+  width: min(58%, 262px);
+  font-size: clamp(16px, 2.4dvh, 19px);
+  line-height: 1.06;
+  padding: 7px 12px 11px;
+  text-align: center;
+}
+header:has(.badge-notice) h1, .title-scene:has(.badge-notice) h1 { visibility: hidden; }
+header > .badge-notice small { font-size: 13px; line-height: 1.1; }
+@media (max-width: 385px) {
+  .title-scene > .badge-notice { padding-inline: 9px; gap: 8px; font-size: 18px; }
+  header > .badge-notice { padding: 4px 7px 7px; }
+  header > .badge-notice small { font-size: 12px; }
+}
+header > .badge-notice .medal { display: none; }
+@media (orientation: landscape) and (max-width: 760px) {
+  .title-scene > .badge-notice { padding-inline: 9px; gap: 6px; }
+  header > .badge-notice { width: 51%; font-size: 15px; padding: 4px 4px 8px; }
+  header > .badge-notice small { font-size: 12px; }
+}
+.medal-rest {
+  width: 98%; aspect-ratio: 1;
+  background: url('../art/emotes.webp') 100% 100% / 400% 300% no-repeat;
+  translate: 0 -11%;
+}
+.medal-rest.nap {
+  background-position: 100% 50%;
+  translate: none;
+  width: 84%;
+}

@@ -1,0 +1,227 @@
+.title-screen {
+  --u: min(var(--width) / 390, var(--height) / 818, 1.44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--height);
+  gap: calc(16 * var(--u));
+  padding: max(70px, 81 * var(--u)) 0 calc(31 * var(--u));
+}
+.title-tools {
+  position: absolute;
+  top: calc(var(--top) + max(5px, 9 * var(--u)));
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  justify-items: center;
+}
+.title-tools .trophy { color: #ffda69; }
+.portrait > .crown {
+  position: absolute;
+  width: 19%; height: auto;
+  left: 34%; top: -3%;
+  rotate: -13deg;
+  filter: drop-shadow(0 2px 2px #58200699);
+}
+.title-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  gap: calc(18 * var(--u));
+}
+.title-scene h1 {
+  width: calc(349 * var(--u));
+  padding: 0;
+  flex: none;
+  animation: title-in .48s cubic-bezier(.2,.73,.3,1.24);
+}
+.mascot {
+  position: relative;
+  height: calc(292 * var(--u));
+  aspect-ratio: 6/5;
+  min-height: 0;
+  border-radius: 36%;
+  --portrait-size: 1;
+  animation: garden-in .45s ease-out;
+}
+.mascot::before {
+  content: '';
+  position: absolute;
+  inset: 84% 2% -4%;
+  background: radial-gradient(closest-side, #222706ac 20%, #25340870 68%, transparent);
+}
+/* Render directly at display size. Scaling a filtered portrait blurs the pixels. */
+.mascot .portrait {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% * (1 - var(--portrait-size)));
+  width: calc(100% * var(--portrait-size));
+  height: calc(100% * var(--portrait-size));
+}
+.mascot .welcome {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 6/5;
+  filter: drop-shadow(1px 4px 3px #28180242);
+}
+/* The pixel portrait includes the crate, treat and grass in one frame. */
+.mascot.classic, .mascot.classic .welcome { aspect-ratio: 16/17; }
+.mascot.classic .welcome { image-rendering: pixelated; }
+.mascot.classic .portrait > .crown {
+  width: calc(100% * 52 / 192);
+  left: calc(100% * 73 / 192);
+  top: calc(-100% * 2 / 204);
+  rotate: none;
+  image-rendering: pixelated;
+}
+.mascot.classic .heart { right: 7%; }
+.mascot .heart {
+  position: absolute;
+  z-index: 4;
+  top: 23%;
+  right: 17%;
+  width: 12%;
+  height: auto;
+  animation: float .85s both;
+}
+.title-actions {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: min(89%, max(235px, 282 * var(--u)));
+  gap: max(12px, 16 * var(--u));
+  animation: garden-in .32s ease-out;
+}
+.title-actions button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 94%;
+  height: max(45px, 53 * var(--u));
+  gap: .4em;
+  padding-bottom: .25em;
+  color: #fff3c9;
+  border-radius: 14% / 45%;
+  background: var(--wood-green) center / 100% 100% no-repeat;
+  font: 700 max(19px, 24 * var(--u))/1 var(--display);
+  text-shadow: 0 2px 1px #102d17;
+  filter: drop-shadow(0 5px 3px #1f1d0899) brightness(var(--light, 1));
+  transition: transform .14s ease-out, filter .14s;
+}
+.title-actions .icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  color: #ffdf91;
+  filter: drop-shadow(0 2px 1px #143210);
+}
+.title-actions .launch {
+  margin-bottom: max(4px, 6 * var(--u));
+  gap: .38em;
+  width: 100%;
+  height: max(59px, 75 * var(--u));
+  color: #502304;
+  font-size: max(29px, 38 * var(--u));
+  background-image: var(--wood-gold);
+  text-shadow: 0 1px 1px #fff1aa;
+  overflow: hidden;
+  isolation: isolate;
+}
+.launch .play {
+  width: .85em;
+  height: .85em;
+  color: #653008;
+  filter: drop-shadow(0 2px 0 #fff2aa);
+}
+.launch span { font-size: .82em; }
+.launch small {
+  display: block;
+  margin-top: .19em;
+  font: 600 max(12px, 14 * var(--u))/1.1 'DM Sans', sans-serif;
+  text-shadow: 0 1px #ffe4a3;
+}
+.launch::before {
+  content: '';
+  position: absolute;
+  inset: 6% 3% 13%;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 38%, #fff9cd6b 48%, #fff9cd6b 53%, transparent 61%);
+  animation: sunshine 6s 1s ease-in-out infinite both;
+}
+@keyframes sunshine {
+  0%, 81% { transform: translateX(-80%); }
+  100% { transform: translateX(80%); }
+}
+@keyframes title-in { from { opacity: 0; transform: translateY(-10%) scale(.95); } }
+@keyframes garden-in { from { opacity: 0; transform: translateY(10px); } }
+@media (hover: hover) {
+  .title-actions button:hover { transform: translateY(-2px); --light: 1.1; }
+}
+.title-actions button:active { transform: translateY(3px) scale(.98); --light: .95; }
+@media (orientation: landscape) {
+  .title-screen {
+    --u: min((var(--width) - 350px) / 437, var(--width) / 855, var(--height) / 522, 1.52px);
+    flex-direction: row;
+    gap: calc(54 * var(--u));
+    padding: 0 12px 0 max(115px, 135 * var(--u));
+  }
+  .title-tools {
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    left: calc(var(--left) + max(7px, 11 * var(--u)));
+    top: auto;
+    width: auto;
+    height: min(88%, 325px);
+  }
+  .title-scene h1 { width: calc(383 * var(--u)); }
+  .mascot { height: calc(305 * var(--u)); }
+  .title-actions { width: max(218px, 290 * var(--u)); }
+}
+@media (orientation: portrait) and (max-height: 695px) {
+  .title-screen { padding-block: 68px 19px; gap: 9px; }
+  .title-scene { gap: 6px; }
+  .title-actions { gap: 11px; }
+}
+@media (orientation: landscape) and (max-height: 378px) {
+  .title-screen {
+    --u: min((var(--width) - 362px) / 383, var(--height) / 522);
+    gap: 12px;
+  }
+}
+
+/* Leave the portrait in the layout. Once the dog hops down, it stays beside
+   the crate between tricks until the next interaction. */
+.mascot[data-age="puppy"] { --portrait-size: .89; }
+.mascot[data-resting="true"] .portrait { visibility: hidden; }
+.play-break {
+  position: absolute;
+  inset: 0;
+  animation: garden-in .18s ease-out;
+}
+.play-break .puppy {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 88%;
+  aspect-ratio: 1;
+  left: 2%; bottom: 0;
+}
+.play-break > img { position: absolute; filter: drop-shadow(1px 4px 3px #28180260); }
+.spare-crate { width: 39%; bottom: 9%; right: 3%; }
+.spare-bone { width: 24%; bottom: 0; right: 6%; }
+.classic .play-break > img { image-rendering: pixelated; }
+/* Both props use their original dimensions on the 192 × 204 portrait grid. */
+.classic .spare-crate { width: calc(100% * 101 / 192 * var(--portrait-size)); bottom: 5%; right: 4%; }
+.classic .spare-bone { width: calc(100% * 49 / 192 * var(--portrait-size)); bottom: 2.5%; right: 4%; }
+.classic .play-break .puppy { height: 79%; left: -4%; }
+.play-break:has(.space-helmet) .puppy { height: 80%; left: 5%; }
+.classic .play-break:has(.space-helmet) .puppy { height: 72%; left: 0; }
+.play-break .puppy:not(.classic) :is(.costume, .tilt-pivot) > .crown {
+  width: 32%; height: 32%;
+  left: 34%; top: -12%;
+}
