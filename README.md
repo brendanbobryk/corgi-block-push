@@ -27,23 +27,14 @@ A Sokoban-style puzzle game built with React where you guide a corgi 🐕 throug
 
 ## How to Run
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/brendanbobryk/corgi-block-push.git
+```sh
+git clone https://github.com/brendanbobryk/corgi-block-push.git
+cd corgi-block-push/corgi-block-push
+npm ci
+npm run dev
+```
 
-2. Navigate to the project folder:
-    ```bash
-    cd corgi-block-push
-
-3. Install dependencies:
-    ```bash
-    npm install
-
-4. Start the development server:
-    ```bash
-    npm run dev
-
-5. Open your browser at the local address shown in the terminal (usually http://localhost:5173) to play!
+Open the local URL printed by Vite to play.
 
 ## License
 
